@@ -10,7 +10,7 @@ Creates builder instance used to build new instance of `RTCOptions`.
 none
 
 ### Returns
-[`RTCOptions.Builder`](./RTCOptions.md) - Instance of builder.
+[`RTCOptions.Builder`](./RTCOptions) - Instance of builder.
 
 ### Example
 ```

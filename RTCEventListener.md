@@ -10,7 +10,7 @@
 Method that fires when connection to Infobip WebRTC platform is successful.
 
 ### Arguments
-* `connectedEvent`: [*ConnectedEvent*](./ConnectedEvent.md) - Event instance with all relevant data.
+* `connectedEvent`: [*ConnectedEvent*](./ConnectedEvent) - Event instance with all relevant data.
 
 ### Returns
 none
@@ -22,7 +22,7 @@ none
 Method that fires when connection to Infobip WebRTC platform is lost completely.
 
 ### Arguments
-* `disconnectedEvent`: [*DisconnectedEvent*](./DisconnectedEvent.md) - Event instance with all relevant data.
+* `disconnectedEvent`: [*DisconnectedEvent*](./DisconnectedEvent) - Event instance with all relevant data.
 
 ### Returns
 none
@@ -34,7 +34,7 @@ none
 Method that fires when connection to Infobip WebRTC platform is lost, and SDK tries to reconnect back.
 
 ### Arguments
-* `reconnectingEvent`: [*ReconnectingEvent*](./ReconnectingEvent.md) - Event instance with all relevant data.
+* `reconnectingEvent`: [*ReconnectingEvent*](./ReconnectingEvent) - Event instance with all relevant data.
 
 ### Returns
 none
@@ -46,7 +46,7 @@ none
 Method that fires when connection to Infobip WebRTC platform is lost but then retried and connected again successfully.
 
 ### Arguments
-* `reconnectedEvent`: [*ReconnectedEvent*](./ReconnectedEvent.md) - Event instance with all relevant data.
+* `reconnectedEvent`: [*ReconnectedEvent*](./ReconnectedEvent) - Event instance with all relevant data.
 
 ### Returns
 none

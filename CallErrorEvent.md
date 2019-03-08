@@ -8,10 +8,10 @@
 Creates new instance of `CallErrorEvent`.
 
 ### Arguments
-* `errorCode`: [*ErrorCode*](./ErrorCode.md) - Error code that describes what caused call to fail.
+* `errorCode`: [*ErrorCode*](./ErrorCode) - Error code that describes what caused call to fail.
 
 ### Returns
-[`CallErrorEvent`](./CallErrorEvent.md) - Created instance.
+[`CallErrorEvent`](./CallErrorEvent) - Created instance.
 
 <a name="getReason"></a>
 ## `getReason()`
@@ -23,4 +23,4 @@ Getter for `errorCode` field.
 none
 
 ### Returns
-[`ErrorCode`](./ErrorCode.md) - Value of `errorCode` field.
+[`ErrorCode`](./ErrorCode) - Value of `errorCode` field.

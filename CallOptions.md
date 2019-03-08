@@ -10,7 +10,7 @@ Creates builder instance used to build new instance of `CallOptions`.
 none
 
 ### Returns
-[`CallOptions.Builder`](./CallOptions.md) - instance of builder.
+[`CallOptions.Builder`](./CallOptions) - instance of builder.
 
 ### Example
 ```

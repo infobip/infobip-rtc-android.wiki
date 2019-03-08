@@ -11,7 +11,7 @@ Creates new instance of `DisonnectedEvent`.
 * `reason`: [*String*](https://developer.android.com/reference/java/lang/String) - Reason phrase for disconnection.
 
 ### Returns
-[`DisonnectedEvent`](./DisconnectedEvent.md) - Created instance.
+[`DisonnectedEvent`](./DisconnectedEvent) - Created instance.
 
 <a name="getReason"></a>
 ## `getReason()`

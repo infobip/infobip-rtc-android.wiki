@@ -10,4 +10,4 @@ Creates new instance of `CallEstablishedEvent`.
 none
 
 ### Returns
-[`CallEstablishedEvent`](./CallEstablishedEvent.md) - Created instance.
+[`CallEstablishedEvent`](./CallEstablishedEvent) - Created instance.

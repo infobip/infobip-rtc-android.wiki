@@ -8,10 +8,10 @@
 Creates new instance of `IncomingCallEvent`.
 
 ### Arguments
-* `incomingCall`: [*IncomingCall*](./IncomingCall.md) - Incoming call associated with event.
+* `incomingCall`: [*IncomingCall*](./IncomingCall) - Incoming call associated with event.
 
 ### Returns
-[`IncomingCallEvent`](./IncomingCallEvent.md) - Created instance.
+[`IncomingCallEvent`](./IncomingCallEvent) - Created instance.
 
 <a name="getIncomingCall"></a>
 ## `getIncomingCall()`
@@ -23,4 +23,4 @@ Getter for `incomingCall` field.
 none
 
 ### Returns
-[`IncomingCall`](./IncomingCall.md) - Value of `incomingCall` field.
+[`IncomingCall`](./IncomingCall) - Value of `incomingCall` field.

@@ -11,7 +11,7 @@ Creates builder instance used to build new instance of `CallPhoneNumberOptions`.
 none
 
 ### Returns
-[`CallPhoneNumberOptions.Builder`](./CallPhoneNumberOptions.md) - instance of builder.
+[`CallPhoneNumberOptions.Builder`](./CallPhoneNumberOptions) - instance of builder.
 
 ### Example
 ```

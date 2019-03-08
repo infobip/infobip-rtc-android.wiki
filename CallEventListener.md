@@ -10,7 +10,7 @@
 Method that fires when call between two parties is established and media starts to flow.
 
 ### Arguments
-* `callEstablishedEvent`: [*CallEstablishedEvent*](./CallEstablishedEvent.md) - Event instance with all relevant data.
+* `callEstablishedEvent`: [*CallEstablishedEvent*](./CallEstablishedEvent) - Event instance with all relevant data.
 
 ### Returns
 none
@@ -22,7 +22,7 @@ none
 Method that fires when call that was established hangs up successfully.
 
 ### Arguments
-* `callHangupEvent`: [*CallHangupEvent*](./CallHangupEvent.md) - Event instance with all relevant data.
+* `callHangupEvent`: [*CallHangupEvent*](./CallHangupEvent) - Event instance with all relevant data.
 
 ### Returns
 none
@@ -34,7 +34,7 @@ none
 Method that fires when call fails with an error before it was established.
 
 ### Arguments
-* `callErrorEvent`: [*CallErrorEvent*](./CallErrorEvent.md) - Event instance with all relevant data.
+* `callErrorEvent`: [*CallErrorEvent*](./CallErrorEvent) - Event instance with all relevant data.
 
 ### Returns
 none
@@ -46,7 +46,7 @@ none
 Method that fires when outgoing call starts ringing at other party's device.
 
 ### Arguments
-* `callRingingEvent`: [*CallRingingEvent*](./CallRingingEvent.md) - Event instance with all relevant data.
+* `callRingingEvent`: [*CallRingingEvent*](./CallRingingEvent) - Event instance with all relevant data.
 
 ### Returns
 none

@@ -10,4 +10,4 @@ Creates new instance of `CallRingingEvent`.
 none
 
 ### Returns
-[`CallRingingEvent`](./CallRingingEvent.md) - Created instance.
+[`CallRingingEvent`](./CallRingingEvent) - Created instance.

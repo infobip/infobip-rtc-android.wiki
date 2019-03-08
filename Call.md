@@ -41,7 +41,7 @@ call.addEventListener(new CallEventListener() {
 Configures event handler for call events. There are 2 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), and ones that are configured per call basis (call events). This one handles call events.
 
 ### Arguments
-* `callEventListener`: [*CallEventListener*](./CallEventListener.md) - Interface with event methods that should be implemented, method per call event to be handled.
+* `callEventListener`: [*CallEventListener*](./CallEventListener) - Interface with event methods that should be implemented, method per call event to be handled.
 
 ### Returns
 none

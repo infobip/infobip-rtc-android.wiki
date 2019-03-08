@@ -8,10 +8,10 @@
 Creates new instance of `CallHangupEvent`.
 
 ### Arguments
-* `errorCode`: [*ErrorCode*](./ErrorCode.md) - Error code that describes why call hung up.
+* `errorCode`: [*ErrorCode*](./ErrorCode) - Error code that describes why call hung up.
 
 ### Returns
-[`CallHangupEvent`](./CallHangupEvent.md) - Created instance.
+[`CallHangupEvent`](./CallHangupEvent) - Created instance.
 
 <a name="getErrorCode"></a>
 ## `getErrorCode()`
@@ -23,4 +23,4 @@ Getter for `errorCode` field.
 none
 
 ### Returns
-[`ErrorCode`](./ErrorCode.md) - Value of `errorCode` field.
+[`ErrorCode`](./ErrorCode) - Value of `errorCode` field.

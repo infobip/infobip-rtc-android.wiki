@@ -10,4 +10,4 @@ Creates new instance of `ReconnectedEvent`.
 none
 
 ### Returns
-[`ReconnectedEvent`](./ReconnectedEvent.md) - Created instance.
+[`ReconnectedEvent`](./ReconnectedEvent) - Created instance.

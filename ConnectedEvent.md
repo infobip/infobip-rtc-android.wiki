@@ -11,7 +11,7 @@ Creates new instance of `ConnectedEvent`.
 * `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Identity with which user logged in.
 
 ### Returns
-[`ConnectedEvent`](./ConnectedEvent.md) - Created instance.
+[`ConnectedEvent`](./ConnectedEvent) - Created instance.
 
 <a name="getIdentity"></a>
 ## `getIdentity()`
