@@ -80,7 +80,8 @@ infobipRTC.disconnect();
 ## `call(destination, callOptions)`
 
 ### Description
-Makes an outgoing call to another user of Infobip's WebRTC platform. Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
+Makes an outgoing call to another user of Infobip's WebRTC platform. Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.  
+**NOTE**: *You need to ensure your application has `RECORD_AUDIO` and `MICROPHONE` permissions before making call.*
 
 ### Arguments
 * `destination`: [*String*](https://developer.android.com/reference/java/lang/String) - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
@@ -109,7 +110,8 @@ OutgoingCall call = infobipRTC.call("Alice", CallOptions.builder().build());
 ## `callPhoneNumber(destination, callOptions)`
 
 ### Description
-Makes an outgoing call to given phone number (actual phone device, connected to Public Switched Telephone Network, mobile or landline). Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
+Makes an outgoing call to given phone number (actual phone device, connected to Public Switched Telephone Network, mobile or landline). Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.  
+**NOTE**: *You need to ensure your application has `RECORD_AUDIO` and `MICROPHONE` permissions before making call.*
 
 ### Arguments
 * `phoneNumber `: [*String*](https://developer.android.com/reference/java/lang/String) - Phone number in standard international format of called device. If phone number does not exist, call is hang up with proper reason.
