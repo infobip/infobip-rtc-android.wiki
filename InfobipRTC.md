@@ -81,6 +81,7 @@ infobipRTC.disconnect();
 
 ### Description
 Makes an outgoing call to another user of Infobip's WebRTC platform. Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.  
+  
 **NOTE**: *You need to ensure your application has `RECORD_AUDIO` and `MICROPHONE` permissions before making call.*
 
 ### Arguments
@@ -111,6 +112,7 @@ OutgoingCall call = infobipRTC.call("Alice", CallOptions.builder().build());
 
 ### Description
 Makes an outgoing call to given phone number (actual phone device, connected to Public Switched Telephone Network, mobile or landline). Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.  
+  
 **NOTE**: *You need to ensure your application has `RECORD_AUDIO` and `MICROPHONE` permissions before making call.*
 
 ### Arguments
