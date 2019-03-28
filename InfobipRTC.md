@@ -1,8 +1,8 @@
 * [`constructor(String token, RTCOptions options, Context context)`](#constructor)
-* [`void connect()`](#connect)
+* [`void connect() throws IllegalStatusException`](#connect)
 * [`void disconnect()`](#disconnect)
-* [`OutgoingCall call(String destination, CallOptions callOptions) throws MissingPermissionsException`](#call)
-* [`OutgoingCall callPhoneNumber(String destination, CallPhoneNumberOptions callOptions) throws MissingPermissionsException`](#callPhoneNumber)
+* [`OutgoingCall call(String destination, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call)
+* [`OutgoingCall callPhoneNumber(String destination, CallPhoneNumberOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumber)
 * [`void addEventListener(RTCEventListener eventListener)`](#addEventListener)
 * [`void addIncomingCallEventListener(IncomingCallEventListener eventListener)`](#addIncomingCallEventListener)
 
@@ -41,6 +41,9 @@ none
 ### Returns
 none
 
+### Throws
+`IllegalStatusException` - If status is not `OFFLINE`.
+
 ### Example
 ```
 InfobipRTC infobipRTC = new DefaultInfobipRTC(
@@ -56,7 +59,7 @@ infobipRTC.connect();
 ## `disconnect()`
 
 ### Description
-Disconnects from Infobip's WebSocket API (WebRTC platform), if connected. Throws an error if status is not `ONLINE`.
+Disconnects from Infobip's WebSocket API (WebRTC platform), if connected.
 
 ### Arguments
 none
@@ -92,8 +95,8 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall` class, used to configure call events, and track status of call.
 
 ### Throws
-`MissingPermissionsException` - If application does not have `RECORD_AUDIO` or `MICROPHONE`
-permissions.
+`MissingPermissionsException` - If application does not have `RECORD_AUDIO` or `MICROPHONE` permissions.  
+`IllegalStatusException` - If status is not `ONLINE`, or if already in a call.
 
 ### Example
 ```
@@ -123,8 +126,8 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall` class, used to configure call events, and track status of call.
 
 ### Throws
-`MissingPermissionsException` - If application does not have `RECORD_AUDIO` or `MICROPHONE`
-permissions.
+`MissingPermissionsException` - If application does not have `RECORD_AUDIO` or `MICROPHONE` permissions.  
+`IllegalStatusException` - If status is not `ONLINE`, or if already in a call.
 
 ### Example
 ```
