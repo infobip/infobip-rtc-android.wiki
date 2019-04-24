@@ -1,4 +1,4 @@
-* [`constructor(String token, RTCOptions options, Context context)`](#constructor)
+* [`static getInstance(String token, RTCOptions options, Context context)`](#getInstance)
 * [`void connect() throws IllegalStatusException`](#connect)
 * [`void disconnect()`](#disconnect)
 * [`OutgoingCall call(String destination, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call)
@@ -6,8 +6,8 @@
 * [`void addEventListener(RTCEventListener eventListener)`](#addEventListener)
 * [`void addIncomingCallEventListener(IncomingCallEventListener eventListener)`](#addIncomingCallEventListener)
 
-<a name="constructor"></a>
-## `constructor(token, options, context)`
+<a name="getInstance"></a>
+## `static getInstance(token, options, context)`
 
 ### Description
 Creates new instance of `InfobipRTC`, used to make all requests to Infobip WebRTC platform. Client is authenticated with token, passed as first parameter, and URL of Infobip WebRTC platform to connect to is passed as url option in second parameter. This just creates instance, does not connect to WebSocket API, it is done via connect method.
@@ -18,11 +18,11 @@ Creates new instance of `InfobipRTC`, used to make all requests to Infobip WebRT
 * `context`: [*Context*](https://developer.android.com/reference/android/content/Context) - Instance of `android.content.Context` class.  
 
 ### Returns
-none
+[`InfobipRTC`](./InfobipRTC) - Created instance.
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -46,7 +46,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -69,7 +69,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -100,7 +100,7 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -131,7 +131,7 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -155,7 +155,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -200,7 +200,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()

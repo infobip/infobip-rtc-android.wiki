@@ -17,7 +17,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -48,7 +48,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -93,7 +93,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
@@ -127,7 +127,7 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = new DefaultInfobipRTC(
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
     "2e29c3a0-730a-4526-93ce-cda44556dab5",
     RTCOptions.builder().build(),
     getApplicationContext()
