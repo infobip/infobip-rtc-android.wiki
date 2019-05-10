@@ -2,6 +2,7 @@
 * [`void addEventListener(CallEventListener callEventListener)`](#addEventListener)
 * [`void mute(boolean shouldMute)`](#mute)
 * [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
+* [`void speakerphone(boolean enabled)`](#speakerphone)
 
 <a name="hangup"></a>
 ## `hangup()`
@@ -139,6 +140,37 @@ call.addEventListener(new CallEventListener() {
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         call.sendDTMF("1");
+    }
+    ...
+});
+```
+
+<a name="speakerphone"></a>
+## `speakerphone(enabled)`
+
+### Description
+Toggles whether sound should be played on speakerphone or not. When call is started, it is disabled by default.
+
+### Arguments
+`enabled`: *boolean* - Whether sound should be played on speakerphone or not.
+
+### Returns
+none
+
+### Example
+```
+InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
+    "2e29c3a0-730a-4526-93ce-cda44556dab5",
+    RTCOptions.builder().build(),
+    getApplicationContext()
+);
+infobipRTC.connect();
+
+OutgoingCall call = infobipRTC.call("Alice", CallOptions.builder().build());
+call.addEventListener(new CallEventListener() {
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        call.speakerphone(true);
     }
     ...
 });
