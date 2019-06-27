@@ -1,0 +1,7 @@
+## `enum CallStatus`
+* `INITIALIZING`
+* `CALLING`
+* `RINGING`
+* `ESTABLISHED`
+* `FINISHING`
+* `FINISHED`

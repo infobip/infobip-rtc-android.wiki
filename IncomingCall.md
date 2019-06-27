@@ -18,21 +18,16 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
-    "2e29c3a0-730a-4526-93ce-cda44556dab5",
-    RTCOptions.builder().build(),
-    getApplicationContext()
-);
-infobipRTC.connect();
-
-OutgoingCall call = infobipRTC.call("Alice", CallOptions.builder().build());
-call.addEventListener(new CallEventListener() {
-  @Override
-  public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-    call.accept();
-  }
-  ...
-});
+IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
+    @Override
+    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
+        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
+        incomingCall.addEventListener(new DefaultCallEventListener());
+        incomingCall.accept();
+    }
+};
+...
 ```
 
 <a name="decline"></a>
@@ -49,21 +44,16 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
-    "2e29c3a0-730a-4526-93ce-cda44556dab5",
-    RTCOptions.builder().build(),
-    getApplicationContext()
-);
-infobipRTC.connect();
-
-OutgoingCall call = infobipRTC.call("Alice", CallOptions.builder().build());
-call.addEventListener(new CallEventListener() {
-  @Override
-  public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-    call.decline();
-  }
-  ...
-});
+IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
+    @Override
+    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
+        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
+        incomingCall.addEventListener(new DefaultCallEventListener());
+        incomingCall.decline();
+    }
+};
+...
 ```
 
 <a name="source"></a>
@@ -80,21 +70,11 @@ none
 
 ### Example
 ```
-InfobipRTC infobipRTC = DefaultInfobipRTC.getInstance(
-    "2e29c3a0-730a-4526-93ce-cda44556dab5",
-    RTCOptions.builder().build(),
-    getApplicationContext()
-);
-
-infobipRTC.addIncomingCallEventListener(new IncomingCallEventListener() {
+IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
     @Override
     public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
-        String source = incomingCallEvent.getIncomingCall().source();
-        Toast.makeText(getApplicationContext(), "Incoming call from " + source, Toast.LENGTH_LONG).show();
+        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
     }
-
-    ...
-});
-
-infobipRTC.connect();
+};
 ```
