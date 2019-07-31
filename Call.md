@@ -6,6 +6,8 @@
 * [`void mute(boolean shouldMute)`](#mute)
 * [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
 * [`void speakerphone(boolean enabled)`](#speakerphone)
+* [`boolean muted()`](#muted)
+* [`boolean speakerphone()`](#isSpeakerphone)
 
 <a name="id"></a>
 ## `id()`
@@ -257,4 +259,57 @@ call.setEventListener(new DefaultCallEventListener() {
         call.speakerphone(true);
     }
 });
+```
+<a name="muted"></a>
+## `muted()`
+
+### Description
+Returns information whether audio is muted or not.
+
+### Arguments
+none
+
+### Returns
+[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is audio muted
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+String muted = call.muted() ? "muted" : "not muted";
+Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
+```
+
+<a name="isSpeakerphone"></a>
+## `speakerphone()`
+
+### Description
+Returns information whether speakerphone is enabled or not.
+
+### Arguments
+none
+
+### Returns
+[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is speakerphone on
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+String speakerphoneOn = call.speakerphone() ? "on" : "off";
+Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
 ```

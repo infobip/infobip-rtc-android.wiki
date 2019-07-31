@@ -1,4 +1,4 @@
-* [`static void startActiveConnection(String token, Context context, IncomingCallEventListener incomingCallEventListener)`](#startActiveConnection)
+* [`static void registerForActiveConnection(String token, Context context, IncomingCallEventListener incomingCallEventListener)`](#registerForActiveConnection)
 * [`static void enablePushNotification(String token, Context context) throws ActionFailedException`](#enablePushNotification)
 * [`static void disablePushNotification(String token, Context context) throws ActionFailedException`](#disablePushNotification)
 * [`static OutgoingCall call(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#call)
@@ -8,8 +8,8 @@
 * [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 * [`static Call getActiveCall()`](#getActiveCall)
 
-<a name="startActiveConnection"></a>
-## `static startActiveConnection(token, context, incomingCallEventListener)`
+<a name="registerForActiveConnection"></a>
+## `static registerForActiveConnection(token, context, incomingCallEventListener)`
 
 ### Description
 Starts listening for incoming calls using active WebSocket connection to Infobip WebRTC platform. Authentication is done via token passed as first parameter. Behaviour on incoming call is defined by the third parameter.
@@ -25,7 +25,7 @@ none
 ### Example
 ```
 String token = obtainToken();
-InfobipRTC.startActiveConnection(
+InfobipRTC.registerForActiveConnection(
     token,
     getApplicationContext(),
     new IncomingCallEventListener() {
@@ -33,7 +33,7 @@ InfobipRTC.startActiveConnection(
         public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
             IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
             Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
-            incomingCall.addEventListener(new DefaultCallEventListener());
+            incomingCall.setEventListener(new DefaultCallEventListener());
             incomingCall.accept(); // or incomingCall.decline();
         }
     }
@@ -302,7 +302,7 @@ class FcmService extends FirebaseMessagingService {
                 public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
                     IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
                     Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
-                    incomingCall.addEventListener(new DefaultCallEventListener());
+                    incomingCall.setEventListener(new DefaultCallEventListener());
                     incomingCall.accept(); // or incomingCall.decline();
                 }
             }

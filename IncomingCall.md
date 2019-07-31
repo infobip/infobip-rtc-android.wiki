@@ -23,7 +23,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
         IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
         Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
-        incomingCall.addEventListener(new DefaultCallEventListener());
+        incomingCall.setEventListener(new DefaultCallEventListener());
         incomingCall.accept();
     }
 };
@@ -49,7 +49,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
         IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
         Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
-        incomingCall.addEventListener(new DefaultCallEventListener());
+        incomingCall.setEventListener(new DefaultCallEventListener());
         incomingCall.decline();
     }
 };
