@@ -5,6 +5,7 @@
 * [`static OutgoingCall call(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callWithOptions)
 * [`static OutgoingCall callPhoneNumber(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumber)
 * [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumberWithOptions)
+* _BETA_ [`static OutgoingCall callSIP(CallSIPRequest callSIPRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
 * [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 * [`static Call getActiveCall()`](#getActiveCall)
 
@@ -271,6 +272,54 @@ CallRequest callRequest = new CallRequest(
 CallPhoneNumberOptions callPhoneNumberOptions = CallPhoneNumberOptions.builder().from("33755531044").build();
 
 OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions);
+Log.d("WebRTC", "Call: " + call);
+```
+
+<a name="callSIP"></a>
+## `static callSIP(callSIPRequest)`  
+### `BETA - This method is currently in beta phase, do not use it in production.`
+
+### Description
+Makes an outgoing call to SIP server located on given host address.
+
+### Arguments
+* `callSIPRequest`: [*CallSIPRequest*](./CallSIPRequest) - Data to be used when making outgoing call.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Created outgoing call.
+
+### Example
+```
+String token = obtainToken();
+CallSIPRequest callSIPRequest = new CallSIPRequest(
+    token,
+    getApplicationContext(),
+    "41793026727",
+    "1.2.3.4:5060",
+    new CallEventListener() {
+        @Override
+        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onHangup(CallHangupEvent callHangupEvent) {
+            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onError(CallErrorEvent callErrorEvent) {
+            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onRinging(CallRingingEvent callRingingEvent) {
+            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+        }
+    }
+);
+
+OutgoingCall call = InfobipRTC.callSIP(callSIPRequest);
 Log.d("WebRTC", "Call: " + call);
 ```
 
