@@ -2,7 +2,7 @@
 
 * [`void accept()`](#accept)
 * [`void decline()`](#decline)
-* [`String source()`](#source)
+* [`User source()`](#source)
 
 <a name="hangup"></a>
 ## `accept()`
@@ -22,7 +22,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     @Override
     public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
         IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
+        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source().getIdentity());
         incomingCall.setEventListener(new DefaultCallEventListener());
         incomingCall.accept();
     }
@@ -48,7 +48,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     @Override
     public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
         IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
+        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source().getIdentity());
         incomingCall.setEventListener(new DefaultCallEventListener());
         incomingCall.decline();
     }
@@ -60,13 +60,13 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 ## `source()`
 
 ### Description
-Returns identity of user who originated incoming call.
+Returns User who originated incoming call.
 
 ### Arguments
 none
 
 ### Returns
-[`String`](https://developer.android.com/reference/java/lang/String) - Caller's identity.
+[`User`](./User) - User who originated incoming call.
 
 ### Example
 ```
@@ -74,7 +74,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     @Override
     public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
         IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source());
+        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source().getIdentity());
     }
 };
 ```

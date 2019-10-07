@@ -1,18 +1,18 @@
 # `extends` [`Call`](./Call)
 
-* [`String destination()`](#destination)
+* [`User destination()`](#destination)
 
 <a name="destination"></a>
 ## `destination()`
 
 ### Description
-Returns destination which was called.
+Returns destination User which was called.
 
 ### Arguments
 none
 
 ### Returns
-[`String`](https://developer.android.com/reference/java/lang/String) - Destination to which call was placed.
+[`User`](./User) - Destination to which call was placed.
 
 ### Example
 ```
@@ -25,5 +25,5 @@ CallRequest callRequest = new CallRequest(
 );
 
 OutgoingCall call = InfobipRTC.call(callRequest);
-Toast.makeText(getApplicationContext(), "Destination: " + call.destination(), Toast.LENGTH_LONG);
+Toast.makeText(getApplicationContext(), "Destination: " + call.destination().getIdentity() + " " + call.destination().getDisplayName() , Toast.LENGTH_LONG);
 ```
