@@ -8,6 +8,10 @@
 * [`void speakerphone(boolean enabled)`](#speakerphone)
 * [`boolean muted()`](#muted)
 * [`boolean speakerphone()`](#isSpeakerphone)
+* [`int duration()`](#duration)
+* [`Date startTime()`](#startTime)
+* [`Date endTime()`](#endTime)
+* [`Date establishTime()`](#establishTime)
 
 <a name="id"></a>
 ## `id()`
@@ -312,4 +316,134 @@ CallRequest callRequest = new CallRequest(
 OutgoingCall call = InfobipRTC.call(callRequest);
 String speakerphoneOn = call.speakerphone() ? "on" : "off";
 Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
+```
+
+<a name="duration"></a>
+## `duration()`
+
+### Description
+Returns call duration in seconds calculated from the time call was established. Initially, duration is `0`.
+
+### Arguments
+none
+
+### Returns
+[`int`](https://developer.android.com/reference/java/lang/Integer) - Call duration
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+call.setEventListener(new CallEventListener() {
+    @Override
+    public void onHangup(CallHangupEvent callHangupEvent) {
+        int durationInSeconds = call.duration();
+        int seconds = durationInSeconds % 60;
+        long minutes = durationInSeconds / 60 % 60;
+        long hours = durationInSeconds / 3600;
+        String duration = String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds);
+        Toast.makeText(getApplicationContext(), "Duration: " + duration, Toast.LENGTH_LONG);
+    }
+});
+```
+
+<a name="startTime"></a>
+## `startTime()`
+
+### Description
+Returns time when the call started (but not yet established). Initially, startTime is `null`.
+
+### Arguments
+none
+
+### Returns
+[`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call started
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+Date startTime = call.startTime();
+Toast.makeText(getApplicationContext(), "Start time: " + call.startTime(), Toast.LENGTH_LONG).show();
+```
+
+<a name="endTime"></a>
+## `endTime()`
+
+### Description
+Returns time when the call finished. Initially, endTime is `null`.
+
+### Arguments
+none
+
+### Returns
+[`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call finished
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+call.setEventListener(new CallEventListener() {
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        call.hangup();
+    }
+
+    @Override
+    public void onHangup(CallHangupEvent callHangupEvent) {
+        Toast.makeText(getApplicationContext(), "End time: " + call.endTime(), Toast.LENGTH_LONG);
+    }
+});
+```
+
+<a name="establishTime"></a>
+## `establishTime()`
+
+### Description
+Returns time when the call was established. Initially, establishTime is `null`.
+
+### Arguments
+none
+
+### Returns
+[`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was established
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+call.setEventListener(new CallEventListener() {
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        Toast.makeText(getApplicationContext(), "Establish time: " + call.establishTime(), Toast.LENGTH_LONG);
+    }
+});
 ```
