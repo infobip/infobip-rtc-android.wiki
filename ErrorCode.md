@@ -67,6 +67,12 @@ none
             <td></td>
         </tr>
         <tr>
+            <td>5004</td>
+            <td>EC_CALL_TERMINATED</td>
+            <td>See note.</td>
+            <td>Call terminated.</td>
+        </tr>
+        <tr>
             <td>5050</td>
             <td>EC_CONNECTION_ERROR</td>
             <td>See note.</td>
@@ -76,7 +82,7 @@ none
             <td>5051</td>
             <td>EC_WEBRTC_ERROR</td>
             <td>See note.</td>
-            <td>Happens if something bad happened inside SDK during call that caused hangup. Description will contain error message or Unknown error. if message is not available.</td>
+            <td>Happens if something bad happened inside SDK during call that caused hangup. Description will contain error message or Unknown error if message is not available.</td>
         </tr>
         <tr>
             <td>5052</td>
