@@ -12,6 +12,10 @@
 * [`Date startTime()`](#startTime)
 * [`Date endTime()`](#endTime)
 * [`Date establishTime()`](#establishTime)
+* [`boolean hasLocalVideo()`](#hasLocalVideo)
+* [`boolean hasRemoteVideo()`](#hasRemoteVideo)
+* [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#setCameraOrientation)
+* [`VideoOptions.CameraOrientation cameraOrientation()`](#getCameraOrientation)
 
 <a name="id"></a>
 ## `id()`
@@ -445,5 +449,136 @@ call.setEventListener(new CallEventListener() {
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         Toast.makeText(getApplicationContext(), "Establish time: " + call.establishTime(), Toast.LENGTH_LONG);
     }
+});
+```
+
+<a name="hasLocalVideo"></a>
+## `hasLocalVideo()`
+
+### Description
+Returns information whether the current call has local video or not.
+
+### Arguments
+none
+
+### Returns
+[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Call has local video
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+CallOptions callOptions = CallOptions.builder()
+                          .video(true)
+                          .build();
+
+OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
+String hasLocalVideo = call.hasLocalVideo() ? "has" : "doesn't have";
+Toast.makeText(getApplicationContext(), "Call " + hasLocalVideo + " local video", Toast.LENGTH_LONG);
+```
+
+<a name="hasRemoteVideo"></a>
+## `hasRemoteVideo()`
+
+### Description
+Returns information whether the current call has remote video or not.
+
+### Arguments
+none
+
+### Returns
+[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Call has remote video
+
+### Example
+```
+IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
+    @Override
+    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
+        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+        String hasRemoteVideo = incomingCall.hasRemoteVideo() ? "has" : "doesn't have";
+        Log.d("WebRTC", "Call " + hasRemoteVideo + " remote video");
+    }
+};
+```
+
+<a name="setCameraOrientation"></a>
+## `cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`
+
+### Description
+Change local video orientation.
+
+### Arguments
+* `cameraOrientation`: [*VideoOptions.CameraOrientation*](./CameraOrientation) - Camera orientation.
+
+### Returns
+none
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+VideoOptions videoOptions = VideoOptions.builder()
+                            .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
+                            .build();
+
+CallOptions callOptions = CallOptions.builder()
+                          .video(true)
+                          .videoOptions(videoOptions)
+                          .build();
+
+OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
+call.setEventListener(new DefaultCallEventListener() {
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        call.cameraOrientation(VideoOptions.CameraOrientation.BACK);
+    }
+});
+```
+
+<a name="getCameraOrientation"></a>
+## `VideoOptions.CameraOrientation cameraOrientation()`
+
+### Description
+Get current camera orientation.
+
+### Arguments
+none
+
+### Returns
+
+[`VideoOptions.CameraOrientation`](./CameraOrientation) - Camera orientation.
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+VideoOptions videoOptions = VideoOptions.builder()
+                            .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
+                            .build();
+
+CallOptions callOptions = CallOptions.builder()
+                          .video(true)
+                          .videoOptions(videoOptions)
+                          .build();
+
+OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
+String cameraOrientation = call.cameraOrientation().name();
+Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
 });
 ```
