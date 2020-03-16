@@ -6,7 +6,9 @@
 * [`static OutgoingCall call(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callWithOptions)
 * [`static OutgoingCall callPhoneNumber(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumber)
 * [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumberWithOptions)
-* _BETA_ [`static OutgoingCall callSIP(CallSIPRequest callSIPRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
+* _BETA_ [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
+* _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestination)
+* _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestinationWithOptions)
 * [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 * [`static Call getActiveCall()`](#getActiveCall)
 
@@ -301,14 +303,14 @@ Log.d("WebRTC", "Call: " + call);
 ```
 
 <a name="callSIP"></a>
-## `static callSIP(callSIPRequest)`  
+## `static callSIP(callRequest)`  
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
-Makes an outgoing call to SIP server located on given host address.
+Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
 
 ### Arguments
-* `callSIPRequest`: [*CallSIPRequest*](./CallSIPRequest) - Data to be used when making outgoing call.
+* `callRequest`: [*CallRequest*](./CallRequest) - Data to be used when making outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Created outgoing call.
@@ -316,11 +318,10 @@ Makes an outgoing call to SIP server located on given host address.
 ### Example
 ```
 String token = obtainToken();
-CallSIPRequest callSIPRequest = new CallSIPRequest(
+CallRequest callRequest = new CallRequest(
     token,
     getApplicationContext(),
     "41793026727",
-    "1.2.3.4:5060",
     new CallEventListener() {
         @Override
         public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
@@ -344,7 +345,165 @@ CallSIPRequest callSIPRequest = new CallSIPRequest(
     }
 );
 
-OutgoingCall call = InfobipRTC.callSIP(callSIPRequest);
+OutgoingCall call = InfobipRTC.callSIP(callRequest);
+Log.d("WebRTC", "Call: " + call);
+```
+
+<a name="callDynamicDestination"></a>
+## `static callDynamicDestination(CallDynamicDestinationRequest)`  
+### `BETA - This method is currently in beta phase, do not use it in production.`
+
+### Description
+
+Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
+  
+Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is set in optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request example:  
+```
+POST example.com/webrtc HTTP/1.1
+Authorization:  Basic QWxpY2U6QWxpY2U=
+
+{
+  "source": "Alice",
+  "customData": {
+    "myUserId": "MyAlice"
+  }
+}
+```
+  
+In response, we expect `Content-Type` header to be present with `application/json` value, and JSON body with `action`, `source` and `destination` fields present as `string`s.  
+`action` should contain one of two values; `call` meaning we should place call to another WebRTC user, `call_phone_number` meaning we should place call to actual phone number.  
+`source` should contain value that we will display as caller when placing a call.
+`destination` should contain actual destination where you want call to be placed.  
+Response example:  
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+
+{
+  "action": "call_phone_number",
+  "source": "33712345678",
+  "destination": "41793026727"
+}
+```
+
+### Arguments
+* `callDynamicDestinationRequest`: [*CallDynamicDestinationRequest*](./CallDynamicDestinationRequest) - Data to be used when making outgoing call.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Created outgoing call.
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    new CallEventListener() {
+        @Override
+        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onHangup(CallHangupEvent callHangupEvent) {
+            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onError(CallErrorEvent callErrorEvent) {
+            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onRinging(CallRingingEvent callRingingEvent) {
+            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+        }
+    }
+);
+
+OutgoingCall call = InfobipRTC.callDynamicDestinationCall(callRequest);
+Log.d("WebRTC", "Call: " + call);
+```
+
+
+<a name="callDynamicDestinationWithOptions"></a>
+## `static callDynamicDestination(CallDynamicDestinationRequest, callOptions)``  
+### `BETA - This method is currently in beta phase, do not use it in production.`
+
+### Description
+
+Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
+  
+Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is set in optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request example:  
+```
+POST example.com/webrtc HTTP/1.1
+Authorization:  Basic QWxpY2U6QWxpY2U=
+
+{
+  "source": "Alice",
+  "customData": {
+    "myUserId": "MyAlice"
+  }
+}
+```
+  
+In response, we expect `Content-Type` header to be present with `application/json` value, and JSON body with `action`, `source` and `destination` fields present as `string`s.  
+`action` should contain one of two values; `call` meaning we should place call to another WebRTC user, `call_phone_number` meaning we should place call to actual phone number.  
+`source` should contain value that we will display as caller when placing a call.
+`destination` should contain actual destination where you want call to be placed.  
+Response example:  
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+
+{
+  "action": "call_phone_number",
+  "source": "33712345678",
+  "destination": "41793026727"
+}
+```
+
+### Arguments
+* `callDynamicDestinationRequest`: [*CallDynamicDestinationRequest*](./CallDynamicDestinationRequest) - Data to be used when making outgoing call.
+* `callOptions`: [*CallOptions*](./CallOptions) - Options to be used when making outgoing call.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Created outgoing call.
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    new CallEventListener() {
+        @Override
+        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onHangup(CallHangupEvent callHangupEvent) {
+            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onError(CallErrorEvent callErrorEvent) {
+            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onRinging(CallRingingEvent callRingingEvent) {
+            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+        }
+    }
+);
+
+CallOptions callOptions = CallOptions.builder().build();
+
+OutgoingCall call = InfobipRTC.callDynamicDestinationCall(callRequest, callOptions);
 Log.d("WebRTC", "Call: " + call);
 ```
 
