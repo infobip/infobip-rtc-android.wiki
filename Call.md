@@ -14,6 +14,8 @@
 * [`Date establishTime()`](#establishTime)
 * [`boolean hasLocalVideo()`](#hasLocalVideo)
 * [`boolean hasRemoteVideo()`](#hasRemoteVideo)
+* [`User source()`](#source)
+* [`User destination()`](#destination)
 * [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#setCameraOrientation)
 * [`VideoOptions.CameraOrientation cameraOrientation()`](#getCameraOrientation)
 
@@ -504,6 +506,55 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
         Log.d("WebRTC", "Call " + hasRemoteVideo + " remote video");
     }
 };
+```
+
+<a name="source"></a>
+## `source()`
+
+### Description
+Returns User who originated call.
+
+### Arguments
+none
+
+### Returns
+[`User`](./User) - User who originated call.
+
+### Example
+```
+IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
+    @Override
+    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
+        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+        Log.d("WebRTC", incomingCall.destination().getIdentity() + " received incoming call from:  " + incomingCall.source().getIdentity());
+    }
+};
+```
+
+<a name="destination"></a>
+## `destination()`
+
+### Description
+Returns destination User which was called.
+
+### Arguments
+none
+
+### Returns
+[`User`](./User) - Destination to which call was placed.
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+Toast.makeText(getApplicationContext(), call.source().getIdentity() + " is calling " + call.destination().getIdentity(), Toast.LENGTH_LONG);
 ```
 
 <a name="setCameraOrientation"></a>

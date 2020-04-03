@@ -3,7 +3,6 @@
 * [`void accept()`](#accept)
 * [`void accept(CallOptions callOptions)`](#acceptWithCallOptions)
 * [`void decline()`](#decline)
-* [`User source()`](#source)
 
 <a name="accept"></a>
 ## `accept()`
@@ -91,27 +90,4 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     }
 };
 ...
-```
-
-<a name="source"></a>
-## `source()`
-
-### Description
-Returns User who originated incoming call.
-
-### Arguments
-none
-
-### Returns
-[`User`](./User) - User who originated incoming call.
-
-### Example
-```
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
-        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received incoming call from:  " + incomingCall.source().getIdentity());
-    }
-};
 ```
