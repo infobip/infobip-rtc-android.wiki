@@ -1,9 +1,9 @@
-* [`User constructor(String identity, String displayName)`](#constructor)
+* [`User(String identity, String displayName)`](#constructor)
 * [`String getIdentity()`](./User.md/getIdentity)
 * [`String getDisplayName()`](#getDisplayName)
 
 <a name="constructor"></a>
-## `constructor(identity, displayName)`
+## `User(identity, displayName)`
 
 ### Description
 Creates new instance using given parameters.

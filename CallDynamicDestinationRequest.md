@@ -1,10 +1,12 @@
-* [`CallDynamicDestinationRequest constructor(String token, Context context, CallEventListener callEventListener)`](#constructor)
+# `extends` [`CallRequest`](./CallRequest)
+
+* [`CallDynamicDestinationRequest(String token, Context context, CallEventListener callEventListener)`](#constructor)
 * [`String getToken()`](#getToken)
 * [`Context getContext()`](#getContext)
 * [`CallEventListener getCallEventListener()`](#getCallEventListener)
 
 <a name="constructor"></a>
-## `constructor(token, context, callEventListener)`
+## `CallDynamicDestinationRequest(token, context, callEventListener)`
 
 ### Description
 Creates new instance using given parameters.
@@ -15,12 +17,12 @@ Creates new instance using given parameters.
 * `callEventListener`: [*CallEventListener*](./CallEventListener) - Interface with event methods that should be implemented, method per call event to be handled.
 
 ### Returns
-[`CallRequest`](./CallRequest) - Created instance.
+[`CallDynamicDestinationRequest`](./CallDynamicDestinationRequest) - Created instance.
 
 ### Example
 ```
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(
+CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
     token,
     getApplicationContext(),
     new CallEventListener() {
@@ -62,7 +64,7 @@ none
 ### Example
 ```
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(
+CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
     token,
     getApplicationContext(),
     "Alice",
@@ -89,7 +91,7 @@ CallRequest callRequest = new CallRequest(
     }
 );
 
-Log.d("WebRTC", "Token: " + callRequest.getToken());
+Log.d("WebRTC", "Token: " + callDynamicDestinationRequest.getToken());
 ```
 
 <a name="getContext"></a>
@@ -107,7 +109,7 @@ none
 ### Example
 ```
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(
+CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
     token,
     getApplicationContext(),
     "Alice",
@@ -134,7 +136,7 @@ CallRequest callRequest = new CallRequest(
     }
 );
 
-Log.d("WebRTC", "Context: " + callRequest.getContext());
+Log.d("WebRTC", "Context: " + callDynamicDestinationRequest.getContext());
 ```
 
 <a name="getCallEventListener"></a>
@@ -152,7 +154,7 @@ none
 ### Example
 ```
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(
+CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
     token,
     getApplicationContext(),
     "Alice",
@@ -179,5 +181,5 @@ CallRequest callRequest = new CallRequest(
     }
 );
 
-Log.d("WebRTC", "Call event listener: " + callRequest.getCallEventListener());
+Log.d("WebRTC", "Call event listener: " + callDynamicDestinationRequest.getCallEventListener());
 ```

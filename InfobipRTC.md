@@ -8,6 +8,8 @@
 * _BETA_ [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
 * _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestination)
 * _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestinationWithOptions)
+* [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws IllegalStatusException, MissingPermissionsException`](#callConversations)
+* [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callConversationsWithOptions)
 * [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 * [`static Call getActiveCall()`](#getActiveCall)
 
@@ -325,7 +327,7 @@ Log.d("WebRTC", "Call: " + call);
 ```
 
 <a name="callDynamicDestination"></a>
-## `static callDynamicDestination(CallDynamicDestinationRequest)`  
+## `static callDynamicDestination(callDynamicDestinationRequest)`  
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
@@ -371,7 +373,7 @@ Content-Type: application/json;charset=utf-8
 ### Example
 ```
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(
+CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
     token,
     getApplicationContext(),
     new CallEventListener() {
@@ -397,13 +399,12 @@ CallRequest callRequest = new CallRequest(
     }
 );
 
-OutgoingCall call = InfobipRTC.callDynamicDestinationCall(callRequest);
+OutgoingCall call = InfobipRTC.callDynamicDestination(callDynamicDestinationRequest);
 Log.d("WebRTC", "Call: " + call);
 ```
 
-
 <a name="callDynamicDestinationWithOptions"></a>
-## `static callDynamicDestination(CallDynamicDestinationRequest, callOptions)``  
+## `static callDynamicDestination(callDynamicDestinationRequest, callOptions)`
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
@@ -450,7 +451,7 @@ Content-Type: application/json;charset=utf-8
 ### Example
 ```
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(
+CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
     token,
     getApplicationContext(),
     new CallEventListener() {
@@ -478,7 +479,100 @@ CallRequest callRequest = new CallRequest(
 
 CallOptions callOptions = CallOptions.builder().build();
 
-OutgoingCall call = InfobipRTC.callDynamicDestinationCall(callRequest, callOptions);
+OutgoingCall call = InfobipRTC.callDynamicDestination(callDynamicDestinationRequest, callOptions);
+Log.d("WebRTC", "Call: " + call);
+```
+
+<a name="callConversations"></a>
+## `static callConversations(callConversationsRequest)`
+
+### Description
+Makes an outgoing call to Infobip Conversations platform. 
+
+### Arguments
+* `callConversationsRequest`: [*CallConversationsRequest*](./CallConversationsRequest) - Data to be used when making outgoing call.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Created outgoing call.
+
+### Example
+```
+String token = obtainToken();
+CallConversationsRequest callConversationsRequest = new CallConversationsRequest(
+    token,
+    getApplicationContext(),
+    new CallEventListener() {
+        @Override
+        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onHangup(CallHangupEvent callHangupEvent) {
+            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onError(CallErrorEvent callErrorEvent) {
+            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onRinging(CallRingingEvent callRingingEvent) {
+            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+        }
+    }
+);
+
+OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest);
+Log.d("WebRTC", "Call: " + call);
+```
+
+<a name="callConversationsWithOptions"></a>
+## `static callConversations(callConversationsRequest, callOptions)`
+
+### Description
+Makes an outgoing call to Infobip Conversations platform using provided call options.
+
+### Arguments
+* `callConversationsRequest`: [*CallConversationsRequest*](./CallConversationsRequest) - Data to be used when making outgoing call.
+* `callOptions`: [*CallOptions*](./CallOptions) - Options to be used when making outgoing call.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Created outgoing call.
+
+### Example
+```
+String token = obtainToken();
+CallConversationsRequest callConversationsRequest = new CallConversationsRequest(
+    token,
+    getApplicationContext(),
+    new CallEventListener() {
+        @Override
+        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onHangup(CallHangupEvent callHangupEvent) {
+            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onError(CallErrorEvent callErrorEvent) {
+            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onRinging(CallRingingEvent callRingingEvent) {
+            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+        }
+    }
+);
+
+CallOptions callOptions = CallOptions.builder().build();
+
+OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
 Log.d("WebRTC", "Call: " + call);
 ```
 

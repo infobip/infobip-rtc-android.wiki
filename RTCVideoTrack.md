@@ -13,7 +13,6 @@ Add a video renderer to get video from the video track in `proxy` field.
 ### Returns
 none
 
-
 <a name="removeSink"></a>
 ## `removeSink(VideoRenderer videoRenderer)`
 

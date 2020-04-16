@@ -1,11 +1,11 @@
-* [`CallRequest constructor(String token, Context context, String destination, CallEventListener callEventListener)`](#constructor)
+* [`CallRequest(String token, Context context, String destination, CallEventListener callEventListener)`](#constructor)
 * [`String getToken()`](#getToken)
 * [`Context getContext()`](#getContext)
 * [`String getDestination()`](#getDestination)
 * [`CallEventListener getCallEventListener()`](#getCallEventListener)
 
 <a name="constructor"></a>
-## `constructor(token, context, destination, callEventListener)`
+## `CallRequest(token, context, destination, callEventListener)`
 
 ### Description
 Creates new instance using given parameters.
