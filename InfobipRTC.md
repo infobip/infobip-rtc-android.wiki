@@ -10,6 +10,7 @@
 * _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestinationWithOptions)
 * [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws IllegalStatusException, MissingPermissionsException`](#callConversations)
 * [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callConversationsWithOptions)
+* [`static boolean isIncomingCall()`](#isIncomingCall)
 * [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 * [`static Call getActiveCall()`](#getActiveCall)
 
@@ -575,6 +576,35 @@ CallOptions callOptions = CallOptions.builder().build();
 OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
 Log.d("WebRTC", "Call: " + call);
 ```
+
+
+
+<a name="isIncomingCall"></a>
+## `static isIncomingCall(payload)`
+
+### Description
+Returns true if Push Notification is Incoming Call, else false.
+
+### Arguments
+* `payload`: [*Map<String, String>*](https://developer.android.com/reference/java/util/Map) - Payload received from push notification.
+
+### Returns
+`boolean` - true or false.
+
+### Example
+```
+class FcmService extends FirebaseMessagingService {
+    @Override
+    public void onMessageReceived(RemoteMessage remoteMessage) {
+        Map<String, String> payload = remoteMessage.getData();
+        if (InfobipRTC.isIncomingCall(payload)) {
+            InfobipRTC.handleIncomingCall(...);    
+        }
+    }
+}
+```
+
+
 
 <a name="handleIncomingCall"></a>
 ## `static handleIncomingCall(payload, context, incomingCallEventListener)`
