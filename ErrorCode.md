@@ -57,7 +57,7 @@ none
         <tr>
             <td>5002</td>
             <td>EC_VOICE_USER_BUSY</td>
-            <td>The end user is currently busy and can not receive the Voice call.</td>
+            <td>The end user is currently busy and can not receive a call.</td>
             <td></td>
         </tr>
         <tr>
