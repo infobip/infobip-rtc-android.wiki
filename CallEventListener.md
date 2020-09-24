@@ -2,6 +2,7 @@
 * [`void onHangup(CallHangupEvent callHangupEvent)`](#onHangup)
 * [`void onError(CallErrorEvent callErrorEvent)`](#onError)
 * [`void onRinging(CallRingingEvent callRingingEvent)`](#onRinging)
+* [`void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`](#onEarlyMedia)
 
 <a name="onEstablished"></a>
 ## `onEstablished(callEstablishedEvent)`
@@ -47,6 +48,18 @@ Method that fires when outgoing call starts ringing at other party's device.
 
 ### Arguments
 * `callRingingEvent`: [*CallRingingEvent*](./CallRingingEvent) - Event instance with all relevant data.
+
+### Returns
+none
+
+<a name="onEarlyMedia"></a>
+## `onEarlyMedia(callEarlyMediaEvent)`
+
+### Description
+Method that fires when there is a ringback tone from the other side. It is used for [*phone number*](./InfobipRTC#callPhoneNumber) calls only.
+
+### Arguments
+* `callEarlyMediaEvent`: [*CallEarlyMediaEvent*](./CallEarlyMediaEvent) - Event instance with all relevant data.
 
 ### Returns
 none
