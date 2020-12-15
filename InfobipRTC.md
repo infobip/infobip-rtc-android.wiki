@@ -5,9 +5,9 @@
 * [`static OutgoingCall call(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callWithOptions)
 * [`static OutgoingCall callPhoneNumber(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumber)
 * [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumberWithOptions)
-* _BETA_ [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
-* _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestination)
-* _BETA_ [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestinationWithOptions)
+* [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
+* [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestination)
+* [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callDynamicDestinationWithOptions)
 * [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws IllegalStatusException, MissingPermissionsException`](#callConversations)
 * [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws IllegalStatusException, MissingPermissionsException`](#callConversationsWithOptions)
 * [`static boolean isIncomingCall()`](#isIncomingCall)
@@ -282,7 +282,6 @@ Log.d("WebRTC", "Call: " + call);
 
 <a name="callSIP"></a>
 ## `static callSIP(callRequest)`  
-### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
@@ -329,7 +328,6 @@ Log.d("WebRTC", "Call: " + call);
 
 <a name="callDynamicDestination"></a>
 ## `static callDynamicDestination(callDynamicDestinationRequest)`  
-### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 
@@ -406,7 +404,6 @@ Log.d("WebRTC", "Call: " + call);
 
 <a name="callDynamicDestinationWithOptions"></a>
 ## `static callDynamicDestination(callDynamicDestinationRequest, callOptions)`
-### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 
