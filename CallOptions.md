@@ -1,7 +1,8 @@
 * [`static CallOptions.Builder builder()`](#builder)
 * [`boolean isVideo()`](#isVideo)
 * [`VideoOptions getVideoOptions()`](#getVideoOptions)
-
+\
+\
 <a name="builder"></a>
 ## `static builder()`
 
@@ -19,7 +20,8 @@ none
 CallOptions.Builder builder = CallOptions.builder();
 CallOptions callOptions = builder.build();
 ```
-
+\
+\
 <a name="isVideo"></a>
 ## `isVideo()`
 
@@ -36,7 +38,8 @@ none
 ```
 boolean video = CallOptions.builder().video(true).build().isVideo();
 ```
-
+\
+\
 <a name="getVideoOptions"></a>
 ## `getVideoOptions()`
 

@@ -1,6 +1,7 @@
 * [`static VideoOptions.Builder builder()`](#builder)
 * [`VideoOptions.CameraOrientation getCameraOrientation()`](#getCameraOrientation)
-
+\
+\
 <a name="builder"></a>
 ## `static builder()`
 
@@ -18,7 +19,8 @@ none
 VideoOptions.Builder builder = VideoOptions.builder();
 VideoOptions videoOptions = builder.build();
 ```
-
+\
+\
 <a name="getCameraOrientation"></a>
 ## `getCameraOrientation()`
 

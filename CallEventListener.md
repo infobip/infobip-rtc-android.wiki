@@ -3,7 +3,9 @@
 * [`void onError(CallErrorEvent callErrorEvent)`](#onError)
 * [`void onRinging(CallRingingEvent callRingingEvent)`](#onRinging)
 * [`void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`](#onEarlyMedia)
-
+* [`void onUpdated(CallUpdatedEvent callUpdatedEvent)`](#onUpdated)
+\
+\
 <a name="onEstablished"></a>
 ## `onEstablished(callEstablishedEvent)`
 
@@ -15,7 +17,8 @@ Method that fires when call between two parties is established and media starts 
 
 ### Returns
 none
-
+\
+\
 <a name="onHangup"></a>
 ## `onHangup(callHangupEvent)`
 
@@ -27,7 +30,8 @@ Method that fires when call that was established hangs up successfully.
 
 ### Returns
 none
-
+\
+\
 <a name="onError"></a>
 ## `onError(callErrorEvent)`
 
@@ -39,7 +43,8 @@ Method that fires when call fails with an error before it was established.
 
 ### Returns
 none
-
+\
+\
 <a name="onRinging"></a>
 ## `onRinging(callRingingEvent)`
 
@@ -51,7 +56,8 @@ Method that fires when outgoing call starts ringing at other party's device.
 
 ### Returns
 none
-
+\
+\
 <a name="onEarlyMedia"></a>
 ## `onEarlyMedia(callEarlyMediaEvent)`
 
@@ -60,6 +66,19 @@ Method that fires when there is a ringback tone from the other side. It is used 
 
 ### Arguments
 * `callEarlyMediaEvent`: [*CallEarlyMediaEvent*](./CallEarlyMediaEvent) - Event instance with all relevant data.
+
+### Returns
+none
+\
+\
+<a name="onUpdated"></a>
+## `onUpdated(callUpdatedEvent)`
+
+### Description
+Method that fires when call media is updated. Triggered when local or remote video is added to call or screen sharing started or stopped.
+
+### Arguments
+* `callUpdatedEvent`: [*CallUpdatedEvent*](./CallUpdatedEvent) - Received event with all relevant data.
 
 ### Returns
 none

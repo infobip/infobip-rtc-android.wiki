@@ -1,5 +1,7 @@
 * [`String id()`](#id)
+* [`String correlationId()`](#correlationId)
 * [`CallOptions callOptions()`](#callOptions)
+* [`RecordingOptions recordingOptions()`](#recordingOptions)
 * [`CallStatus status()`](#status)
 * [`void hangup()`](#hangup)
 * [`void setEventListener(CallEventListener callEventListener)`](#setEventListener)
@@ -14,11 +16,16 @@
 * [`Date establishTime()`](#establishTime)
 * [`boolean hasLocalVideo()`](#hasLocalVideo)
 * [`boolean hasRemoteVideo()`](#hasRemoteVideo)
+* [`void localVideo(boolean localVideo)`](#localVideo)
 * [`User source()`](#source)
 * [`User destination()`](#destination)
+* [`void startScreenShare(ScreenCapturer screenCapturer)`](#startScreenShare)
+* [`void stopScreenShare()`](#stopScreenShare)
+* [`boolean hasScreenShare()`](#hasScreenShare)
 * [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#setCameraOrientation)
 * [`VideoOptions.CameraOrientation cameraOrientation()`](#getCameraOrientation)
-
+\
+\
 <a name="id"></a>
 ## `id()`
 
@@ -44,7 +51,35 @@ CallRequest callRequest = new CallRequest(
 OutgoingCall call = InfobipRTC.call(callRequest);
 Toast.makeText(getApplicationContext(), "Call ID: " + call.id(), Toast.LENGTH_LONG);
 ```
+\
+\
+<a name="correlationId"></a>
+## `correlationId()`
 
+### Description
+Returns unique conversation identifier shared for every call leg included in single conversation.
+
+### Arguments
+none
+
+### Returns
+[`String`](https://developer.android.com/reference/java/lang/String) - Correlation ID.
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+Toast.makeText(getApplicationContext(), "Correlation ID: " + call.correlationId(), Toast.LENGTH_LONG);
+```
+\
+\
 <a name="callOptions"></a>
 ## `callOptions()`
 
@@ -71,7 +106,30 @@ CallOptions callOptions = CallOptions.builder().build();
 OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
 Toast.makeText(getApplicationContext(), "Call options: " + call.callOptions(), Toast.LENGTH_LONG);
 ```
+\
+\
+<a name="recordingOptions"></a>
+## `recordingOptions()`
 
+### Description
+Returns call recording options indicating whether audio and / or video stream is being recorded.
+
+### Arguments
+none
+
+### Returns
+[`RecordingOptions`](./RecordingOptions) - Recording options.
+
+### Example
+```
+Call call = InfobipRTC.getActiveCall();
+RecordingOptions recordingOptions = call.getRecordingOptions();
+Toast.makeText(getApplicationContext(),
+    String.format("Call audio stream recorded: %s, video stream recored: %s", recordingOptions.isAudio(), recordingOptions.isVideo()),
+    Toast.LENGTH_LONG);
+```
+\
+\
 <a name="status"></a>
 ## `status()`
 
@@ -97,7 +155,8 @@ CallRequest callRequest = new CallRequest(
 OutgoingCall call = InfobipRTC.call(callRequest);
 Toast.makeText(getApplicationContext(), "Call status: " + call.status(), Toast.LENGTH_LONG);
 ```
-
+\
+\
 <a name="hangup"></a>
 ## `hangup()`
 
@@ -128,7 +187,8 @@ call.setEventListener(new DefaultCallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="setEventListener"></a>
 ## `setEventListener(callEventListener)`
 
@@ -174,7 +234,8 @@ call.setEventListener(new CallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="mute"></a>
 ## `mute(shouldMute)`
 
@@ -205,7 +266,8 @@ call.setEventListener(new DefaultCallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="sendDTMF"></a>
 ## `sendDTMF(dtmf) throws ActionFailedException`
 
@@ -239,7 +301,8 @@ call.setEventListener(new DefaultCallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="speakerphone"></a>
 ## `speakerphone(enabled)`
 
@@ -270,6 +333,8 @@ call.setEventListener(new DefaultCallEventListener() {
     }
 });
 ```
+\
+\
 <a name="muted"></a>
 ## `muted()`
 
@@ -296,7 +361,8 @@ OutgoingCall call = InfobipRTC.call(callRequest);
 String muted = call.muted() ? "muted" : "not muted";
 Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
 ```
-
+\
+\
 <a name="isSpeakerphone"></a>
 ## `speakerphone()`
 
@@ -323,7 +389,8 @@ OutgoingCall call = InfobipRTC.call(callRequest);
 String speakerphoneOn = call.speakerphone() ? "on" : "off";
 Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
 ```
-
+\
+\
 <a name="duration"></a>
 ## `duration()`
 
@@ -359,7 +426,8 @@ call.setEventListener(new CallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="startTime"></a>
 ## `startTime()`
 
@@ -386,7 +454,8 @@ OutgoingCall call = InfobipRTC.call(callRequest);
 Date startTime = call.startTime();
 Toast.makeText(getApplicationContext(), "Start time: " + call.startTime(), Toast.LENGTH_LONG).show();
 ```
-
+\
+\
 <a name="endTime"></a>
 ## `endTime()`
 
@@ -422,7 +491,8 @@ call.setEventListener(new CallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="establishTime"></a>
 ## `establishTime()`
 
@@ -453,7 +523,8 @@ call.setEventListener(new CallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="hasLocalVideo"></a>
 ## `hasLocalVideo()`
 
@@ -483,7 +554,8 @@ OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
 String hasLocalVideo = call.hasLocalVideo() ? "has" : "doesn't have";
 Toast.makeText(getApplicationContext(), "Call " + hasLocalVideo + " local video", Toast.LENGTH_LONG);
 ```
-
+\
+\
 <a name="hasRemoteVideo"></a>
 ## `hasRemoteVideo()`
 
@@ -507,7 +579,27 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     }
 };
 ```
+\
+\
+<a name="localVideo"></a>
+## `localVideo(localVideo)`
 
+### Description
+Toggles whether local video should be enabled or not. For video calls it is enabled by default.
+
+### Arguments
+`localVideo`: *boolean* - Whether local video should be enabled or not.
+
+### Returns
+none
+
+### Example
+```
+Call call = InfobipRTC.getActiveCall();
+call.localVideo(true); // Start sending local video stream to remote peer
+```
+\
+\
 <a name="source"></a>
 ## `source()`
 
@@ -530,7 +622,8 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     }
 };
 ```
-
+\
+\
 <a name="destination"></a>
 ## `destination()`
 
@@ -556,7 +649,84 @@ CallRequest callRequest = new CallRequest(
 OutgoingCall call = InfobipRTC.call(callRequest);
 Toast.makeText(getApplicationContext(), call.source().getIdentity() + " is calling " + call.destination().getIdentity(), Toast.LENGTH_LONG);
 ```
+\
+\
+<a name="startScreenShare"></a>
+## `startScreenShare(ScreenCapturer screenCapturer)`
 
+### Description
+Starts sharing screen with remote peer. Needs to be called after CallEstablishedEvent is received.
+
+### Arguments
+[`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
+
+### Returns
+none
+
+### Example
+```
+public class Foo extends AppCompatActivity {
+    private Call call;
+    
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != 1) {
+            return;
+        }
+
+        ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
+        
+        Call call = InfobipRTC.getActiveCall();
+        call.startScreenShare(screenCapturer);
+    }
+
+    public void startScreenShare() {
+        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
+    }
+}
+```
+\
+\
+<a name="stopScreenShare"></a>
+## `stopScreenShare()`
+
+### Description
+Stops sharing screen with remote peer.
+
+### Arguments
+none
+
+### Returns
+none
+
+### Example
+```
+Call call = InfobipRTC.getActiveCall();
+call.stopScreenShare();
+```
+\
+\
+<a name="hasScreenShare"></a>
+## `hasScreenShare()`
+
+### Description
+Returns *true* if screen is being shared with remote peer, else *false*.
+
+### Arguments
+none
+
+### Returns
+[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether screen is being shared with remote peer or not
+
+### Example
+```
+Call call = InfobipRTC.getActiveCall();
+Log.d("WebRTC", String.format("Call %s is sharing screen: %s", call.id(), call.hasScreenShare()));
+```
+\
+\
 <a name="setCameraOrientation"></a>
 ## `cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`
 
@@ -595,7 +765,8 @@ call.setEventListener(new DefaultCallEventListener() {
     }
 });
 ```
-
+\
+\
 <a name="getCameraOrientation"></a>
 ## `VideoOptions.CameraOrientation cameraOrientation()`
 
