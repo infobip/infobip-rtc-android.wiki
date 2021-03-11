@@ -5,6 +5,7 @@
 * [`CallStatus status()`](#status)
 * [`void hangup()`](#hangup)
 * [`void setEventListener(CallEventListener callEventListener)`](#setEventListener)
+* [`void setNetworkQualityListener(NetworkQualityListener networkQualityListener)`](#setNetworkQualityListener)
 * [`void mute(boolean shouldMute)`](#mute)
 * [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
 * [`void speakerphone(boolean enabled)`](#speakerphone)
@@ -193,7 +194,7 @@ call.setEventListener(new DefaultCallEventListener() {
 ## `setEventListener(callEventListener)`
 
 ### Description
-Configures event handler for call events. There are 2 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), and ones that are configured per call basis (call events). This one handles call events.
+Configures event handler for call events. There are 3 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), ones that are configured per call basis (call events), and network quality events. This one handles call events.
 
 ### Arguments
 * `callEventListener`: [*CallEventListener*](./CallEventListener) - Interface with event methods that should be implemented, method per call event to be handled.
@@ -231,6 +232,50 @@ call.setEventListener(new CallEventListener() {
     @Override
     public void onRinging(CallRingingEvent callRingingEvent) {
         Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+    }
+});
+```
+\
+\
+<a name="setNetworkQualityListener"></a>
+## `setNetworkQualityListener(networkQualityListener)`
+
+### Description
+Configures event handler for network quality events. There are 3 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), ones that are configured per call basis (call events), and network quality events. This one handles network quality events.
+
+### Arguments
+* `networkQualityListener`: [*networkQualityListener*](./NetworkQualityListener) - Interface that should be implemented in order to handle network events properly.
+
+### Returns
+none
+
+### Example
+```
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+
+OutgoingCall call = InfobipRTC.call(callRequest);
+// Setting call event listener...
+call.setNetworkQualityListener(new NetworkQualityListener() {
+    @Override
+    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
+        runOnUiThread(() -> {
+            NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+            Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
+        });
+    }
+
+    @Override
+    public void onRemoteNetworkQualityChanged(NetworkQualityChangedEvent remoteNetworkQualityChangedEvent) {
+        runOnUiThread(() -> {
+            NetworkQuality networkQuality = remoteNetworkQualityChangedEvent.getNetworkQuality();
+            Log.d("WebRTC", String.format("Remote network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
+        });
     }
 });
 ```

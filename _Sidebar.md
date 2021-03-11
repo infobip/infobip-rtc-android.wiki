@@ -41,3 +41,6 @@
 - [CallUpdatedEvent](CallUpdatedEvent)
 - [CallHangupEvent](CallHangupEvent)
 - [CallErrorEvent](CallErrorEvent)
+- [NetworkQuality](NetworkQuality)
+- [NetworkQualityListener](NetworkQualityListener)
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
