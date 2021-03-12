@@ -15,6 +15,7 @@
 * [`static boolean isIncomingCall()`](#isIncomingCall)
 * [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 * [`static Call getActiveCall()`](#getActiveCall)
+* _BETA_ * [`static Conference joinConference(ConferenceRequest conferenceRequest)`](#joinConference)
 \
 \
 <a name="registerForActiveConnection"></a>
@@ -743,4 +744,68 @@ none
 ```
 Call activeCall = InfobipRTC.getActiveCall();
 Log.d("WebRTC", "Active call: " + activeCall);
+```
+\
+\
+<a name="joinConference"></a>
+## `static Conference joinConference(ConferenceRequest conferenceRequest)`
+### `BETA - This method is currently in beta phase.`
+
+### Description
+The user joins a conference call, where he might be alone or with participants already joined in the same conference room.
+The conference call will start as soon as at least one participant joins.
+
+### Arguments
+* `ConferenceRequest`: [*ConferenceRequest*](./ConferenceRequest) - Conference options used to configure the conference.
+
+
+### Returns
+
+[`Conference`](./Conference) - Instance of `Conference`, which can be used to track the status of your conference call, and do some actions (mute, leave...).
+
+### Example
+```
+String token = obtainToken();
+String conferenceId = "conference-demo"
+ConferenceRequest conferenceRequest = new ConferenceRequest(
+    getApplicationContext(), 
+    conferenceId, 
+    token, 
+    new ConferenceEventListener() { 
+        @Override
+        public void onJoined(JoinedEvent joinedEvent) {
+            Toast.makeText(getApplicationContext(), "You have joined the conference!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onLeft(LeftEvent leftEvent) {
+            Toast.makeText(getApplicationContext(), "You left the conference!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onUserJoined(UserJoinedEvent userJoinedEvent) {
+            Toast.makeText(getApplicationContext(), userJoinedEvent.getUser().getIdentity() + " joined the conference!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onUserMuted(UserMutedEvent userMutedEvent) {
+            Toast.makeText(getApplicationContext(), userMutedEvent.getIdentity() + " muted himself!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onUserUnmuted(UserUnmutedEvent userUnmutedEvent) {
+            Toast.makeText(getApplicationContext(), userMutedEvent.getIdentity() + " unmuted himself!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onUserLeft(UserLeftEvent userLeftEvent) {
+            Toast.makeText(getApplicationContext(), userMutedEvent.getIdentity() + " left the conference!", Toast.LENGTH_LONG);
+        }
+    
+        @Override
+        public void onError(ErrorEvent errorEvent) {
+            Toast.makeText(getApplicationContext(), "Conference error!", Toast.LENGTH_LONG);
+        }
+    };);
+    Conference conference = InfobipRTC.joinConference(conferenceRequest);
 ```

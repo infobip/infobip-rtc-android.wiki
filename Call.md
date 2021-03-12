@@ -194,7 +194,7 @@ call.setEventListener(new DefaultCallEventListener() {
 ## `setEventListener(callEventListener)`
 
 ### Description
-Configures event handler for call events. There are 3 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), ones that are configured per call basis (call events), and network quality events. This one handles call events.
+Configures event handler for [*call events*](./Events).
 
 ### Arguments
 * `callEventListener`: [*CallEventListener*](./CallEventListener) - Interface with event methods that should be implemented, method per call event to be handled.
@@ -241,7 +241,7 @@ call.setEventListener(new CallEventListener() {
 ## `setNetworkQualityListener(networkQualityListener)`
 
 ### Description
-Configures event handler for network quality events. There are 3 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), ones that are configured per call basis (call events), and network quality events. This one handles network quality events.
+Configures event handler for [*network quality events*](./Events).
 
 ### Arguments
 * `networkQualityListener`: [*networkQualityListener*](./NetworkQualityListener) - Interface that should be implemented in order to handle network events properly.
@@ -260,7 +260,7 @@ CallRequest callRequest = new CallRequest(
 );
 
 OutgoingCall call = InfobipRTC.call(callRequest);
-// Setting call event listener...
+
 call.setNetworkQualityListener(new NetworkQualityListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {

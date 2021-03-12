@@ -1,0 +1,2 @@
+## LeftEvent
+Contains no fields.

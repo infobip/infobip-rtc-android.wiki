@@ -150,36 +150,3 @@ none
 
 ### Returns
 [`CallEventListener`](./CallEventListener) - Value of `callEventListener` field.
-
-### Example
-```
-String token = obtainToken();
-CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDestinationRequest(
-    token,
-    getApplicationContext(),
-    "Alice",
-    new CallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(CallErrorEvent callErrorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
-);
-
-Log.d("WebRTC", "Call event listener: " + callDynamicDestinationRequest.getCallEventListener());
-```

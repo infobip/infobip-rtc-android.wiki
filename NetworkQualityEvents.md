@@ -13,7 +13,7 @@ CallRequest callRequest = new CallRequest(
 );
 
 OutgoingCall call = InfobipRTC.call(callRequest);
-// Setting call event listener...
+
 call.setNetworkQualityListener(new NetworkQualityListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {

@@ -1,16 +1,18 @@
 * [`User(String identity, String displayName)`](#constructor)
+* [`User(String identity, String displayName, boolean muted)`](#User)
 * [`String getIdentity()`](./User.md/getIdentity)
 * [`String getDisplayName()`](#getDisplayName)
+* [`boolean isMuted()`](#isMuted)
 
 <a name="constructor"></a>
 ## `User(identity, displayName)`
 
 ### Description
-Creates new instance using given parameters.
+Creates a new instance using given parameters.
 
 ### Arguments
-* `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing identity of the registered User.
-* `displayName`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing what should be displayed on device at call receiving end.
+* `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing identity of the registered user.
+* `displayName`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing what should be displayed on a device.
 
 ### Returns
 [`User`](./User.md) - Created instance.
@@ -20,8 +22,32 @@ Creates new instance using given parameters.
 String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
-User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with identity: " + registeredUser.getIdentity() + " and displayName: " + registeredUser.getDisplayName());
+User user = new User(identity, displayName);
+Log.d("WebRTC", "User with identity: " + user.getIdentity() + " and displayName: " + user.getDisplayName());
+```
+
+<a name="User"></a>
+## `User(identity, displayName, muted)`
+
+### Description
+Creates a new instance using given parameters.
+
+### Arguments
+* `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing identity of the registered user.
+* `displayName`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing what should be displayed on a device.
+* `muted`: [*boolean*](https://developer.android.com/reference/java/lang/Boolean) - Representing if user is muted or not.
+
+### Returns
+[`User`](./User.md) - Created instance.
+
+### Example
+```
+String identity = obtainIdentity();
+String displayName = obtainDisplayName();
+boolean muted = false; 
+
+User user = new User(identity, displayName, muted);
+Log.d("WebRTC", "User with identity: " + user.getIdentity() + " and displayName: " + user.getDisplayName() + " and muted: " + user.isMuted());
 ```
 
 <a name="getIdentity"></a>
@@ -41,8 +67,8 @@ none
 String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
-User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with identity: " + registeredUser.getIdentity());
+User user = new User(identity, displayName);
+Log.d("WebRTC", "User with identity: " + user.getIdentity());
 ```
 
 <a name="getDisplayName"></a>
@@ -62,6 +88,29 @@ none
 String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
-User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with displayName: " + registeredUser.getDisplayName());
+User user = new User(identity, displayName);
+Log.d("WebRTC", "User with displayName: " + user.getDisplayName());
+```
+
+<a name="isMuted"></a>
+## `isMuted()`
+
+### Description
+Getter for `muted` field.
+
+### Arguments
+none
+
+### Returns
+[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true if the user's audio is muted, otherwise false.
+
+
+### Example
+```
+String identity = obtainIdentity();
+String displayName = obtainDisplayName();
+boolean muted = false; 
+
+User user = new User(identity, displayName, muted);
+Log.d("WebRTC", user.isMuted() ? "User is muted." : "User is not muted.");
 ```

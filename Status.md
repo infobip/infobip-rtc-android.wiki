@@ -1,4 +1,4 @@
-## `enum Status`
+### `enum Status`
 * [`SUCCESS`](#success)
 * [`ERROR`](#error)
 \

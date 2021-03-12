@@ -5,7 +5,7 @@ We have prepared few tutorials for you to get you started:
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
-- [Network quality events](NetworkQualityEvents)
+- [Events](Events)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-android) that will give you everything you need to start building awesome RTC-enabled apps.
 
@@ -46,6 +46,17 @@ Reference documentation is also available:
 - [CallUpdatedEvent](CallUpdatedEvent)
 - [CallHangupEvent](CallHangupEvent)
 - [CallErrorEvent](CallErrorEvent)
+- [Conference](Conference)
+- [ConferenceRequest](ConferenceRequest)
+- [ConferenceEventListener](ConferenceEventListener)
+- [ConferenceStatus](ConferenceStatus)
+- [JoinedEvent](JoinedEvent)
+- [LeftEvent](LeftEvent)
+- [UserJoinedEvent](UserJoinedEvent)
+- [UserLeftEvent](UserLeftEvent)
+- [UserMutedEvent](UserMutedEvent)
+- [UserUnmutedEvent](UserUnmutedEvent)
+- [ErrorEvent](ErrorEvent)
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityListener](NetworkQualityListener)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
