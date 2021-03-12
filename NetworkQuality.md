@@ -4,7 +4,7 @@
 * [`FAIR`](#fair)
 * [`GOOD`](#good)
 * [`EXCELLENT`](#excellent)
-* [`int getScore()`](#get-score)
+* [`int getScore()`](#getScore)
 \
 \
 <a name="bad"></a>
@@ -41,7 +41,7 @@ The score value of this enum member is 4.
 #### Description
 The highest value network quality can have. The score value of this enum member is 5.
 
-<a name="get-score"></a>
+<a name="getScore"></a>
 ### `getScore()`
 
 #### Description
@@ -56,5 +56,5 @@ none
 ### Example
 ```
 NetworkQuality networkQuality = NetworkQuality.GOOD;
-console.log(networkQuality.getScore());
+Log.d("WebRTC", networkQuality.getScore());
 ```
