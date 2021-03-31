@@ -4,7 +4,7 @@
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build new instance of `RTCOptions`.
+Creates builder instance used to build a new instance of `RTCOptions`.
 
 ### Arguments
 none

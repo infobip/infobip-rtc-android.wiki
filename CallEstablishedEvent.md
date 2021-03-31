@@ -6,7 +6,7 @@
 ## `CallEstablishedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`
 
 ### Description
-Creates new instance of `CallEstablishedEvent`.
+Creates a new instance of `CallEstablishedEvent`.
 
 ### Arguments
 * `localRTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - Representing local video.

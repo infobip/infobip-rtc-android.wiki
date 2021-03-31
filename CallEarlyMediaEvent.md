@@ -4,7 +4,7 @@
 ## `CallEarlyMediaEvent()`
 
 ### Description
-Creates new instance of `CallEarlyMediaEvent`.
+Creates a new instance of `CallEarlyMediaEvent`.
 
 ### Arguments
 none

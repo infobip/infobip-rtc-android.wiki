@@ -5,7 +5,7 @@
 ## `CallErrorEvent(errorCode)`
 
 ### Description
-Creates new instance of `CallErrorEvent`.
+Creates a new instance of `CallErrorEvent`.
 
 ### Arguments
 * `errorCode`: [*ErrorCode*](./ErrorCode) - Error code that describes what caused call to fail.

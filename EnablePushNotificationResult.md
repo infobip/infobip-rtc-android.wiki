@@ -19,4 +19,4 @@ Status of enable push notification action
 Description for enable push action result, in case of failure contains error description
 
 ### Returns
-[`String`](https://developer.android.com/reference/java/lang/String) - Error descritption on failure, empty on success.
+[`String`](https://developer.android.com/reference/java/lang/String) - Error description on failure, empty on success.

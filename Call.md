@@ -162,7 +162,7 @@ Toast.makeText(getApplicationContext(), "Call status: " + call.status(), Toast.L
 ## `hangup()`
 
 ### Description
-Hangs up call, which ends up in both parties receiving hangup event, after hangup is processed by Infobip WebRTC platform.
+Hangs up call, which ends up in both parties receiving hangup event, after the hangup is processed by Infobip WebRTC platform.
 
 ### Arguments
 none
@@ -352,10 +352,10 @@ call.setEventListener(new DefaultCallEventListener() {
 ## `speakerphone(enabled)`
 
 ### Description
-Toggles whether sound should be played on speakerphone or not. When call is started, it is disabled by default.
+Toggles whether sound should be played on the speakerphone or not. When call is started, it is disabled by default.
 
 ### Arguments
-`enabled`: *boolean* - Whether sound should be played on speakerphone or not.
+`enabled`: *boolean* - Whether sound should be played on the speakerphone or not.
 
 ### Returns
 none
@@ -700,7 +700,7 @@ Toast.makeText(getApplicationContext(), call.source().getIdentity() + " is calli
 ## `startScreenShare(ScreenCapturer screenCapturer)`
 
 ### Description
-Starts sharing screen with remote peer. Needs to be called after CallEstablishedEvent is received.
+Starts sharing screen with the remote peer. Needs to be called after CallEstablishedEvent is received.
 
 ### Arguments
 [`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
@@ -738,7 +738,7 @@ public class Foo extends AppCompatActivity {
 ## `stopScreenShare()`
 
 ### Description
-Stops sharing screen with remote peer.
+Stops sharing screen with the remote peer.
 
 ### Arguments
 none

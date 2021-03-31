@@ -19,7 +19,7 @@ Creates new instance of `VideoRenderer`.
 ## `VideoRenderer(Context context, AttributeSet attributeSet)`
 
 ### Description
-Creates new instance of `VideoRenderer`.
+Creates a new instance of `VideoRenderer`.
 
 ### Arguments
 * `context`: [*Context*](https://developer.android.com/reference/android/content/Context) - Interface to global information about an application environment.

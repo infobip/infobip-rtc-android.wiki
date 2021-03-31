@@ -6,7 +6,7 @@
 ## `getId()`
 
 ### Description
-Error Code ID. Every code has it's unique identifier.
+Error Code ID. Every code has its unique identifier.
 
 ### Arguments
 none
@@ -18,7 +18,7 @@ none
 ## `getName()`
 
 ### Description
-Error Code name. Name conforms programming languages's enum notation.
+Error Code name. Name conforms to the programming language's enum notation.
 
 ### Arguments
 none

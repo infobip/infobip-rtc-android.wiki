@@ -5,7 +5,7 @@
 ## `UserUnmutedEvent(String identity)`
 
 ### Description
-Creates new instance of `UserUnmutedEvent`.
+Creates a new instance of `UserUnmutedEvent`.
 
 ### Arguments*
 * `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing identity of the user that unmuted himself.

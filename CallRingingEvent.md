@@ -4,7 +4,7 @@
 ## `CallRingingEvent()`
 
 ### Description
-Creates new instance of `CallRingingEvent`.
+Creates a new instance of `CallRingingEvent`.
 
 ### Arguments
 none

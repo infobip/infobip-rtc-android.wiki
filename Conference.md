@@ -185,10 +185,10 @@ conference.mute(true);
 ## `speakerphone(enabled)`
 
 ### Description
-Toggles whether the sound should be played on speakerphone or not. When the conference is started, the speakerphone is disabled by default.
+Toggles whether the sound should be played on the speakerphone or not. When the conference is started, the speakerphone is disabled by default.
 
 ### Arguments
-`enabled`: *boolean* - Whether sound should be played on speakerphone or not.
+`enabled`: *boolean* - Whether sound should be played on the speakerphone or not.
 
 ### Returns
 none

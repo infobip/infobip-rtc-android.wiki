@@ -5,7 +5,7 @@
 ## `CallHangupEvent(errorCode)`
 
 ### Description
-Creates new instance of `CallHangupEvent`.
+Creates a new instance of `CallHangupEvent`.
 
 ### Arguments
 * `errorCode`: [*ErrorCode*](./ErrorCode) - Error code that describes why call hung up.

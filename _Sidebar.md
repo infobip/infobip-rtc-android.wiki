@@ -12,7 +12,6 @@
 - [IncomingCall](IncomingCall)
 - [OutgoingCall](OutgoingCall)
 - [CallRequest](CallRequest)
-- [CallSIPRequest](CallSIPRequest)
 - [CallConversationsRequest](CallConversationsRequest)
 - [CallDynamicDestinationRequest](CallDynamicDestinationRequest)
 - [CallOptions](CallOptions)

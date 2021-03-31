@@ -5,7 +5,7 @@
 ## `ScreenCapturer(int screenCaptureIntentResult, Intent screenCaptureIntentData)`
 
 ### Description
-Creates new instance of `ScreenCapturer`.
+Creates a new instance of `ScreenCapturer`.
 
 ### Arguments
 * `screenCaptureIntentResult`: [*int*](https://developer.android.com/reference/java/lang/Integer) - Starting screen share activity result

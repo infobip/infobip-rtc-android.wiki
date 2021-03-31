@@ -7,7 +7,7 @@
 ## `CallUpdatedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`
 
 ### Description
-Creates new instance of `CallUpdatedEvent`.
+Creates a new instance of `CallUpdatedEvent`.
 
 ### Arguments
 * `localRTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - Representing local video.

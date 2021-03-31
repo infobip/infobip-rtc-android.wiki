@@ -5,7 +5,7 @@
 ## `IncomingCallEvent(incomingCall)`
 
 ### Description
-Creates new instance of `IncomingCallEvent`.
+Creates a new instance of `IncomingCallEvent`.
 
 ### Arguments
 * `incomingCall`: [*IncomingCall*](./IncomingCall) - Incoming call associated with event.
