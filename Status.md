@@ -1,17 +1,18 @@
-### `enum Status`
 * [`SUCCESS`](#success)
-* [`ERROR`](#error)
-\
-\
+* [`FAILURE`](#failure)
+
 <a name="success"></a>
-### `SUCCESS`
 
-#### Description
-Status indicating action succeeded
-\
-\
-<a name="error"></a>
-### `ERROR`
+## `SUCCESS`
 
-#### Description
-Status indicating action failed
+### Description
+
+Action finished with success.
+
+<a name="failure"></a>
+
+## `FAILURE`
+
+### Description
+
+Action finished with failure.

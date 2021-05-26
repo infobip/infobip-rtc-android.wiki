@@ -1,4 +1,3 @@
-## `enum CallStatus`
 * [`INITIALIZING`](#initializing)
 * [`CALLING`](#calling)
 * [`RINGING`](#ringing)
@@ -7,37 +6,49 @@
 * [`FINISHED`](#finished)
 
 <a name="initializing"></a>
-### `INITIALIZING`
 
-#### Description
+## `INITIALIZING`
+
+### Description
+
 Call is being created
 
 <a name="calling"></a>
-### `CALLING`
 
-#### Description
+## `CALLING`
+
+### Description
+
 Creating peer connection with remote user.
 
 <a name="ringing"></a>
-### `RINGING`
 
-#### Description
+## `RINGING`
+
+### Description
+
 Call is ringing on a remote device.
 
 <a name="established"></a>
-### `ESTABLISHED`
 
-#### Description
+## `ESTABLISHED`
+
+### Description
+
 Call accepted and established.
 
 <a name="finishing"></a>
-### `FINISHING`
 
-#### Description
+## `FINISHING`
+
+### Description
+
 Ending call.
 
 <a name="finished"></a>
-### `FINISHED`
 
-#### Description
+## `FINISHED`
+
+### Description
+
 Call ended.

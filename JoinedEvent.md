@@ -1,26 +1,29 @@
-* [`JoinedEvent(List<User> users)`](#JoinedEvent)
 * [`List<User> getUsers()`](#getUsers)
 
-<a name="JoinedEvent"></a>
-## `JoinedEvent(List<User> users)`
-
-### Description
-Creates a new instance of `JoinedEvent`.
-
-### Arguments
-* `List<User> users`: [*User*](./User) - Representing users already joined in the same conference room.
-
-### Returns
-[`JoinedEvent`](./JoinedEvent) - A created instance of JoinedEvent.
-
 <a name="getUsers"></a>
+
 ## `List<User> getUsers()`
 
 ### Description
-Getter for `users` field.
+
+Getter for the `users` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-* `List<User>`: [*List<User>*](./User) - value of `users` field.
+
+* `List<ConferenceUser>`: [`List<ConferenceUser>`](./ConferenceUser) - Value of the `users` field representing a list of
+  users who joined the conference room.
+
+### Example
+
+```java
+DefaultConferenceEventListener conferenceEventListener = new DefaultConferenceEventListener() {
+    @Override
+    public void onJoined(JoinedEvent joinedEvent) {
+        Log.d("WebRTC", String.format("Number of users in the conference is: %d", joinedEvent.getUsers().size()));
+    }
+};
+```

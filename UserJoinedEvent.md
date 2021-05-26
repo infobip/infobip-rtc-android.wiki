@@ -1,28 +1,28 @@
-* [`UserJoinedEvent(User user)`](#constructor)
-* [`User getUser()`](#getUser)
-
-<a name="constructor"></a>
-## `UserJoinedEvent(User user)`
-
-### Description
-Creates a new instance of `UserJoinedEvent`.
-
-### Arguments* 
-`User user`: [*User*](./User) - Representing user that joined the conference room.
-
-
-### Returns
-[`UserJoinedEvent`](./UserJoinedEvent) - Created instance.
-
+* [`ConferenceUser getUser()`](#getUser)
 
 <a name="getUser"></a>
-## `User getUser()`
+
+## `getUser()`
 
 ### Description
-Getter for `user` field.
+
+Getter for the `user` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-* `User`: [*User*](./User) - value of `user` field.
+
+* [`ConferenceUser`](./ConferenceUser) - Value of the `user` field representing the user who joined the conference room.
+
+### Example
+
+```java
+DefaultConferenceEventListener conferenceEventListener = new DefaultConferenceEventListener() {
+    @Override
+    public void onUserJoined(UserJoinedEvent userJoinedEvent) {
+        Log.d("WebRTC", String.format("%s joined the conference.", userJoinedEvent.getUser().getIdentity()));
+    }
+};
+```

@@ -1,26 +1,53 @@
-* [`IncomingCallEvent(IncomingCall incomingCall)`](#IncomingCallEvent)
-* [`String getIncomingCall()`](#getIncomingCall)
-
-<a name="IncomingCallEvent"></a>
-## `IncomingCallEvent(incomingCall)`
-
-### Description
-Creates a new instance of `IncomingCallEvent`.
-
-### Arguments
-* `incomingCall`: [*IncomingCall*](./IncomingCall) - Incoming call associated with event.
-
-### Returns
-[`IncomingCallEvent`](./IncomingCallEvent) - Created instance.
+* [`IncomingCall getIncomingCall()`](#getIncomingCall)
+* [`Map<String, String> getCustomData()`](#getCustomData)
 
 <a name="getIncomingCall"></a>
+
 ## `getIncomingCall()`
 
 ### Description
-Getter for `incomingCall` field.
+
+Getter for the `incomingCall` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`IncomingCall`](./IncomingCall) - Value of `incomingCall` field.
+
+* [`IncomingCall`](./IncomingCall) - Value of the `incomingCall` field representing the incoming call.
+
+### Example
+
+```java
+IncomingCallEventListener incomingCallEventListener = incomingCallEvent -> {     
+    IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+    Log.d("WebRTC", String.format("Received an incoming call from: %s", incomingCall.source()));
+};
+```
+
+<a name="getCustomData"></a>
+
+## `getCustomData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+* `none`
+
+### Returns
+
+* [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+  representing the additional custom information received with the incoming call.
+
+### Example
+
+```java
+IncomingCallEventListener incomingCallEventListener = incomingCallEvent -> {
+    Map<String, String> customData = incomingCallEvent.getCustomData();
+    Log.d("WebRTC", String.format("Received incoming call with custom data: %s", customData));
+};
+```

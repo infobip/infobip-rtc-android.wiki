@@ -1,4 +1,3 @@
-## `enum ConferenceStatus`
 * [`INITIALIZING`](#initializing)
 * [`JOINING`](#joining)
 * [`JOINED`](#joined)
@@ -6,31 +5,41 @@
 * [`LEFT`](#left)
 
 <a name="initializing"></a>
-### `INITIALIZING`
 
-#### Description
+## `INITIALIZING`
+
+### Description
+
 The conference is being created.
 
 <a name="joining"></a>
-### `JOINING`
 
-#### Description
-The user is joining the conference.
+## `JOINING`
+
+### Description
+
+The user is joining the conference room.
 
 <a name="joined"></a>
-### `JOINED`
 
-#### Description
-The conference is joined.
+## `JOINED`
+
+### Description
+
+The user joined the conference room.
 
 <a name="leaving"></a>
-### `LEAVING`
 
-#### Description
+## `LEAVING`
+
+### Description
+
 The user is leaving the conference room.
 
 <a name="left"></a>
-### `LEFT`
 
-#### Description
+## `LEFT`
+
+### Description
+
 The user left the conference room.

@@ -1,4 +1,5 @@
 ## Tutorials
+
 - [First-time setup](Setup)
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
@@ -6,6 +7,7 @@
 - [Events](Events)
 
 ## Reference documentation
+
 - [InfobipRTC](InfobipRTC)
 - [RTCOptions](RTCOptions)
 - [Call](Call)
@@ -45,6 +47,7 @@
 - [ConferenceRequest](ConferenceRequest)
 - [ConferenceEventListener](ConferenceEventListener)
 - [ConferenceStatus](ConferenceStatus)
+- [ConferenceUser](ConferenceUser)
 - [JoinedEvent](JoinedEvent)
 - [LeftEvent](LeftEvent)
 - [UserJoinedEvent](UserJoinedEvent)
@@ -55,3 +58,5 @@
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityListener](NetworkQualityListener)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [IllegalStatusException](IllegalStatusException)
+- [MissingPermissionsException](MissingPermissionsException)

@@ -1,4 +1,6 @@
-You can get our SDK through Gradle dependency which you pull from the jCenter maven repository. Just add this snippet to your `build.gradle`:
+You can get our SDK through Gradle dependency which you pull from the jCenter maven repository. Just add this snippet to
+your `build.gradle`:
+
 ```
 dependencies {
     ...

@@ -1,15 +1,21 @@
-Infobip RTC is an Android SDK which enables you to take advantage of Infobip platform by giving you the ability to enrich your Android applications with real-time communications in minimum time, while you focus on your application's user experience and business logic. We currently support audio and video calls between two web or app users, and phone calls between a web or an app user and actual phone device.
+Infobip RTC is an Android SDK which enables you to take advantage of Infobip platform by giving you the ability to
+enrich your Android applications with real-time communications in minimum time, while you focus on your application's
+user experience and business logic. We currently support audio and video calls between two web or app users, and phone
+calls between a web or an app user and actual phone device.
 
 We have prepared few tutorials for you to get you started:
+
 - [First-time setup](Setup)
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
 - [Permissions](Permissions)
 - [Events](Events)
 
-There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-android) that will give you everything you need to start building awesome RTC-enabled apps.
+There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-android) that will give you everything
+you need to start building awesome RTC-enabled apps.
 
 Reference documentation is also available:
+
 - [InfobipRTC](InfobipRTC)
 - [RTCOptions](RTCOptions)
 - [Call](Call)
@@ -49,6 +55,7 @@ Reference documentation is also available:
 - [ConferenceRequest](ConferenceRequest)
 - [ConferenceEventListener](ConferenceEventListener)
 - [ConferenceStatus](ConferenceStatus)
+- [ConferenceUser](ConferenceUser)
 - [JoinedEvent](JoinedEvent)
 - [LeftEvent](LeftEvent)
 - [UserJoinedEvent](UserJoinedEvent)
@@ -59,3 +66,5 @@ Reference documentation is also available:
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityListener](NetworkQualityListener)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [IllegalStatusException](IllegalStatusException)
+- [MissingPermissionsException](MissingPermissionsException)

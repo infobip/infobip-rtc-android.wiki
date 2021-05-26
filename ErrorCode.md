@@ -3,40 +3,55 @@
 * [`String getDescription()`](#getDescription)
 
 <a name="getId"></a>
+
 ## `getId()`
 
 ### Description
-Error Code ID. Every code has its unique identifier.
+
+Getter for the `id` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`int` - value of id field.
+
+* [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `id` field representing the error
+  code ID.
 
 <a name="getName"></a>
+
 ## `getName()`
 
 ### Description
-Error Code name. Name conforms to the programming language's enum notation.
+
+Getter for the `name` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`String`](https://developer.android.com/reference/java/lang/String) - value of name field.
+
+* [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing the
+  error code name.
 
 <a name="getDescription"></a>
+
 ## `getDescription()`
 
 ### Description
-Error Code description. Sentence that tells exactly what caused hangup.
+
+Getter for the `description` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`String`](https://developer.android.com/reference/java/lang/String) - value of description field.
+
+* [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `description` field representing
+  the error code description.
 
 ## Possible Values
 

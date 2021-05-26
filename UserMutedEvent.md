@@ -1,26 +1,28 @@
-* [`UserMutedEvent(String identity)`](#constructor)
-* [`String getIdentity()`](#getIdentity)
+* [`ConferenceUser getUser()`](#getUser)
 
-<a name="constructor"></a>
-## `UserMutedEvent(String identity)`
+<a name="getUser"></a>
 
-### Description
-Creates a new instance of `UserMutedEvent`.
-
-### Arguments*
-* `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing identity of the user that muted himself.
-
-### Returns
-[`UserMutedEvent`](./UserMutedEvent) - Created instance.
-
-<a name="getIdentity"></a>
-## `String getIdentity()`
+## `getUser()`
 
 ### Description
-Getter for `identity` field.
+
+Getter for the `user` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-* [*String*](https://developer.android.com/reference/java/lang/String) - value of `identity` field.
+
+* [`ConferenceUser`](./ConferenceUser) - Value of the `user` field representing the user who muted their audio.
+
+### Example
+
+```java
+DefaultConferenceEventListener conferenceEventListener = new DefaultConferenceEventListener() {
+    @Override
+    public void onUserMuted(UserMutedEvent userMutedEvent) {
+        Log.d("WebRTC", String.format("%s muted their audio.", userMutedEvent.getUser().getIdentity()));
+    }
+};
+```
