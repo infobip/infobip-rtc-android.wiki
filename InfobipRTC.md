@@ -215,10 +215,30 @@ Makes an outgoing call to another user of Infobip's WebRTC platform, using addit
 
 ### Example
 
+* Example of initiating call with video
+
 ```java
 String token = obtainToken();
 CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
 CallOptions callOptions = CallOptions.builder().video(true).build();
+OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
+```
+
+* Example of initiating call with video and recording turned on
+
+```java
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
+RecordingOptions recordingOptions = RecordingOptions
+                                      .builder()
+                                      .audio(true)
+                                      .video(true)
+                                      .build();
+CallOptions callOptions = CallOptions
+                            .builder()
+                            .video(true)
+                            .recordingOptions(recordingOptions)
+                            .build();
 OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
 ```
 
@@ -292,10 +312,29 @@ or landline), using additional options.
 
 ### Example
 
+* Example of initiating call to phone number
+
 ```java
 String token = obtainToken();
 CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793026727", new DefaultCallEventListener());
 CallPhoneNumberOptions callPhoneNumberOptions = CallPhoneNumberOptions.builder().from("33755531044").build();
+OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions);
+```
+
+* Example of initiating call to phone number with recording turned on
+
+```java
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793026727", new DefaultCallEventListener());
+RecordingOptions recordingOptions = RecordingOptions
+                                      .builder()
+                                      .audio(true)
+                                      .build();
+CallPhoneNumberOptions callPhoneNumberOptions = CallPhoneNumberOptions
+                            .builder()
+                            .from("33755531044")
+                            .recordingOptions(recordingOptions)
+                            .build();
 OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions);
 ```
 
@@ -368,10 +407,29 @@ to set up a SIP Trunk through the Infobip Portal (contact your account manager f
 
 ### Example
 
+* Example of initiating call to SIP server
+
 ```java
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793026727", new DefaultCallEventListener());
+CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
 CallOptions callOptions = CallOptions.builder().customData(Map.of("userId", "bgxy-as45-ddf3")).build();
+OutgoingCall call = InfobipRTC.callSIP(callRequest, callOptions);
+```
+
+* Example of initiating call to SIP server with recording turned on
+
+```java
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
+RecordingOptions recordingOptions = RecordingOptions
+                                      .builder()
+                                      .audio(true)
+                                      .build();
+CallOptions callOptions = CallOptions
+                            .builder()
+                            .recordingOptions(recordingOptions)
+                            .customData(Map.of("userId", "bgxy-as45-ddf3"))
+                            .build();
 OutgoingCall call = InfobipRTC.callSIP(callRequest, callOptions);
 ```
 
@@ -622,6 +680,8 @@ Makes an outgoing call to Infobip Conversations platform, using additional optio
 
 ### Example
 
+* Example of initiating call to Conversations
+
 ```java
 String token = obtainToken();
 CallConversationsRequest callConversationsRequest = new CallConversationsRequest(
@@ -630,6 +690,25 @@ CallConversationsRequest callConversationsRequest = new CallConversationsRequest
         new DefaultCallEventListener()
 );
 CallOptions callOptions = CallOptions.builder().customData(Map.of("userId", "bgxy-as45-ddf3")).build();
+OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
+```
+
+* Example of initiating call to Conversations with recording turned on
+
+```java
+String token = obtainToken();
+CallConversationsRequest callConversationsRequest = new CallConversationsRequest(token, getApplicationContext(), new DefaultCallEventListener());
+RecordingOptions recordingOptions = RecordingOptions
+                                      .builder()
+                                      .audio(true)
+                                      .video(true)
+                                      .build();
+CallOptions callOptions = CallOptions
+                            .builder()
+                            .video(true)
+                            .recordingOptions(recordingOptions)
+                            .customData(Map.of("userId", "bgxy-as45-ddf3"))
+                            .build();
 OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
 ```
 
