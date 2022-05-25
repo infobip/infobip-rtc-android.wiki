@@ -1,5 +1,7 @@
 # `extends` [`CallRequest`](./CallRequest)
 
+<img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
+
 - [`CallDynamicDestinationRequest(String token, Context context, CallEventListener callEventListener)`](#constructor)
 - [`String getToken()`](#getToken)
 - [`Context getContext()`](#getContext)

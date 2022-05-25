@@ -8,16 +8,25 @@
 - [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumberWithOptions)
 - [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
 - [`static OutgoingCall callSIP(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callSIPWithOptions)
-- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws MissingPermissionsException, IllegalStatusException`](#callDynamicDestination)
-- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callDynamicDestinationWithOptions)
+- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws MissingPermissionsException, IllegalStatusException`](#callDynamicDestination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
+- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callDynamicDestinationWithOptions) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
 - [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws MissingPermissionsException, IllegalStatusException`](#callConversations)
 - [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callConversationsWithOptions)
 - [`static boolean isIncomingCall()`](#isIncomingCall)
 - [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 - [`static Call getActiveCall()`](#getActiveCall)
 - [`static Conference getActiveConference()`](#getActiveConference)
-- _BETA_
-  - [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference)
+- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference)
+<img src="https://img.shields.io/badge/-BETA-blue" height="15"/>
+
+#### Calls API:
+
+- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application)
+<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options)
+<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall getActiveApplicationCall()`](#get-active-application-call)
+<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 <a name="registerForActiveConnection"></a>
 
@@ -435,7 +444,7 @@ OutgoingCall call = InfobipRTC.callSIP(callRequest, callOptions);
 
 <a name="callDynamicDestination"></a>
 
-## `callDynamicDestination(callDynamicDestinationRequest)`
+## `callDynamicDestination(callDynamicDestinationRequest)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
 ### Description
 
@@ -521,7 +530,7 @@ OutgoingCall call = InfobipRTC.callDynamicDestination(callDynamicDestinationRequ
 
 <a name="callDynamicDestinationWithOptions"></a>
 
-## `callDynamicDestination(callDynamicDestinationRequest, callOptions)`
+## `callDynamicDestination(callDynamicDestinationRequest, callOptions)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
 ### Description
 
@@ -838,9 +847,9 @@ Conference activeConference = InfobipRTC.getActiveConference();
 
 <a name="joinConference"></a>
 
-## `joinConference(conferenceRequest)`
+## `joinConference(conferenceRequest)` <img src="https://img.shields.io/badge/-BETA-blue" />
 
-### `BETA - This method is currently in beta phase.`
+### `This method is currently in beta phase.`
 
 ### Description
 
@@ -878,4 +887,108 @@ ConferenceRequest conferenceRequest = new ConferenceRequest(
         new DefaultConferenceEventListener()
 );
 Conference conference = InfobipRTC.joinConference(conferenceRequest);
+```
+
+\
+\
+<a name="call-application"></a>
+
+## `static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) -
+  Object containing all information needed to make an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Examples
+
+```java
+String token = obtainToken();
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
+ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
+```
+
+\
+\
+<a name="call-application-with-options"></a>
+
+## `static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) -
+  Object containing all information needed to make an application call.
+- `options`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Examples
+
+```java
+String token = obtainToken();
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
+CallOptions callOptions = CallOptions.builder().video(true).build();
+ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions);
+```
+
+\
+\
+<a name="get-active-application-call"></a>
+
+## `static ApplicationCall getActiveApplicationCall()` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Get currently active application call if exists.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the currently active application call. `null` if there is no active application call.
+
+### Example
+
+```java
+ApplicationCall activeApplicationCall = InfobipRTC.getActiveApplicationCall();
 ```

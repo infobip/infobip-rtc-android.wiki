@@ -388,7 +388,7 @@ none
 
 ### Throws
 
-`ActionFailedException` - if sending fails for any reason.
+[`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
 
 ### Example
 
