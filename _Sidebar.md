@@ -72,16 +72,14 @@
 - [ConferenceJoinedEvent](ConferenceJoinedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ConferenceLeftEvent](ConferenceLeftEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
-<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantDeafEvent](ParticipantDeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantJoinedEvent](ParticipantJoinedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantJoiningEvent](ParticipantJoiningEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantLeftEvent](ParticipantLeftEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantMutedEvent](ParticipantMutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent)
-<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantUndeafEvent](ParticipantUndeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [ParticipantUnmutedEvent](ParticipantUnmutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [Participant](Participant) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />

@@ -16,17 +16,13 @@
 - [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 - [`static Call getActiveCall()`](#getActiveCall)
 - [`static Conference getActiveConference()`](#getActiveConference)
-- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference)
-<img src="https://img.shields.io/badge/-BETA-blue" height="15"/>
+- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference) <img src="https://img.shields.io/badge/-BETA-blue" height="15"/>
 
 #### Calls API:
 
-- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application)
-<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options)
-<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static ApplicationCall getActiveApplicationCall()`](#get-active-application-call)
-<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall getActiveApplicationCall()`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 <a name="registerForActiveConnection"></a>
 
