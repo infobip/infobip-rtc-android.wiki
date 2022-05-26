@@ -16,7 +16,7 @@
 - [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
 - [`static Call getActiveCall()`](#getActiveCall)
 - [`static Conference getActiveConference()`](#getActiveConference)
-- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference) <img src="https://img.shields.io/badge/-Early_Access-yellow" height="15" />
+- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
 
 #### Calls API:
 
@@ -843,7 +843,7 @@ Conference activeConference = InfobipRTC.getActiveConference();
 
 <a name="joinConference"></a>
 
-## `joinConference(conferenceRequest)` <img src="https://img.shields.io/badge/-Early_Access-yellow" />
+## `joinConference(conferenceRequest)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
 
 ### `This method is currently in beta phase.`
 
