@@ -12,6 +12,7 @@
 - [`boolean muted()`](#muted)
 - [`void speakerphone(boolean enabled)`](#set-speakerphone)
 - [`boolean speakerphone()`](#get-speakerphone)
+- [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
 - [`void cameraVideo(boolean cameraVideo) throws ActionFailedException`](#camera-video)
 - [`boolean hasCameraVideo()`](#has-camera-video)
 - [`void startScreenShare(ScreenCapturer screenCapturer) throws ActionFailedException`](#start-screen-share)
@@ -523,6 +524,51 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
 String speakerphoneOn = applicationCall.speakerphone() ? "on" : "off";
 Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
+```
+
+\
+\
+<a name="sendDTMF"></a>
+
+## `sendDTMF(dtmf) throws ActionFailedException`
+
+### Description
+
+Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
+
+### Arguments
+
+- `dtmf`: [`String`](https://developer.android.com/reference/java/lang/String) - One of the allowed DTMF characters:
+  - digits: `0` to `9`
+  - letters: `A` to `D`
+  - symbols: `*` and `#`
+
+### Returns
+
+none
+
+### Throws
+
+[`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
+
+### Example
+
+```java
+String token = obtainToken();
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
+    token,
+    getApplicationContext(),
+    "45g2gql9ay4a2blu55uk1628",
+    new DefaultApplicationCallEventListener()
+);
+
+ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
+applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        applicationCall.sendDTMF("1");
+    }
+});
 ```
 
 \

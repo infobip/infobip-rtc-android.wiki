@@ -22,6 +22,8 @@
 
 - [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall callConversationsApplication(CallConversationsApplicationRequest callConversationsApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-conversation-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`static ApplicationCall callConversationsApplication(CallConversationsApplicationRequest callConversationsApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-conversation-application-with-options) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [`static ApplicationCall getActiveApplicationCall()`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 <a name="registerForActiveConnection"></a>
@@ -963,6 +965,86 @@ String token = obtainToken();
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
 CallOptions callOptions = CallOptions.builder().video(true).build();
 ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions);
+```
+
+\
+\
+<a name="call-conversation-application"></a>
+
+## `static ApplicationCall callConversationsApplication(CallConversationsApplicationRequest callConversationsApplicationRequest) throws MissingPermissionsException, IllegalStatusException` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to Infobip Conversations platform.
+
+### Arguments
+
+- `callConversationsApplicationRequest`: [`CallConversationsApplicationRequest`](./CallConversationsApplicationRequest) -
+  Object containing all information needed to make an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Examples
+
+```java
+String token = obtainToken();
+CallConversationsApplicationRequest callConversationsApplicationRequest = new CallConversationsApplicationRequest(token, getApplicationContext(), new DefaultApplicationCallEventListener());
+ApplicationCall applicationCall = InfobipRTC.callConversationsApplication(callConversationsApplicationRequest);
+```
+
+\
+\
+<a name="call-conversation-application-with-options"></a>
+
+## `static ApplicationCall callConversationsApplication(CallConversationsApplicationRequest callConversationsApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to Infobip Conversations platform.
+
+### Arguments
+
+- `callConversationsApplicationRequest`: [`CallConversationsApplicationRequest`](./CallConversationsApplicationRequest) -
+  Object containing all information needed to make an application call.
+- `options`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Examples
+
+```java
+String token = obtainToken();
+CallConversationsApplicationRequest callConversationsApplicationRequest = new CallConversationsApplicationRequest(token, getApplicationContext(), new DefaultApplicationCallEventListener());
+CallOptions callOptions = CallOptions.builder().video(true).build();
+ApplicationCall applicationCall = InfobipRTC.callConversationsApplication(callConversationsApplicationRequest, callOptions);
 ```
 
 \

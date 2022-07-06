@@ -379,8 +379,10 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Arguments
 
-- `dtmf`: [*String*](https://developer.android.com/reference/java/lang/String) -
-One of the allowed DTMF characters (digits from `0` to `9`, `*` and `#`).
+- `dtmf`: [`String`](https://developer.android.com/reference/java/lang/String) - One of the allowed DTMF characters:
+    - digits: `0` to `9`
+    - letters: `A` to `D`
+    - symbols: `*` and `#`
 
 ### Returns
 
