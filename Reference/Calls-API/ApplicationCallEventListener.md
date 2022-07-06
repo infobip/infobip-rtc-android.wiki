@@ -21,6 +21,8 @@
 - [`void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`](#on-participant-unmuted)
 - [`void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`](#on-participant-deaf)
 - [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
+- [`void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`](#on-participant-started-talking)
+- [`void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 \
 \
 <a name="on-ringing"></a>
@@ -417,3 +419,38 @@ Method that is triggered when another participant has been undeafened in the con
 ### Returns
 
 - `none`
+\
+\
+<a name="on-participant-started-talking"></a>
+
+## `void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`
+
+### Description
+
+Method that is triggered when another participant starts talking in the conference.
+
+### Arguments
+
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event instance with all relevant data.
+
+### Returns
+
+- `none`
+\
+\
+<a name="on-participant-stopped-talking"></a>
+
+## `void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`
+
+### Description
+
+Method that is triggered when another participant stops talking in the conference.
+
+### Arguments
+
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance with all relevant data.
+
+### Returns
+
+- `none`
+
