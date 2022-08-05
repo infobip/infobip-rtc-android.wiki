@@ -21,6 +21,7 @@
 - [`RTCVideoTrack localCameraTrack()`](#local-camera-track)
 - [`RTCVideoTrack localScreenShareTrack()`](#local-screen-share-track)
 - [`void setEventListener(ApplicationCallEventListener applicationCallEventListener)`](#set-event-listener)
+- [`ApplicationCallEventListener getEventListener()`](#get-event-listener)
 - [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#set-camera-orientation)
 - [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
 - [`void hangup()`](#hangup)
@@ -855,6 +856,40 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
     }
     ...
 });
+```
+
+\
+\
+<a name="get-event-listener"></a>
+
+## `ApplicationCallEventListener getEventListener()`
+
+### Description
+
+Returns event handler for application call events.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCallEventListener`](./ApplicationCallEventListener) -
+  Interface that should be implemented in order to handle application call events properly.
+
+### Example
+
+```java
+String token = obtainToken();
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
+    token,
+    getApplicationContext(),
+    "45g2gql9ay4a2blu55uk1628",
+    new DefaultApplicationCallEventListener()
+);
+
+ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
+ApplicationCallEventListener applicationCallEventListener = applicationCall.getEventListener();
 ```
 
 \

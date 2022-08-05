@@ -1,56 +1,10 @@
 # `extends` [`ApplicationCall`](./ApplicationCall)
 
-- [`void setEventListener(ApplicationCallEventListener applicationCallEventListener)`](#set-event-listener)
 - [`String from()`](#from)
 - [`String fromDisplayName()`](#from-display-name)
 - [`void accept()`](#accept)
 - [`void accept(CallOptions callOptions)`](#accept-with-call-options)
 - [`void decline()`](#decline)
-\
-\
-<a name="set-event-listener"></a>
-
-## `void setEventListener(ApplicationCallEventListener applicationCallEventListener)`
-
-### Description
-
-Configures event handler for application call events.
-
-### Arguments
-
-- `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Interface that should be
-  implemented in order to receive and handle application call events properly.
-
-### Returns
-
-- `none`
-
-### Example
-
-```java
-conference.setEventListener(new ApplicationCallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(CallErrorEvent callErrorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
-);
-```
 
 \
 \

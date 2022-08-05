@@ -2,6 +2,7 @@
 - [`ConferenceStatus status()`](#status)
 - [`void leave()`](#leave)
 - [`void setEventListener(ConferenceEventListener conferenceEventListener)`](#setEventListener)
+- [`ConferenceEventListener getEventListener()`](#getEventListener)
 - [`void mute(boolean shouldMute)`](#mute)
 - [`boolean muted()`](#muted)
 - [`void speakerphone(boolean enabled)`](#speakerphone)
@@ -112,7 +113,7 @@ Configures event handler for [`conference events`](./Events).
 ### Example
 
 ```java
-conference..setEventListener(new ConferenceEventListener() {
+conference.setEventListener(new ConferenceEventListener() {
     @Override
     public void onJoined(JoinedEvent joinedEvent) {
         Toast.makeText(getApplicationContext(), String.format("You have joined the conference. Number of users in the conference is: %d",
@@ -150,6 +151,37 @@ conference..setEventListener(new ConferenceEventListener() {
         Toast.makeText(getApplicationContext(), String.format("Conference error: %s.", errorEvent.getErrorCode().getDescription()), Toast.LENGTH_LONG).show();
     }
 });
+```
+
+<a name="getEventListener"></a>
+
+## `getEventListener()`
+
+### Description
+
+Returns event handler for [*conference events*](./Events).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ConferenceEventListener`](./ConferenceEventListener) -
+  Interface that should be implemented in order to handle conference events properly.
+
+### Example
+
+```java
+String token = obtainToken();
+ConferenceRequest conferenceRequest = new ConferenceRequest(
+    getApplicationContext(),
+    "conference-demo",
+    token,
+    new DefaultConferenceEventListener()
+);
+Conference conference = InfobipRTC.joinConference(conferenceRequest);
+ConferenceEventListener conferenceEventListener = conference.getEventListener();
 ```
 
 <a name="mute"></a>

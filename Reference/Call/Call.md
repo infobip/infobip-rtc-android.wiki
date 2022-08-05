@@ -5,6 +5,7 @@
 - [`CallStatus status()`](#status)
 - [`void hangup()`](#hangup)
 - [`void setEventListener(CallEventListener callEventListener)`](#setEventListener)
+- [`CallEventListener getEventListener()`](#getEventListener)
 - [`void setNetworkQualityListener(NetworkQualityListener networkQualityListener)`](#setNetworkQualityListener)
 - [`void mute(boolean shouldMute)`](#mute)
 - [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
@@ -276,6 +277,39 @@ call.setEventListener(new CallEventListener() {
         Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
     }
 });
+```
+
+\
+\
+<a name="getEventListener"></a>
+
+## `getEventListener()`
+
+### Description
+
+Returns event handler for [*call events*](./Events).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CallEventListener`](./CallEventListener) - 
+Interface that should be implemented in order to handle call events properly.
+
+### Example
+
+```java
+String token = obtainToken();
+CallRequest callRequest = new CallRequest(
+    token,
+    getApplicationContext(),
+    "Alice",
+    new DefaultCallEventListener()
+);
+OutgoingCall call = InfobipRTC.call(callRequest);
+CallEventListener callEventListener = call.getEventListener();
 ```
 
 \
