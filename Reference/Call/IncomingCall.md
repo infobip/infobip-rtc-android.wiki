@@ -1,7 +1,7 @@
 # `extends` [`Call`](./Call)
 
 - [`void accept()`](#accept)
-- [`void accept(CallOptions callOptions)`](#acceptWithCallOptions)
+- [`void accept(CallOptions callOptions)`](#accept-with-call-options)
 - [`void decline()`](#decline)
 
 <a name="accept"></a>
@@ -14,11 +14,11 @@ Accepts incoming call, which ends up in both parties receiving established event
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -35,7 +35,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 ...
 ```
 
-<a name="acceptWithCallOptions"></a>
+<a name="accept-with-call-options"></a>
 
 ## `accept(CallOptions callOptions)`
 
@@ -46,11 +46,11 @@ This method overrides call options and lets you accept call with different ones.
 
 ### Arguments
 
-- `callOptions`: [*CallOptions*](./CallOptions) - Call options.
+- `callOptions`: [`CallOptions`](./CallOptions) - Call options.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -88,11 +88,11 @@ after decline is processed by Infobip WebRTC platform.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 

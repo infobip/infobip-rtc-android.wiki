@@ -1,8 +1,8 @@
 - [`ConferenceRequest(Context context, String conferenceId, String token, ConferenceEventListener conferenceEventListener)`](#constructor)
-- [`Context getContext()`](#getContext)
-- [`String getConferenceId()`](#getConferenceId)
-- [`String getToken()`](#getToken)
-- [`ConferenceEventListener getConferenceEventListener()`](#getConferenceEventListener)
+- [`Context getContext()`](#get-context)
+- [`String getConferenceId()`](#get-conference-id)
+- [`String getToken()`](#get-token)
+- [`ConferenceEventListener getConferenceEventListener()`](#get-conference-event-listener)
 
 <a name="constructor"></a>
 
@@ -41,7 +41,7 @@ ConferenceRequest conferenceRequest = new ConferenceRequest(
 );
 ```
 
-<a name="getContext"></a>
+<a name="get-context"></a>
 
 ## `getContext()`
 
@@ -63,7 +63,7 @@ Getter for the `context` field.
 conferenceRequest.getContext();
 ```
 
-<a name="getConferenceId"></a>
+<a name="get-conference-id"></a>
 
 ## `getConferenceId()`
 
@@ -85,7 +85,7 @@ Getter for the `conferenceId` field.
 conferenceRequest.getConferenceId();
 ```
 
-<a name="getToken"></a>
+<a name="get-token"></a>
 
 ## `getToken()`
 
@@ -107,7 +107,7 @@ Getter for the `token` field.
 conferenceRequest.getToken();
 ```
 
-<a name="getConferenceEventListener"></a>
+<a name="get-conference-event-listener"></a>
 
 ## `getConferenceEventListener()`
 

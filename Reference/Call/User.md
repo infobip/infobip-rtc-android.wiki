@@ -1,7 +1,7 @@
-- [`String getIdentity()`](#getIdentity)
-- [`String getDisplayName()`](#getDisplayName)
+- [`String getIdentity()`](#get-identity)
+- [`String getDisplayName()`](#get-display-name)
 
-<a name="getIdentity"></a>
+<a name="get-identity"></a>
 
 ## `getIdentity()`
 
@@ -26,7 +26,7 @@ User source = call.source();
 String identity = source.getIdentity();
 ```
 
-<a name="getDisplayName"></a>
+<a name="get-display-name"></a>
 
 ## `getDisplayName()`
 

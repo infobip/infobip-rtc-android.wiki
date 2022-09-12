@@ -4,19 +4,23 @@
 - [`List<Participant> getParticipants()`](#get-participants)
 \
 \
-<a name="participant-joined-event"></a>
+<a name="conference-joined-event"></a>
 
 ## `ConferenceJoinedEvent(Participant participant)`
 
 ### Description
 
-Creates a new instance of `ConferenceJoinedEvent`.
+Creates a new instance of `ConferenceJoinedEvent` which contains data about the conference that has been joined.
+Contains data about the conference id, name, and the participants already inside the conference.
 
 ### Arguments
 
-- `id`: [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id associated with this event.
-- `name`: [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name associated with this event.
-- `participants`: [`List<Participant>`](./Participant) - Represents the list of participants associated with this event.
+- `id`: [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the conference that was joined, for
+which this event has been received.
+- `name`: [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name of the conference that has been
+joined, for which this event has been received.
+- `participants`: [`List<Participant>`](./Participant) - Represents the list of participants already inside of the conference,
+for which this event has been received.
 
 ### Returns
 
@@ -29,7 +33,7 @@ Creates a new instance of `ConferenceJoinedEvent`.
 
 ### Description
 
-Returns the id associated with this event.
+Returns the id of the joined conference.
 
 ### Arguments
 
@@ -37,7 +41,8 @@ Returns the id associated with this event.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id associated with this event.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the conference that was joined, for
+which this event has been received.
 
 \
 \
@@ -47,7 +52,7 @@ Returns the id associated with this event.
 
 ### Description
 
-Returns the name associated with this event.
+Returns the name of the conference that was joined.
 
 ### Arguments
 
@@ -55,7 +60,8 @@ Returns the name associated with this event.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name associated with this event.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name of the conference that has been
+joined, for which this event has been received.
 
 \
 \
@@ -65,7 +71,7 @@ Returns the name associated with this event.
 
 ### Description
 
-Returns the list of participants associated with this event.
+Returns the list of participants already inside of the conference
 
 ### Arguments
 
@@ -73,4 +79,5 @@ Returns the list of participants associated with this event.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the list of participants associated with this event.
+- [`List<Participant>`](./Participant) - Represents the list of participants already inside of the
+conference, for which this event has been received.

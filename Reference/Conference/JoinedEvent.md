@@ -1,6 +1,6 @@
-- [`List<User> getUsers()`](#getUsers)
+- [`List<User> getUsers()`](#get-users)
 
-<a name="getUsers"></a>
+<a name="get-users"></a>
 
 ## `List<User> getUsers()`
 
@@ -14,7 +14,7 @@ Getter for the `users` field.
 
 ### Returns
 
-- `List<ConferenceUser>`: [`List<ConferenceUser>`](./ConferenceUser) - Value of the `users` field representing a list of
+- [`List<ConferenceUser>`](./ConferenceUser) - Value of the `users` field representing a list of
   users who joined the conference room.
 
 ### Example

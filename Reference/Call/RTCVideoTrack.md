@@ -1,7 +1,7 @@
-- [`void addSink(VideoRenderer videoRenderer)`](#addSink)
-- [`void removeSink(VideoRenderer videoRenderer)`](#removeSink)
+- [`void addSink(VideoRenderer videoRenderer)`](#add-sink)
+- [`void removeSink(VideoRenderer videoRenderer)`](#remove-sink)
 
-<a name="addSink"></a>
+<a name="add-sink"></a>
 
 ## `addSink(VideoRenderer videoRenderer)`
 
@@ -11,13 +11,13 @@ Add a video renderer to get video from the video track in `proxy` field.
 
 ### Arguments
 
-- `videoRenderer`: [*VideoRenderer*](./VideoRenderer) - Video renderer that receives video.
+- `videoRenderer`: [`VideoRenderer`](./VideoRenderer) - Video renderer that receives video.
 
 ### Returns
 
-none
+- `none`
 
-<a name="removeSink"></a>
+<a name="remove-sink"></a>
 
 ## `removeSink(VideoRenderer videoRenderer)`
 
@@ -27,8 +27,8 @@ Remove a video renderer to stop receiving video from the video track in `proxy` 
 
 ### Arguments
 
-- `videoRenderer`: [*VideoRenderer*](./VideoRenderer) - The video renderer that should no longer receive video.
+- `videoRenderer`: [`VideoRenderer`](./VideoRenderer) - The video renderer that should no longer receive video.
 
 ### Returns
 
-none
+- `none`

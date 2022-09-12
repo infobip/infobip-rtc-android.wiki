@@ -1,8 +1,8 @@
 - [`static CallOptions.Builder builder()`](#builder)
-- [`boolean isVideo()`](#isVideo)
-- [`RecordingOptions getRecordingOptions()`](#getRecordingOptions)
-- [`VideoOptions getVideoOptions()`](#getVideoOptions)
-- [`Map<String, String> getCustomData()`](#getCustomData)
+- [`boolean isVideo()`](#is-video)
+- [`RecordingOptions getRecordingOptions()`](#get-recording-options)
+- [`VideoOptions getVideoOptions()`](#get-video-options)
+- [`Map<String, String> getCustomData()`](#get-custom-data)
 
 \
 \
@@ -16,11 +16,11 @@ Creates builder instance used to build a new instance of `CallOptions`.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`CallOptions.Builder`](./CallOptions) - instance of builder.
+- [`CallOptions.Builder`](./CallOptions) - instance of builder.
 
 ### Example
 
@@ -31,7 +31,7 @@ CallOptions callOptions = builder.build();
 
 \
 \
-<a name="isVideo"></a>
+<a name="is-video"></a>
 
 ## `isVideo()`
 
@@ -41,11 +41,11 @@ Getter for `video` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `video` field.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `video` field.
 
 ### Example
 
@@ -55,7 +55,7 @@ boolean video = CallOptions.builder().video(true).build().isVideo();
 
 \
 \
-<a name="getRecordingOptions"></a>
+<a name="get-recording-options"></a>
 
 ## `getRecordingOptions()`
 
@@ -65,11 +65,11 @@ Getter for `recordingOptions` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
+- [`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
 
 ### Example
 
@@ -84,7 +84,7 @@ RecordingOptions recordingOptions = CallOptions.builder().recordingOptions(recor
 
 \
 \
-<a name="getVideoOptions"></a>
+<a name="get-video-options"></a>
 
 ## `getVideoOptions()`
 
@@ -94,11 +94,11 @@ Getter for `videoOptions` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`VideoOptions`](./VideoOptions) - value of `videoOptions` field.
+- [`VideoOptions`](./VideoOptions) - value of `videoOptions` field.
 
 ### Example
 
@@ -112,7 +112,7 @@ VideoOptions videoOptions = CallOptions.builder().videoOptions(videoOptions).bui
 
 \
 \
-<a name="getCustomData"></a>
+<a name="get-custom-data"></a>
 
 ## `getCustomData()`
 
@@ -122,11 +122,11 @@ Getter for `customData` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
   representing the additional custom information added to the call options
 
 ### Example

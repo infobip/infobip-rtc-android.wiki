@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ParticipantDeafEvent`.
+Creates a new instance of `ParticipantDeafEvent` which contains data describing which participant
+has been deafened.
 
 ### Arguments
 
-- `participant`: [`Participant`](./Participant) - Represents the participant associated with this event.
+- `participant`: [`Participant`](./Participant) - Represents the participant that has been deafened.
 
 ### Returns
 
@@ -26,7 +27,7 @@ Creates a new instance of `ParticipantDeafEvent`.
 
 ### Description
 
-Returns the participant associated with this event.
+Returns the participant that has been deafened.
 
 ### Arguments
 
@@ -34,4 +35,4 @@ Returns the participant associated with this event.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant associated with this event.
+- [`Participant`](./Participant) - Represents the participant that has been deafened.

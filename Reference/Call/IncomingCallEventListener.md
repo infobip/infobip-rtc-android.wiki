@@ -1,8 +1,8 @@
-- [`void onIncomingCall(IncomingCallEvent incomingCallEvent)`](#onIncomingCall)
+- [`void onIncomingCall(IncomingCallEvent incomingCallEvent)`](#on-incoming-call)
 - [`void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent)`](#on-incoming-application-call)
 \
 \
-<a name="onIncomingCall"></a>
+<a name="on-incoming-call"></a>
 
 ## `onIncomingCall(incomingCallEvent)`
 

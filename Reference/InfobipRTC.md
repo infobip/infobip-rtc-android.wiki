@@ -1,22 +1,22 @@
-- [`static void registerForActiveConnection(String token, Context context, IncomingCallEventListener incomingCallEventListener)`](#registerForActiveConnection)
-- [`static void enablePushNotification(String token, Context context)`](#enablePushNotification)
-- [`static void enablePushNotification(String token, Context context, EventListener<EnablePushNotificationResult> listener)`](#enablePushNotificationWithResult)
-- [`static void disablePushNotification(String token, Context context)`](#disablePushNotification)
+- [`static void registerForActiveConnection(String token, Context context, IncomingCallEventListener incomingCallEventListener)`](#register-for-active-connection)
+- [`static void enablePushNotification(String token, Context context)`](#enable-push-notification)
+- [`static void enablePushNotification(String token, Context context, EventListener<EnablePushNotificationResult> listener)`](#enable-push-notification-with-result)
+- [`static void disablePushNotification(String token, Context context)`](#disable-push-notification)
 - [`static OutgoingCall call(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#call)
-- [`static OutgoingCall call(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callWithOptions)
-- [`static OutgoingCall callPhoneNumber(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumber)
-- [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#callPhoneNumberWithOptions)
-- [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#callSIP)
-- [`static OutgoingCall callSIP(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callSIPWithOptions)
-- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws MissingPermissionsException, IllegalStatusException`](#callDynamicDestination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
-- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callDynamicDestinationWithOptions) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
-- [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws MissingPermissionsException, IllegalStatusException`](#callConversations)
-- [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#callConversationsWithOptions)
-- [`static boolean isIncomingCall()`](#isIncomingCall)
-- [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handleIncomingCall)
-- [`static Call getActiveCall()`](#getActiveCall)
-- [`static Conference getActiveConference()`](#getActiveConference)
-- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#joinConference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
+- [`static OutgoingCall call(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-with-options)
+- [`static OutgoingCall callPhoneNumber(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#call-phone-number)
+- [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#call-phone-number-with-options)
+- [`static OutgoingCall callSIP(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#call-sip)
+- [`static OutgoingCall callSIP(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-sip-with-options)
+- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-dynamic-destination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
+- [`static OutgoingCall callDynamicDestination(CallDynamicDestinationRequest callDynamicDestinationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-dynamic-destination-with-options) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
+- [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws MissingPermissionsException, IllegalStatusException`](#call-conversations)
+- [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-conversations-with-options)
+- [`static boolean isIncomingCall()`](#is-incoming-call)
+- [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handle-incoming-call)
+- [`static Call getActiveCall()`](#get-active-call)
+- [`static Conference getActiveConference()`](#get-active-conference)
+- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#join-conference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
 
 #### Calls API:
 
@@ -24,7 +24,7 @@
 - [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [`static ApplicationCall getActiveApplicationCall()`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
-<a name="registerForActiveConnection"></a>
+<a name="register-for-active-connection"></a>
 
 ## `registerForActiveConnection(token, context, incomingCallEventListener)`
 
@@ -65,7 +65,7 @@ InfobipRTC.registerForActiveConnection(
 );
 ```
 
-<a name="enablePushNotification"></a>
+<a name="enable-push-notification"></a>
 
 ## `enablePushNotification(token, context)`
 
@@ -92,7 +92,7 @@ String token = obtainToken();
 InfobipRTC.enablePushNotification(token, getApplicationContext());
 ```
 
-<a name="enablePushNotificationWithResult"></a>
+<a name="enable-push-notification-with-result"></a>
 
 ## `enablePushNotification(token, context, listener)`
 
@@ -126,7 +126,7 @@ InfobipRTC.enablePushNotification(
 );
 ```
 
-<a name="disablePushNotification"></a>
+<a name="disable-push-notification"></a>
 
 ## `disablePushNotification(token, context)`
 
@@ -189,7 +189,7 @@ CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice
 OutgoingCall call = InfobipRTC.call(callRequest);
 ```
 
-<a name="callWithOptions"></a>
+<a name="call-with-options"></a>
 
 ## `call(callRequest, callOptions)`
 
@@ -247,7 +247,7 @@ CallOptions callOptions = CallOptions
 OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
 ```
 
-<a name="callPhoneNumber"></a>
+<a name="call-phone-number"></a>
 
 ## `callPhoneNumber(callRequest)`
 
@@ -284,7 +284,7 @@ CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793
 OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest);
 ```
 
-<a name="callPhoneNumberWithOptions"></a>
+<a name="call-phone-number-with-options"></a>
 
 ## `callPhoneNumber(callRequest, callPhoneNumberOptions)`
 
@@ -343,7 +343,7 @@ CallPhoneNumberOptions callPhoneNumberOptions = CallPhoneNumberOptions
 OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions);
 ```
 
-<a name="callSIP"></a>
+<a name="call-sip"></a>
 
 ## `callSIP(callRequest)`
 
@@ -380,7 +380,7 @@ CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793
 OutgoingCall call = InfobipRTC.callSIP(callRequest);
 ```
 
-<a name="callSIPWithOptions"></a>
+<a name="call-sip-with-options"></a>
 
 ## `callSIP(callRequest, callOptions)`
 
@@ -438,7 +438,7 @@ CallOptions callOptions = CallOptions
 OutgoingCall call = InfobipRTC.callSIP(callRequest, callOptions);
 ```
 
-<a name="callDynamicDestination"></a>
+<a name="call-dynamic-destination"></a>
 
 ## `callDynamicDestination(callDynamicDestinationRequest)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
@@ -524,7 +524,7 @@ CallDynamicDestinationRequest callDynamicDestinationRequest = new CallDynamicDes
 OutgoingCall call = InfobipRTC.callDynamicDestination(callDynamicDestinationRequest);
 ```
 
-<a name="callDynamicDestinationWithOptions"></a>
+<a name="call-dynamic-destination-with-options"></a>
 
 ## `callDynamicDestination(callDynamicDestinationRequest, callOptions)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
@@ -612,7 +612,7 @@ CallOptions callOptions = CallOptions.builder().video(true).build();
 OutgoingCall call = InfobipRTC.callDynamicDestination(callDynamicDestinationRequest, callOptions);
 ```
 
-<a name="callConversations"></a>
+<a name="call-conversations"></a>
 
 ## `callConversations(callConversationsRequest)`
 
@@ -652,7 +652,7 @@ CallConversationsRequest callConversationsRequest = new CallConversationsRequest
 OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest);
 ```
 
-<a name="callConversationsWithOptions"></a>
+<a name="call-conversations-with-options"></a>
 
 ## `callConversations(callConversationsRequest, callOptions)`
 
@@ -715,7 +715,7 @@ CallOptions callOptions = CallOptions
 OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
 ```
 
-<a name="isIncomingCall"></a>
+<a name="is-incoming-call"></a>
 
 ## `isIncomingCall(payload)`
 
@@ -747,7 +747,7 @@ class FcmService extends FirebaseMessagingService {
 }
 ```
 
-<a name="handleIncomingCall"></a>
+<a name="handle-incoming-call"></a>
 
 ## `handleIncomingCall(payload, context, incomingCallEventListener)`
 
@@ -797,7 +797,7 @@ class FcmService extends FirebaseMessagingService {
 }
 ```
 
-<a name="getActiveCall"></a>
+<a name="get-active-call"></a>
 
 ## `getActiveCall()`
 
@@ -819,7 +819,7 @@ Get currently active call if exists.
 Call activeCall = InfobipRTC.getActiveCall();
 ```
 
-<a name="getActiveConference"></a>
+<a name="get-active-conference"></a>
 
 ## `getActiveConference()`
 
@@ -841,7 +841,7 @@ Get currently active conference if exists.
 Conference activeConference = InfobipRTC.getActiveConference();
 ```
 
-<a name="joinConference"></a>
+<a name="join-conference"></a>
 
 ## `joinConference(conferenceRequest)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
 

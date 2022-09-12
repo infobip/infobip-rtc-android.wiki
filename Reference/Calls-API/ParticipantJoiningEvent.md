@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ParticipantJoiningEvent`.
+Creates a new instance of `ParticipantJoiningEvent` which contains data about the participant
+that is currently trying to join the conference.
 
 ### Arguments
 
-- `participant`: [`Participant`](./Participant) - Represents the participant associated with this event.
+- `participant`: [`Participant`](./Participant) - Represents the participant that is trying to join the conference.
 
 ### Returns
 
@@ -26,7 +27,7 @@ Creates a new instance of `ParticipantJoiningEvent`.
 
 ### Description
 
-Returns the participant associated with this event.
+Returns the participant that is trying to join the conference.
 
 ### Arguments
 
@@ -34,4 +35,4 @@ Returns the participant associated with this event.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant associated with this event.
+- [`Participant`](./Participant) - Represents the participant that is trying to join the conference.

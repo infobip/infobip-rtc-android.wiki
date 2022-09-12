@@ -5,68 +5,68 @@
 - [`FAIR`](#fair)
 - [`GOOD`](#good)
 - [`EXCELLENT`](#excellent)
-- [`int getScore()`](#getScore)
+- [`int getScore()`](#get-score)
 \
 \
 <a name="bad"></a>
 
-### `BAD`
+## `BAD`
 
-#### Description
+### Description
 
 The lowest value network quality can have. The score value of this enum member is 1.
 \
 \
 <a name="poor"></a>
 
-### `POOR`
+## `POOR`
 
-#### Description
+### Description
 
 The score value of this enum member is 2.
 \
 \
 <a name="fair"></a>
 
-### `FAIR`
+## `FAIR`
 
-#### Description
+### Description
 
 The score value of this enum member is 3.
 \
 \
 <a name="good"></a>
 
-### `GOOD`
+## `GOOD`
 
-#### Description
+### Description
 
 The score value of this enum member is 4.
 \
 \
 <a name="excellent"></a>
 
-### `EXCELLENT`
+## `EXCELLENT`
 
-#### Description
+### Description
 
 The highest value network quality can have. The score value of this enum member is 5.
 
-<a name="getScore"></a>
+<a name="get-score"></a>
 
-### `getScore()`
+## `getScore()`
 
-#### Description
+### Description
 
 Get the score value for the certain enum member
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`int`](https://developer.android.com/reference/java/lang/Integer) - Score value from 1 to 5 depending on the enum value
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - Score value from 1 to 5 depending on the enum value
 
 ### Example
 

@@ -1,6 +1,6 @@
 - [`static CallPhoneNumberOptions.Builder builder()`](#builder)
-- [`String getFrom()`](#getFrom)
-- [`RecordingOptions getRecordingOptions()`](#getRecordingOptions)
+- [`String getFrom()`](#get-from)
+- [`RecordingOptions getRecordingOptions()`](#get-recording-options)
 
 <a name="builder"></a>
 
@@ -12,11 +12,11 @@ Creates builder instance used to build a new instance of `CallPhoneNumberOptions
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`CallPhoneNumberOptions.Builder`](./CallPhoneNumberOptions) - instance of builder.
+- [`CallPhoneNumberOptions.Builder`](./CallPhoneNumberOptions) - instance of builder.
 
 ### Example
 
@@ -27,7 +27,7 @@ CallPhoneNumberOptions callPhoneNumberOptions = builder.from("33755531044").buil
 
 \
 \
-<a name="getFrom"></a>
+<a name="get-from"></a>
 
 ## `getFrom()`
 
@@ -37,11 +37,11 @@ Getter for `from` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`String`](https://developer.android.com/reference/java/lang/String) - value of `from` field.
+- [`String`](https://developer.android.com/reference/java/lang/String) - value of `from` field.
 
 ### Example
 
@@ -51,7 +51,7 @@ String from = CallPhoneNumberOptions.builder().from("33755531044").build().getFr
 
 \
 \
-<a name="getRecordingOptions"></a>
+<a name="get-recording-options"></a>
 
 ## `getRecordingOptions()`
 
@@ -61,11 +61,11 @@ Getter for `recordingOptions` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
+- [`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
 
 ### Example
 

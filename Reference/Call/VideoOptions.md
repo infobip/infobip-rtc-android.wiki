@@ -1,5 +1,5 @@
 - [`static VideoOptions.Builder builder()`](#builder)
-- [`VideoOptions.CameraOrientation getCameraOrientation()`](#getCameraOrientation)
+- [`VideoOptions.CameraOrientation getCameraOrientation()`](#get-camera-orientation)
 \
 \
 <a name="builder"></a>
@@ -12,11 +12,11 @@ Creates builder instance used to build a new instance of `VideoOptions`.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`VideoOptions.Builder`](./VideoOptions) - instance of builder.
+- [`VideoOptions.Builder`](./VideoOptions) - instance of builder.
 
 ### Example
 
@@ -27,7 +27,7 @@ VideoOptions videoOptions = builder.build();
 
 \
 \
-<a name="getCameraOrientation"></a>
+<a name="get-camera-orientation"></a>
 
 ## `getCameraOrientation()`
 
@@ -37,11 +37,11 @@ Getter for `cameraOrientation` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`VideoOptions.CameraOrientation`](./CameraOrientation) - value of `cameraOrientation` field.
+- [`VideoOptions.CameraOrientation`](./CameraOrientation) - value of `cameraOrientation` field.
 
 ### Example
 

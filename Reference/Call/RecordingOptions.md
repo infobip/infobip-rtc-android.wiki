@@ -1,6 +1,6 @@
 - [`static RecordingOptions.Builder builder()`](#builder)
-- [`boolean isAudio()`](#isAudio)
-- [`boolean isVideo()`](#isVideo)
+- [`boolean isAudio()`](#is-audio)
+- [`boolean isVideo()`](#is-video)
 \
 \
 <a name="builder"></a>
@@ -13,11 +13,11 @@ Creates builder instance used to build a new instance of `RecordingOptions`.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`RecordingOptions.Builder`](./RecordingOptions) - instance of builder.
+- [`RecordingOptions.Builder`](./RecordingOptions) - instance of builder.
 
 ### Example
 
@@ -28,7 +28,7 @@ RecordingOptions recordingOptions = builder.audio(true).video(true).build(); // 
 
 \
 \
-<a name="isAudio"></a>
+<a name="is-audio"></a>
 
 ## `isAudio()`
 
@@ -38,11 +38,11 @@ Returns true if audio stream is going to be or is being recorded, else false.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true if audio stream is recorded, else false.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true if audio stream is recorded, else false.
 
 ### Example
 
@@ -54,7 +54,7 @@ Log.d("WebRTC", String.format("Audio stream is being recorded: %s", recordingOpt
 
 \
 \
-<a name="isVideo"></a>
+<a name="is-video"></a>
 
 ## `isVideo()`
 
@@ -64,11 +64,11 @@ Returns true if video stream is going to be or is being recorded, else false.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true if video stream is recorded, else false.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true if video stream is recorded, else false.
 
 ### Example
 

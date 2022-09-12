@@ -8,11 +8,12 @@
 
 ### Description
 
-Creates a new instance of `ScreenShareAddedEvent`.
+Creates a new instance of `ScreenShareAddedEvent` which contains the local screenshare
+RTC video track.
 
 ### Arguments
 
-- `track`: [`RTCVideoTrack`](./RTCVideoTrack) - Represents the video track associated with this event.
+- `track`: [`RTCVideoTrack`](./RTCVideoTrack) - Represents the local screenshare video track.
 
 ### Returns
 
@@ -26,7 +27,7 @@ Creates a new instance of `ScreenShareAddedEvent`.
 
 ### Description
 
-Returns the video track associated with this event.
+Returns the local screenshare video track.
 
 ### Arguments
 
@@ -34,4 +35,4 @@ Returns the video track associated with this event.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Represents the video track associated with this event.
+- [`RTCVideoTrack`](./RTCVideoTrack) - Represents the local screenshare video track.

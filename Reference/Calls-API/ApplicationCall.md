@@ -12,7 +12,7 @@
 - [`boolean muted()`](#muted)
 - [`void speakerphone(boolean enabled)`](#set-speakerphone)
 - [`boolean speakerphone()`](#get-speakerphone)
-- [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
+- [`void sendDTMF(String dtmf) throws ActionFailedException`](#send-dtmf)
 - [`void cameraVideo(boolean cameraVideo) throws ActionFailedException`](#camera-video)
 - [`boolean hasCameraVideo()`](#has-camera-video)
 - [`void startScreenShare(ScreenCapturer screenCapturer) throws ActionFailedException`](#start-screen-share)
@@ -397,7 +397,7 @@ Toggles mute option.
 
 ### Throws
 
-- [`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
+- [`ActionFailedException`](./ActionFailedException) - if muting fails for any reason.
 
 ### Example
 
@@ -529,7 +529,7 @@ Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toa
 
 \
 \
-<a name="sendDTMF"></a>
+<a name="send-dtmf"></a>
 
 ## `sendDTMF(dtmf) throws ActionFailedException`
 
@@ -546,11 +546,11 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Returns
 
-none
+- `none`
 
 ### Throws
 
-[`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
+- [`ActionFailedException`](./ActionFailedException) - if sending DTMF fails for any reason.
 
 ### Example
 
@@ -591,6 +591,8 @@ Toggles whether camera video should be enabled or not. For video calls it is ena
 - `none`
 
 ### Throws
+
+- [`ActionFailedException`](./ActionFailedException) - if toggling camera video fails for any reason.
 
 ### Example
 
@@ -656,7 +658,7 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 
 ### Throws
 
-- [`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
+- [`ActionFailedException`](./ActionFailedException) - if starting screen share fails for any reason.
 
 ### Example
 
@@ -704,7 +706,7 @@ Stops sharing screen with the remote peer.
 
 ### Throws
 
-- [`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
+- [`ActionFailedException`](./ActionFailedException) - if stopping screen share fails for any reason.
 
 ### Example
 
@@ -904,7 +906,7 @@ Change local camera orientation.
 
 ### Arguments
 
-- `cameraOrientation`: [*VideoOptions.CameraOrientation*](./CameraOrientation) - Camera orientation.
+- `cameraOrientation`: [`VideoOptions.CameraOrientation`](./CameraOrientation) - Camera orientation.
 
 ### Returns
 

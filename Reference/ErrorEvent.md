@@ -1,6 +1,6 @@
-- [`ErrorCode getErrorCode()`](#getErrorCode)
+- [`ErrorCode getErrorCode()`](#get-error-code)
 
-<a name="getErrorCode"></a>
+<a name="get-error-code"></a>
 
 ## `getErrorCode()`
 

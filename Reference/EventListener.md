@@ -1,6 +1,6 @@
-- [`void onEvent(T event)`](#onEvent)
+- [`void onEvent(T event)`](#on-event)
 
-<a name="onEvent"></a>
+<a name="on-event"></a>
 
 ## `onEvent(T event)`
 

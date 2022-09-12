@@ -1,12 +1,12 @@
-- [`void onEstablished(CallEstablishedEvent callEstablishedEvent)`](#onEstablished)
-- [`void onHangup(CallHangupEvent callHangupEvent)`](#onHangup)
-- [`void onError(CallErrorEvent callErrorEvent)`](#onError)
-- [`void onRinging(CallRingingEvent callRingingEvent)`](#onRinging)
-- [`void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`](#onEarlyMedia)
-- [`void onUpdated(CallUpdatedEvent callUpdatedEvent)`](#onUpdated)
+- [`void onEstablished(CallEstablishedEvent callEstablishedEvent)`](#on-established)
+- [`void onHangup(CallHangupEvent callHangupEvent)`](#on-hangup)
+- [`void onError(CallErrorEvent callErrorEvent)`](#on-error)
+- [`void onRinging(CallRingingEvent callRingingEvent)`](#on-ringing)
+- [`void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`](#on-early-media)
+- [`void onUpdated(CallUpdatedEvent callUpdatedEvent)`](#on-updated)
 \
 \
-<a name="onEstablished"></a>
+<a name="on-established"></a>
 
 ## `onEstablished(callEstablishedEvent)`
 
@@ -16,14 +16,14 @@ Method that fires when call between two parties is established and media starts 
 
 ### Arguments
 
-- `callEstablishedEvent`: [*CallEstablishedEvent*](./CallEstablishedEvent) - Event instance with all relevant data.
+- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance with all relevant data.
 
 ### Returns
 
-none
+- `none`
 \
 \
-<a name="onHangup"></a>
+<a name="on-hangup"></a>
 
 ## `onHangup(callHangupEvent)`
 
@@ -33,14 +33,14 @@ Method that fires when call that was established hangs up successfully.
 
 ### Arguments
 
-- `callHangupEvent`: [*CallHangupEvent*](./CallHangupEvent) - Event instance with all relevant data.
+- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance with all relevant data.
 
 ### Returns
 
-none
+- `none`
 \
 \
-<a name="onError"></a>
+<a name="on-error"></a>
 
 ## `onError(callErrorEvent)`
 
@@ -50,14 +50,14 @@ Method that fires when call fails with an error before it was established.
 
 ### Arguments
 
-- `callErrorEvent`: [*CallErrorEvent*](./CallErrorEvent) - Event instance with all relevant data.
+- `callErrorEvent`: [`CallErrorEvent`](./CallErrorEvent) - Event instance with all relevant data.
 
 ### Returns
 
-none
+- `none`
 \
 \
-<a name="onRinging"></a>
+<a name="on-ringing"></a>
 
 ## `onRinging(callRingingEvent)`
 
@@ -67,31 +67,31 @@ Method that fires when outgoing call starts ringing at other party's device.
 
 ### Arguments
 
-- `callRingingEvent`: [*CallRingingEvent*](./CallRingingEvent) - Event instance with all relevant data.
+- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance with all relevant data.
 
 ### Returns
 
-none
+- `none`
 \
 \
-<a name="onEarlyMedia"></a>
+<a name="on-early-media"></a>
 
 ## `onEarlyMedia(callEarlyMediaEvent)`
 
 ### Description
 
-Method that fires when there is a ringback tone from the other side. It is used for [*phone number*](./InfobipRTC#callPhoneNumber) calls only.
+Method that fires when there is a ringback tone from the other side. It is used for [`phone number`](./InfobipRTC#callPhoneNumber) calls only.
 
 ### Arguments
 
-- `callEarlyMediaEvent`: [*CallEarlyMediaEvent*](./CallEarlyMediaEvent) - Event instance with all relevant data.
+- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance with all relevant data.
 
 ### Returns
 
-none
+- `none`
 \
 \
-<a name="onUpdated"></a>
+<a name="on-updated"></a>
 
 ## `onUpdated(callUpdatedEvent)`
 
@@ -101,8 +101,8 @@ Method that fires when call media is updated. Triggered when local or remote vid
 
 ### Arguments
 
-- `callUpdatedEvent`: [*CallUpdatedEvent*](./CallUpdatedEvent) - Received event with all relevant data.
+- `callUpdatedEvent`: [`CallUpdatedEvent`](./CallUpdatedEvent) - Received event with all relevant data.
 
 ### Returns
 
-none
+- `none`

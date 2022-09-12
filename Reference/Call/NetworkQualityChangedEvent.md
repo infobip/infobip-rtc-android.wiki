@@ -1,7 +1,7 @@
-- [`NetworkQualityChangedEvent(NetworkQuality networkQuality)`](#NetworkQualityChangedEvent)
-- [`NetworkQuality getNetworkQuality()`](#getNetworkQuality)
+- [`NetworkQualityChangedEvent(NetworkQuality networkQuality)`](#network-quality-changed-event)
+- [`NetworkQuality getNetworkQuality()`](#get-network-quality)
 
-<a name="NetworkQualityChangedEvent"></a>
+<a name="network-quality-changed-event"></a>
 
 ## `NetworkQualityChangedEvent(networkQuality)`
 
@@ -11,13 +11,13 @@ Creates a new instance of `NetworkQualityChangedEvent`.
 
 ### Arguments
 
-- `networkQuality`: [*NetworkQuality*](./NetworkQuality) - Network quality associated with the event
+- `networkQuality`: [`NetworkQuality`](./NetworkQuality) - Network quality associated with the event
 
 ### Returns
 
-[`NetworkQualityChangedEvent`](./NetworkQualityChangedEvent) - Created instance
+- [`NetworkQualityChangedEvent`](./NetworkQualityChangedEvent) - Created instance
 
-<a name="getNetworkQuality"></a>
+<a name="get-network-quality"></a>
 
 ## `getNetworkQuality()`
 
@@ -27,8 +27,8 @@ Getter for `networkQuality` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`NetworkQuality`](./NetworkQuality) - Value of `networkQuality` field.
+- [`NetworkQuality`](./NetworkQuality) - Value of `networkQuality` field.

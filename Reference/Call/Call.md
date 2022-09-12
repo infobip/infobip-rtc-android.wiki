@@ -1,31 +1,31 @@
 - [`String id()`](#id)
-- [`String correlationId()`](#correlationId)
-- [`CallOptions callOptions()`](#callOptions)
-- [`RecordingOptions recordingOptions()`](#recordingOptions)
+- [`String correlationId()`](#correlation-id)
+- [`CallOptions callOptions()`](#call-options)
+- [`RecordingOptions recordingOptions()`](#recording-options)
 - [`CallStatus status()`](#status)
 - [`void hangup()`](#hangup)
-- [`void setEventListener(CallEventListener callEventListener)`](#setEventListener)
-- [`CallEventListener getEventListener()`](#getEventListener)
-- [`void setNetworkQualityListener(NetworkQualityListener networkQualityListener)`](#setNetworkQualityListener)
+- [`void setEventListener(CallEventListener callEventListener)`](#set-event-listener)
+- [`CallEventListener getEventListener()`](#get-event-listener)
+- [`void setNetworkQualityListener(NetworkQualityListener networkQualityListener)`](#set-network-quality-listener)
 - [`void mute(boolean shouldMute)`](#mute)
-- [`void sendDTMF(String dtmf) throws ActionFailedException`](#sendDTMF)
+- [`void sendDTMF(String dtmf) throws ActionFailedException`](#send-dtmf)
 - [`void speakerphone(boolean enabled)`](#speakerphone)
 - [`boolean muted()`](#muted)
-- [`boolean speakerphone()`](#isSpeakerphone)
+- [`boolean speakerphone()`](#is-speakerphone)
 - [`int duration()`](#duration)
-- [`Date startTime()`](#startTime)
-- [`Date endTime()`](#endTime)
-- [`Date establishTime()`](#establishTime)
-- [`boolean hasLocalVideo()`](#hasLocalVideo)
-- [`boolean hasRemoteVideo()`](#hasRemoteVideo)
-- [`void localVideo(boolean localVideo)`](#localVideo)
+- [`Date startTime()`](#start-time)
+- [`Date endTime()`](#end-time)
+- [`Date establishTime()`](#establish-time)
+- [`boolean hasLocalVideo()`](#has-local-video)
+- [`boolean hasRemoteVideo()`](#has-remote-video)
+- [`void localVideo(boolean localVideo)`](#local-video)
 - [`User source()`](#source)
 - [`User destination()`](#destination)
-- [`void startScreenShare(ScreenCapturer screenCapturer)`](#startScreenShare)
-- [`void stopScreenShare()`](#stopScreenShare)
-- [`boolean hasScreenShare()`](#hasScreenShare)
-- [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#setCameraOrientation)
-- [`VideoOptions.CameraOrientation cameraOrientation()`](#getCameraOrientation)
+- [`void startScreenShare(ScreenCapturer screenCapturer)`](#start-screen-share)
+- [`void stopScreenShare()`](#stop-screen-share)
+- [`boolean hasScreenShare()`](#has-screen-share)
+- [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#set-camera-orientation)
+- [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
 \
 \
 <a name="id"></a>
@@ -38,11 +38,11 @@ Returns ID of a call, unique identifier for every call on Infobip RTC platform.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`String`](https://developer.android.com/reference/java/lang/String) - Call ID.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Call ID.
 
 ### Example
 
@@ -61,7 +61,7 @@ Toast.makeText(getApplicationContext(), "Call ID: " + call.id(), Toast.LENGTH_LO
 
 \
 \
-<a name="correlationId"></a>
+<a name="correlation-id"></a>
 
 ## `correlationId()`
 
@@ -71,11 +71,11 @@ Returns unique conversation identifier shared for every call leg included in sin
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`String`](https://developer.android.com/reference/java/lang/String) - Correlation ID.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Correlation ID.
 
 ### Example
 
@@ -94,7 +94,7 @@ Toast.makeText(getApplicationContext(), "Correlation ID: " + call.correlationId(
 
 \
 \
-<a name="callOptions"></a>
+<a name="call-options"></a>
 
 ## `callOptions()`
 
@@ -104,11 +104,11 @@ Returns call options used to construct a call.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`CallOptions`](./CallOptions) - Call options.
+- [`CallOptions`](./CallOptions) - Call options.
 
 ### Example
 
@@ -128,7 +128,7 @@ Toast.makeText(getApplicationContext(), "Call options: " + call.callOptions(), T
 
 \
 \
-<a name="recordingOptions"></a>
+<a name="recording-options"></a>
 
 ## `recordingOptions()`
 
@@ -138,11 +138,11 @@ Returns call recording options indicating whether audio and / or video stream is
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`RecordingOptions`](./RecordingOptions) - Recording options.
+- [`RecordingOptions`](./RecordingOptions) - Recording options.
 
 ### Example
 
@@ -166,11 +166,11 @@ Returns current call status.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`CallStatus`](./CallStatus) - Call status.
+- [`CallStatus`](./CallStatus) - Call status.
 
 ### Example
 
@@ -199,11 +199,11 @@ Hangs up call, which ends up in both parties receiving hangup event, after the h
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -227,22 +227,22 @@ call.setEventListener(new DefaultCallEventListener() {
 
 \
 \
-<a name="setEventListener"></a>
+<a name="set-event-listener"></a>
 
 ## `setEventListener(callEventListener)`
 
 ### Description
 
-Configures event handler for [*call events*](./Events).
+Configures event handler for [`call events`](./Events).
 
 ### Arguments
 
-- `callEventListener`: [*CallEventListener*](./CallEventListener) -
+- `callEventListener`: [`CallEventListener`](./CallEventListener) -
 Interface with event methods that should be implemented, method per call event to be handled.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -281,13 +281,13 @@ call.setEventListener(new CallEventListener() {
 
 \
 \
-<a name="getEventListener"></a>
+<a name="get-event-listener"></a>
 
 ## `getEventListener()`
 
 ### Description
 
-Returns event handler for [*call events*](./Events).
+Returns event handler for [`call events`](./Events).
 
 ### Arguments
 
@@ -295,7 +295,7 @@ Returns event handler for [*call events*](./Events).
 
 ### Returns
 
-- [`CallEventListener`](./CallEventListener) - 
+- [`CallEventListener`](./CallEventListener) -
 Interface that should be implemented in order to handle call events properly.
 
 ### Example
@@ -314,22 +314,22 @@ CallEventListener callEventListener = call.getEventListener();
 
 \
 \
-<a name="setNetworkQualityListener"></a>
+<a name="set-network-quality-listener"></a>
 
 ## `setNetworkQualityListener(networkQualityListener)`
 
 ### Description
 
-Configures event handler for [*network quality events*](./Events).
+Configures event handler for [`network quality events`](./Events).
 
 ### Arguments
 
-- `networkQualityListener`: [*networkQualityListener*](./NetworkQualityListener) -
+- `networkQualityListener`: [`networkQualityListener`](./NetworkQualityListener) -
 Interface that should be implemented in order to handle network events properly.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -375,11 +375,11 @@ Toggles mute option.
 
 ### Arguments
 
-`shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether call should be muted after action or not.
+- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether call should be muted after action or not.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -403,7 +403,7 @@ call.setEventListener(new DefaultCallEventListener() {
 
 \
 \
-<a name="sendDTMF"></a>
+<a name="send-dtmf"></a>
 
 ## `sendDTMF(dtmf) throws ActionFailedException`
 
@@ -414,17 +414,17 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Arguments
 
 - `dtmf`: [`String`](https://developer.android.com/reference/java/lang/String) - One of the allowed DTMF characters:
-    - digits: `0` to `9`
-    - letters: `A` to `D`
-    - symbols: `*` and `#`
+  - digits: `0` to `9`
+  - letters: `A` to `D`
+  - symbols: `*` and `#`
 
 ### Returns
 
-none
+- `none`
 
 ### Throws
 
-[`ActionFailedException`](./ActionFailedException) - if sending fails for any reason.
+- [`ActionFailedException`](./ActionFailedException) - if sending DTMF fails for any reason.
 
 ### Example
 
@@ -458,11 +458,11 @@ Toggles whether sound should be played on the speakerphone or not. When call is 
 
 ### Arguments
 
-`enabled`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether sound should be played on the speakerphone or not.
+- `enabled`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether sound should be played on the speakerphone or not.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -496,11 +496,11 @@ Returns information whether audio is muted or not.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is audio muted
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is audio muted
 
 ### Example
 
@@ -520,7 +520,7 @@ Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG)
 
 \
 \
-<a name="isSpeakerphone"></a>
+<a name="is-speakerphone"></a>
 
 ## `speakerphone()`
 
@@ -530,11 +530,11 @@ Returns information whether speakerphone is enabled or not.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is speakerphone on
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is speakerphone on
 
 ### Example
 
@@ -564,11 +564,11 @@ Returns call duration in seconds calculated from the time call was established. 
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`int`](https://developer.android.com/reference/java/lang/Integer) - Call duration
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - Call duration
 
 ### Example
 
@@ -597,7 +597,7 @@ call.setEventListener(new CallEventListener() {
 
 \
 \
-<a name="startTime"></a>
+<a name="start-time"></a>
 
 ## `startTime()`
 
@@ -607,11 +607,11 @@ Returns time when the call started (but not yet established). Initially, startTi
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call started
+- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call started
 
 ### Example
 
@@ -631,7 +631,7 @@ Toast.makeText(getApplicationContext(), "Start time: " + call.startTime(), Toast
 
 \
 \
-<a name="endTime"></a>
+<a name="end-time"></a>
 
 ## `endTime()`
 
@@ -641,11 +641,11 @@ Returns time when the call finished. Initially, endTime is `null`.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call finished
+- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call finished
 
 ### Example
 
@@ -674,7 +674,7 @@ call.setEventListener(new CallEventListener() {
 
 \
 \
-<a name="establishTime"></a>
+<a name="establish-time"></a>
 
 ## `establishTime()`
 
@@ -684,11 +684,11 @@ Returns time when the call was established. Initially, establishTime is `null`.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was established
+- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was established
 
 ### Example
 
@@ -712,7 +712,7 @@ call.setEventListener(new CallEventListener() {
 
 \
 \
-<a name="hasLocalVideo"></a>
+<a name="has-local-video"></a>
 
 ## `hasLocalVideo()`
 
@@ -722,11 +722,11 @@ Returns information whether the current call has local video or not.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Call has local video
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Call has local video
 
 ### Example
 
@@ -749,7 +749,7 @@ Toast.makeText(getApplicationContext(), "Call " + hasLocalVideo + " local video"
 
 \
 \
-<a name="hasRemoteVideo"></a>
+<a name="has-remote-video"></a>
 
 ## `hasRemoteVideo()`
 
@@ -759,11 +759,11 @@ Returns information whether the current call has remote video or not.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Call has remote video
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Call has remote video
 
 ### Example
 
@@ -780,7 +780,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 \
 \
-<a name="localVideo"></a>
+<a name="local-video"></a>
 
 ## `localVideo(localVideo)`
 
@@ -790,11 +790,11 @@ Toggles whether local video should be enabled or not. For video calls it is enab
 
 ### Arguments
 
-`localVideo`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether local video should be enabled or not.
+- `localVideo`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether local video should be enabled or not.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -815,11 +815,11 @@ Returns User who originated call.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`User`](./User) - User who originated call.
+- [`User`](./User) - User who originated call.
 
 ### Example
 
@@ -845,11 +845,11 @@ Returns destination User which was called.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`User`](./User) - Destination to which call was placed.
+- [`User`](./User) - Destination to which call was placed.
 
 ### Example
 
@@ -868,7 +868,7 @@ Toast.makeText(getApplicationContext(), call.source().getIdentity() + " is calli
 
 \
 \
-<a name="startScreenShare"></a>
+<a name="start-screen-share"></a>
 
 ## `startScreenShare(ScreenCapturer screenCapturer)`
 
@@ -878,11 +878,11 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 
 ### Arguments
 
-[`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
+- [`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -912,7 +912,7 @@ public class Foo extends AppCompatActivity {
 
 \
 \
-<a name="stopScreenShare"></a>
+<a name="stop-screen-share"></a>
 
 ## `stopScreenShare()`
 
@@ -922,11 +922,11 @@ Stops sharing screen with the remote peer.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -937,21 +937,21 @@ call.stopScreenShare();
 
 \
 \
-<a name="hasScreenShare"></a>
+<a name="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
 ### Description
 
-Returns `true` if screen is being shared with remote peer, else *false*.
+Returns `true` if screen is being shared with remote peer, else `false`.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether screen is being shared with remote peer or not
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether screen is being shared with remote peer or not
 
 ### Example
 
@@ -962,7 +962,7 @@ Log.d("WebRTC", String.format("Call %s is sharing screen: %s", call.id(), call.h
 
 \
 \
-<a name="setCameraOrientation"></a>
+<a name="set-camera-orientation"></a>
 
 ## `cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`
 
@@ -972,11 +972,11 @@ Change local video orientation.
 
 ### Arguments
 
-- `cameraOrientation`: [*VideoOptions.CameraOrientation*](./CameraOrientation) - Camera orientation.
+- `cameraOrientation`: [`VideoOptions.CameraOrientation`](./CameraOrientation) - Camera orientation.
 
 ### Returns
 
-none
+- `none`
 
 ### Example
 
@@ -1008,7 +1008,7 @@ call.setEventListener(new DefaultCallEventListener() {
 
 \
 \
-<a name="getCameraOrientation"></a>
+<a name="get-camera-orientation"></a>
 
 ## `VideoOptions.CameraOrientation cameraOrientation()`
 
@@ -1018,11 +1018,11 @@ Get current camera orientation.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`VideoOptions.CameraOrientation`](./CameraOrientation) - Camera orientation.
+- [`VideoOptions.CameraOrientation`](./CameraOrientation) - Camera orientation.
 
 ### Example
 

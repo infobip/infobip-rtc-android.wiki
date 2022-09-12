@@ -1,12 +1,12 @@
-- [`void onJoined(JoinedEvent joinedEvent)`](#onJoined)
-- [`void onLeft(LeftEvent leftEvent)`](#onLeft)
-- [`void onUserJoined(UserJoinedEvent userJoinedEvent)`](#onUserJoined)
-- [`void onUserLeft(UserLeftEvent userLeftEvent)`](#onUserLeft)
-- [`void onUserMuted(UserMutedEvent userMutedEvent)`](#onUserMuted)
-- [`void onUserUnmuted(UserUnmutedEvent userUnmutedEvent)`](#onUserUnmuted)
-- [`void onError(ErrorEvent errorEvent)`](#onError)
+- [`void onJoined(JoinedEvent joinedEvent)`](#on-joined)
+- [`void onLeft(LeftEvent leftEvent)`](#on-left)
+- [`void onUserJoined(UserJoinedEvent userJoinedEvent)`](#on-user-joined)
+- [`void onUserLeft(UserLeftEvent userLeftEvent)`](#on-user-left)
+- [`void onUserMuted(UserMutedEvent userMutedEvent)`](#on-user-muted)
+- [`void onUserUnmuted(UserUnmutedEvent userUnmutedEvent)`](#on-user-unmuted)
+- [`void onError(ErrorEvent errorEvent)`](#on-error)
 
-<a name="onJoined"></a>
+<a name="on-joined"></a>
 
 ## `onJoined(joinedEvent)`
 
@@ -34,7 +34,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="onLeft"></a>
+<a name="on-left"></a>
 
 ## `onLeft(leftEvent)`
 
@@ -62,7 +62,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="onUserJoined"></a>
+<a name="on-user-joined"></a>
 
 ## `onUserJoined(userJoinedEvent)`
 
@@ -78,7 +78,7 @@ Method executed when another user joins the conference room.
 
 - `none`
 
-#### Example
+### Example
 
 ```java
 conference.setEventListener(new DefaultConferenceEventListener() { 
@@ -89,7 +89,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="onUserLeft"></a>
+<a name="on-user-left"></a>
 
 ## `onUserLeft(userLeftEvent)`
 
@@ -116,7 +116,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="onUserMuted"></a>
+<a name="on-user-muted"></a>
 
 ## `onUserMuted(userMutedEvent)`
 
@@ -143,7 +143,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="onUserUnmuted"></a>
+<a name="on-user-unmuted"></a>
 
 ## `onUserUnmuted(userUnmutedEvent)`
 
@@ -170,7 +170,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="onError"></a>
+<a name="on-error"></a>
 
 ## `onError(errorEvent)`
 

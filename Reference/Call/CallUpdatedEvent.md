@@ -1,9 +1,9 @@
-- [`CallUpdatedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`](#CallUpdatedEvent)
-- [`RTCVideoTrack getLocalRTCVideoTrack()`](#getLocalRTCVideoTrack)
-- [`RTCVideoTrack getRemoteRTCVideoTrack()`](#getRemoteRTCVideoTrack)
+- [`CallUpdatedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`](#call-updated-event)
+- [`RTCVideoTrack getLocalRTCVideoTrack()`](#get-local-rtc-video-track)
+- [`RTCVideoTrack getRemoteRTCVideoTrack()`](#get-remote-rtc-video-track)
 \
 \
-<a name="CallUpdatedEvent"></a>
+<a name="call-updated-event"></a>
 
 ## `CallUpdatedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`
 
@@ -13,15 +13,15 @@ Creates a new instance of `CallUpdatedEvent`.
 
 ### Arguments
 
-- `localRTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - Representing local video.
-- `remoteRTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - Representing remote video.
+- `localRTCVideoTrack`: [`RTCVideoTrack`](./RTCVideoTrack) - Representing local video.
+- `remoteRTCVideoTrack`: [`RTCVideoTrack`](./RTCVideoTrack) - Representing remote video.
 
 ### Returns
 
-[`CallUpdatedEvent`](./CallUpdatedEvent) - Created instance.
+- [`CallUpdatedEvent`](./CallUpdatedEvent) - Created instance.
 \
 \
-<a name="getLocalRTCVideoTrack"></a>
+<a name="get-local-rtc-video-track"></a>
 
 ## `RTCVideoTrack getLocalRTCVideoTrack()`
 
@@ -31,14 +31,14 @@ Getter for `localRTCVideoTrack` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-- `RTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - value of `localRTCVideoTrack` field.
+- [`RTCVideoTrack`](./RTCVideoTrack) - value of `localRTCVideoTrack` field.
 \
 \
-<a name="getRemoteRTCVideoTrack"></a>
+<a name="get-remote-rtc-video-track"></a>
 
 ## `RTCVideoTrack getRemoteRTCVideoTrack()`
 
@@ -48,8 +48,8 @@ Getter for `remoteRTCVideoTrack` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-- `RTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - value of `remoteRTCVideoTrack` field.
+- [`RTCVideoTrack`](./RTCVideoTrack) - value of `remoteRTCVideoTrack` field.

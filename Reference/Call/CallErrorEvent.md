@@ -1,7 +1,7 @@
-- [`CallErrorEvent(ErrorCode errorCode)`](#CallErrorEvent)
-- [`ErrorCode getReason()`](#getReason)
+- [`CallErrorEvent(ErrorCode errorCode)`](#call-error-event)
+- [`ErrorCode getReason()`](#get-reason)
 
-<a name="CallErrorEvent"></a>
+<a name="call-error-event"></a>
 
 ## `CallErrorEvent(errorCode)`
 
@@ -11,13 +11,13 @@ Creates a new instance of `CallErrorEvent`.
 
 ### Arguments
 
-- `errorCode`: [*ErrorCode*](./ErrorCode) - Error code that describes what caused call to fail.
+- `errorCode`: [`ErrorCode`](./ErrorCode) - Error code that describes what caused call to fail.
 
 ### Returns
 
-[`CallErrorEvent`](./CallErrorEvent) - Created instance.
+- [`CallErrorEvent`](./CallErrorEvent) - Created instance.
 
-<a name="getReason"></a>
+<a name="get-reason"></a>
 
 ## `getReason()`
 
@@ -27,8 +27,8 @@ Getter for `errorCode` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-[`ErrorCode`](./ErrorCode) - Value of `errorCode` field.
+- [`ErrorCode`](./ErrorCode) - Value of `errorCode` field.

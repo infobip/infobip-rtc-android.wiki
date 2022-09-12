@@ -1,25 +1,26 @@
-- [`CallEstablishedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`](#CallEstablishedEvent)
-- [`RTCVideoTrack getLocalRTCVideoTrack()`](#getLocalRTCVideoTrack)
-- [`RTCVideoTrack getRemoteRTCVideoTrack()`](#getRemoteRTCVideoTrack)
+- [`CallEstablishedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`](#call-established-event)
+- [`RTCVideoTrack getLocalRTCVideoTrack()`](#get-local-rtc-video-track)
+- [`RTCVideoTrack getRemoteRTCVideoTrack()`](#get-remote-rtc-video-track)
 
-<a name="CallEstablishedEvent"></a>
+<a name="call-established-event"></a>
 
 ## `CallEstablishedEvent(RTCVideoTrack localRTCVideoTrack, RTCVideoTrack remoteRTCVideoTrack)`
 
 ### Description
 
-Creates a new instance of `CallEstablishedEvent`.
+Creates a new instance of `CallEstablishedEvent` which contains data relevant to
+establishing a call. Contains local and remote RTC video track data.
 
 ### Arguments
 
-- `localRTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - Representing local video.
-- `remoteRTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - Representing remote video.
+- `localRTCVideoTrack`: [`RTCVideoTrack`](./RTCVideoTrack) - Representing local video.
+- `remoteRTCVideoTrack`: [`RTCVideoTrack`](./RTCVideoTrack) - Representing remote video.
 
 ### Returns
 
-[`CallEstablishedEvent`](./CallEstablishedEvent) - Created instance.
+- [`CallEstablishedEvent`](./CallEstablishedEvent) - Created instance.
 
-<a name="getLocalRTCVideoTrack"></a>
+<a name="get-local-rtc-video-track"></a>
 
 ## `RTCVideoTrack getLocalRTCVideoTrack()`
 
@@ -29,13 +30,13 @@ Getter for `localRTCVideoTrack` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-- `RTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - value of `localRTCVideoTrack` field.
+- [`RTCVideoTrack`](./RTCVideoTrack) - value of `localRTCVideoTrack` field.
 
-<a name="getRemoteRTCVideoTrack"></a>
+<a name="get-remote-rtc-video-track"></a>
 
 ## `RTCVideoTrack getRemoteRTCVideoTrack()`
 
@@ -45,8 +46,8 @@ Getter for `remoteRTCVideoTrack` field.
 
 ### Arguments
 
-none
+- `none`
 
 ### Returns
 
-- `RTCVideoTrack`: [*RTCVideoTrack*](./RTCVideoTrack) - value of `remoteRTCVideoTrack` field.
+- [`RTCVideoTrack`](./RTCVideoTrack) - value of `remoteRTCVideoTrack` field.

@@ -1,7 +1,7 @@
-- [`Status getStatus()`](#getStatus)
-- [`String getDescription()`](#getDescription)
+- [`Status getStatus()`](#get-status)
+- [`String getDescription()`](#get-description)
 
-<a name="getStatus"></a>
+<a name="get-status"></a>
 
 ## `getStatus()`
 
@@ -13,7 +13,7 @@ Getter for the `status` field.
 
 - [`Status`](./Status) - Value of the `status` field received after executing a method.
 
-<a name="getDescription"></a>
+<a name="get-description"></a>
 
 ## `getDescription()`
 
@@ -23,5 +23,5 @@ Getter for the `description` field.
 
 ### Returns
 
-[`String`](https://developer.android.com/reference/java/lang/String) - Value of the `description` field representing an
+- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `description` field representing an
 error description or success message received after executing a method.

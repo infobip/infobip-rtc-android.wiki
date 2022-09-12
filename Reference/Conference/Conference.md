@@ -1,16 +1,16 @@
 - [`String id()`](#id)
 - [`ConferenceStatus status()`](#status)
 - [`void leave()`](#leave)
-- [`void setEventListener(ConferenceEventListener conferenceEventListener)`](#setEventListener)
-- [`ConferenceEventListener getEventListener()`](#getEventListener)
+- [`void setEventListener(ConferenceEventListener conferenceEventListener)`](#set-event-listener)
+- [`ConferenceEventListener getEventListener()`](#get-event-listener)
 - [`void mute(boolean shouldMute)`](#mute)
 - [`boolean muted()`](#muted)
 - [`void speakerphone(boolean enabled)`](#speakerphone)
-- [`boolean speakerphone()`](#isSpeakerphone)
+- [`boolean speakerphone()`](#is-speakerphone)
 - [`List<ConferenceUser> users()`](#users)
-- [`Date startTime()`](#startTime)
-- [`Date joinTime()`](#joinTime)
-- [`Date endTime()`](#endTime)
+- [`Date startTime()`](#start-time)
+- [`Date joinTime()`](#join-time)
+- [`Date endTime()`](#end-time)
 
 <a name="id"></a>
 
@@ -93,7 +93,7 @@ Conference conference = InfobipRTC.joinConference(conferenceRequest);
 conference.leave();
 ```
 
-<a name="setEventListener"></a>
+<a name="set-event-listener"></a>
 
 ## `setEventListener(conferenceEventListener)`
 
@@ -153,13 +153,13 @@ conference.setEventListener(new ConferenceEventListener() {
 });
 ```
 
-<a name="getEventListener"></a>
+<a name="get-event-listener"></a>
 
 ## `getEventListener()`
 
 ### Description
 
-Returns event handler for [*conference events*](./Events).
+Returns event handler for [`conference events`](./Events).
 
 ### Arguments
 
@@ -255,7 +255,7 @@ Conference conference = InfobipRTC.getActiveConference();
 conference.mute(!conference.muted());
 ```
 
-<a name="isSpeakerphone"></a>
+<a name="is-speakerphone"></a>
 
 ## `speakerphone()`
 
@@ -280,7 +280,7 @@ Conference conference = InfobipRTC.getActiveConference();
 conference.speakerphone(!conference.speakerphone());
 ```
 
-<a name="startTime"></a>
+<a name="start-time"></a>
 
 ## `startTime()`
 
@@ -310,7 +310,7 @@ Conference conference = InfobipRTC.joinConference(conferenceRequest);
 Toast.makeText(getApplicationContext(), String.format("Start time: %s", conference.startTime()), Toast.LENGTH_LONG).show();
 ```
 
-<a name="joinTime"></a>
+<a name="join-time"></a>
 
 ## `joinTime()`
 
@@ -344,7 +344,7 @@ conference.setEventListener(new DefaultConferenceEventListener() {
 });
 ```
 
-<a name="endTime"></a>
+<a name="end-time"></a>
 
 ## `endTime()`
 

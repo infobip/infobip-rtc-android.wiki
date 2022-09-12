@@ -1,8 +1,8 @@
 # `extends` [`Exception`](https://developer.android.com/reference/java/lang/Exception)
 
-- [`String getPermission()`](#getPermission)
+- [`String getPermission()`](#get-permission)
 
-<a name="getPermission"></a>
+<a name="get-permission"></a>
 
 ## `getPermission()`
 

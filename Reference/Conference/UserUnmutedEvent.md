@@ -1,6 +1,6 @@
-- [`ConferenceUser getUser()`](#getUser)
+- [`ConferenceUser getUser()`](#get-user)
 
-<a name="getUser"></a>
+<a name="get-user"></a>
 
 ## `getUser()`
 
