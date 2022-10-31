@@ -25,7 +25,6 @@ Reference documentation is also available:
 - [OutgoingCall](OutgoingCall)
 - [CallRequest](CallRequest)
 - [CallConversationsRequest](CallConversationsRequest)
-- [CallDynamicDestinationRequest](CallDynamicDestinationRequest) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15"/>
 - [CallOptions](CallOptions)
 - [RecordingOptions](RecordingOptions)
 - [CallPhoneNumberOptions](CallPhoneNumberOptions)
