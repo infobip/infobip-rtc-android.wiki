@@ -5,6 +5,7 @@
 - [`void accept()`](#accept)
 - [`void accept(CallOptions callOptions)`](#accept-with-call-options)
 - [`void decline()`](#decline)
+- [`void decline(DeclineOptions declineOptions)`](#decline-with-decline-options)
 
 \
 \
@@ -174,3 +175,36 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
     }
 };
 ```
+
+\
+\
+<a name="decline-with-decline-options"></a>
+
+## `void decline(DeclineOptions declineOptions)`
+
+### Description
+
+Declines an incoming call, with an option to decline it on all devices.
+
+### Arguments
+
+- `declineOptions`: `DeclineOptions` - Optional additional option to decline an incoming call on all devices.
+
+### Returns
+
+- `none`
+
+### Example
+
+```java
+IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
+    @Override
+    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
+        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+        Log.d("WebRTC", "Received incoming application call from: " + incomingApplicationCall.from());
+        incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+        incomingApplicationCall.decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
+    }
+};
+```
+
