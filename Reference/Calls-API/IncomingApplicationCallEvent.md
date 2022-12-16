@@ -21,7 +21,7 @@ Value of the `incomingApplicationCall` field representing the incoming applicati
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = incomingApplicationCallEvent -> {     
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {     
     IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
     Log.d("WebRTC", String.format("Received an incoming application call from: %s", incomingApplicationCall.from()));
 };
@@ -47,7 +47,7 @@ Getter for the `customData` field.
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = incomingApplicationCallEvent -> {
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
     Map<String, String> customData = incomingApplicationCallEvent.getCustomData();
     Log.d("WebRTC", String.format("Received incoming application call with custom data: %s", customData));
 };

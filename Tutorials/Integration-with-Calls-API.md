@@ -79,10 +79,10 @@ When receiving such a call on your web application as an incoming call, you can 
 method to answer the call.
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = new IncomingApplicationCallEventListener() {
     @Override
     public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingCall();
+        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
         Log.d("WebRTC", "Received incoming application call from:  " + incomingApplicationCall.from());
         incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
         incomingApplicationCall.accept();
