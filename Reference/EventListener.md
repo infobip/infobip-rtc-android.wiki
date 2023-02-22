@@ -1,5 +1,7 @@
 - [`void onEvent(T event)`](#on-event)
 
+\
+\
 <a name="on-event"></a>
 
 ## `onEvent(T event)`
@@ -14,4 +16,4 @@ Method executed when new specific event is received.
 
 ### Returns
 
-- `none`
+- `N/A`

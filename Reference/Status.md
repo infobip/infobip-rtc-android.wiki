@@ -1,6 +1,8 @@
 - [`SUCCESS`](#success)
 - [`FAILURE`](#failure)
 
+\
+\
 <a name="success"></a>
 
 ## `SUCCESS`
@@ -9,6 +11,8 @@
 
 Action finished with success.
 
+\
+\
 <a name="failure"></a>
 
 ## `FAILURE`

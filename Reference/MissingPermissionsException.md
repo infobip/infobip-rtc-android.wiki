@@ -2,6 +2,8 @@
 
 - [`String getPermission()`](#get-permission)
 
+\
+\
 <a name="get-permission"></a>
 
 ## `getPermission()`

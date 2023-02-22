@@ -1,30 +1,32 @@
-- [`void onIncomingCall(IncomingCallEvent incomingCallEvent)`](#on-incoming-call)
-\
-\
-<a name="on-incoming-call"></a>
+- [`void onIncomingWebrtcCall(IncomingWebrtcCallEvent incomingWebrtcCallEvent)`](#on-incoming-webrtc-call)
 
-## `onIncomingCall(incomingCallEvent)`
+\
+\
+<a name="on-incoming-webrtc-call"></a>
+
+## `onIncomingWebrtcCall(incomingWebrtcCallEvent)`
 
 ### Description
 
-Method executed once an incoming call event is received.
+Method executed once an incoming WebRTC call event has been received
 
 ### Arguments
 
-- `incomingCallEvent`: [`IncomingCallEvent`](./IncomingCallEvent) - Instance of the `IncomingCallEvent`.
+- `incomingWebrtcCallEvent`: [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) - Event instance which contains incoming WebRTC call and the additional custom data received with the call.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
     @Override
-    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
-        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received an incoming call from:  " + incomingCall.source());
+    public void onIncomingWebrtcCall(IncomingWebrtcCallEvent incomingWebrtcCallEvent) {
+        IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
+        Log.d("WebRTC", "Received an incoming webrtc call from:  " + incomingWebrtcCall.source().identifier());
+        incomingWebrtcCall.accept();
     }
 }
 ```

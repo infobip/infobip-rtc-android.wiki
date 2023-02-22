@@ -1,0 +1,56 @@
+- [`String getId()`](#get-id)
+- [`String getName()`](#get-name)
+
+\
+\
+<a name="get-id"></a>
+
+## `getId()`
+
+### Description
+
+Returns the id of the joined room.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `id` field representing a unique room call identifier
+
+\
+\
+<a name="get-name"></a>
+
+## `getName()`
+
+### Description
+
+Returns the name of the room that was joined.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing a room name chosen by a room creator.
+
+\
+\
+<a name="get-participants"></a>
+
+## `getParticipants()`
+
+### Description
+
+Returns the list of participants already inside of the room
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`List<Participant>`](./Participant) - Value of the `participants` field representing a list of endpoints which joined the room.

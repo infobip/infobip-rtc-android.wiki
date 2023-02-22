@@ -1,6 +1,8 @@
 - [`Status getStatus()`](#get-status)
 - [`String getDescription()`](#get-description)
 
+\
+\
 <a name="get-status"></a>
 
 ## `getStatus()`
@@ -13,6 +15,8 @@ Getter for the `status` field.
 
 - [`Status`](./Status) - Value of the `status` field received after executing a method.
 
+\
+\
 <a name="get-description"></a>
 
 ## `getDescription()`

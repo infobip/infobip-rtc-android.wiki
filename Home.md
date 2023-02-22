@@ -10,89 +10,111 @@ We have prepared few tutorials for you to get you started:
     - [Getting SDK](Getting-SDK)
     - [Authentication](Authentication)
     - [Permissions](Permissions)
-- [Events](Events)
 - [Integration with Calls API](Integration-with-Calls-API)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-android) that will give you everything
 you need to start building awesome RTC-enabled apps.
 
+---
+
+Following the major release of our new **RTC SDK 2.0**, we are deprecating the SDK 1.x releases. The SDK 1.x will be 
+**out of service on 31/10/2023**. To migrate from RTC SDK 1.x to 2.x, consult our migration guides:
+
+- [Migration overview](Migration-overview)
+- [WebRTC calls](WebRTC-to-WebRTC-calls-migration-guide)
+- [Phone calls](WebRTC-to-Phone-calls-migration-guide)
+
+---
+
 Reference documentation is also available:
 
 - [InfobipRTC](InfobipRTC)
-- [RTCOptions](RTCOptions)
+
 - [Call](Call)
 - [IncomingCall](IncomingCall)
-- [OutgoingCall](OutgoingCall)
-- [CallRequest](CallRequest)
-- [CallConversationsRequest](CallConversationsRequest)
+- [CallRequest](CallRequest) 
 - [CallOptions](CallOptions)
-- [RecordingOptions](RecordingOptions)
-- [CallPhoneNumberOptions](CallPhoneNumberOptions)
+- [CallEventListener](CallEventListener)
+
+- [WebrtcCall](WebrtcCall)
+- [IncomingWebrtcCall](IncomingWebrtcCall)
+- [CallWebrtcRequest](CallWebrtcRequest)
+- [WebrtcCallOptions](WebrtcCallOptions)
+- [WebrtcCallEventListener](WebrtcCallEventListener)
+
+- [PhoneCall](PhoneCall)
+- [CallPhoneRequest](CallPhoneRequest)
+- [PhoneCallOptions](PhoneCallOptions)
+- [PhoneCallEventListener](PhoneCallEventListener)
+
+- [ViberCall](ViberCall)
+- [CallViberRequest](CallViberRequest)
+- [ViberCallOptions](ViberCallOptions)
+- [ViberCallEventListener](ViberCallEventListener)
+
+- [RoomCall](RoomCall)
+- [RoomRequest](RoomRequest)
+- [RoomOptions](RoomOptions)
+- [RoomCallEventListener](RoomCallEventListener)
+
+- [ApplicationCall](ApplicationCall)
+- [IncomingApplicationCall](IncomingApplicationCall)
+- [CallApplicationRequest](CallApplicationRequest)
+- [ApplicationCallOptions](ApplicationCallOptions)
+- [ApplicationCallEventListener](ApplicationCallEventListener)
+- [IncomingApplicationCallEventListener](IncomingApplicationCallEventListener)
+
+- [AudioOptions](AudioOptions)
 - [VideoOptions](VideoOptions)
+- [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
+
+- [CallRingingEvent](CallRingingEvent)
+- [CallEstablishedEvent](CallEstablishedEvent)
+- [CallHangupEvent](CallHangupEvent)
+- [ErrorEvent](ErrorEvent)
+
+- [ConferenceJoinedEvent](ConferenceJoinedEvent)
+- [ConferenceLeftEvent](ConferenceLeftEvent)
+- [RoomJoinedEvent](RoomJoinedEvent)
+- [RoomLeftEvent](RoomLeftEvent)
+- [ParticipantJoiningEvent](ParticipantJoiningEvent)
+- [ParticipantJoinedEvent](ParticipantJoinedEvent)
+- [ParticipantLeftEvent](ParticipantLeftEvent)
+- [ParticipantMutedEvent](ParticipantMutedEvent)
+- [ParticipantUnmutedEvent](ParticipantUnmutedEvent)
+- [ParticipantDeafEvent](ParticipantDeafEvent)
+- [ParticipantUndeafEvent](ParticipantUndeafEvent)
+- [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
+- [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
+- [CameraVideoAddedEvent](CameraVideoAddedEvent)
+- [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent) 
+- [ScreenShareAddedEvent](ScreenShareAddedEvent)
+- [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
+- [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
+- [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
+- [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent)
+
+- [Participant](Participant)
+- [ParticipantState](ParticipantState)
+- [ParticipantMedia](ParticipantMedia)
+
+- [Endpoint](Endpoint)
+- [EndpointType](EndpointType)
+- [WebrtcEndpoint](WebrtcEndpoint)
+- [PhoneEndpoint](PhoneEndpoint)
+- [SipEndpoint](SipEndpoint)
+
+- [Audio](Audio)
 - [RTCVideoTrack](RTCVideoTrack)
 - [VideoRenderer](VideoRenderer)
+- [RemoteVideo](RemoteVideo)
 - [ScreenCapturer](ScreenCapturer)
 - [CallStatus](CallStatus)
 - [ErrorCode](ErrorCode)
 - [EnablePushNotificationResult](EnablePushNotificationResult)
-- [Status](Status)
 - [EventListener](EventListener)
-- [User](User)
-- [CallEventListener](CallEventListener)
-- [IncomingCallEventListener](IncomingCallEventListener)
-- [IncomingCallEvent](IncomingCallEvent)
-- [CallRingingEvent](CallRingingEvent)
-- [CallEstablishedEvent](CallEstablishedEvent)
-- [CallUpdatedEvent](CallUpdatedEvent)
-- [CallHangupEvent](CallHangupEvent)
-- [CallErrorEvent](CallErrorEvent)
-- [Conference](Conference)
-- [ConferenceRequest](ConferenceRequest)
-- [ConferenceEventListener](ConferenceEventListener)
-- [ConferenceStatus](ConferenceStatus)
-- [ConferenceUser](ConferenceUser)
-- [JoinedEvent](JoinedEvent)
-- [LeftEvent](LeftEvent)
-- [UserJoinedEvent](UserJoinedEvent)
-- [UserLeftEvent](UserLeftEvent)
-- [UserMutedEvent](UserMutedEvent)
-- [UserUnmutedEvent](UserUnmutedEvent)
-- [ErrorEvent](ErrorEvent)
-- [NetworkQuality](NetworkQuality)
-- [NetworkQualityListener](NetworkQualityListener)
-- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [Status](Status)
+
 - [IllegalStatusException](IllegalStatusException)
 - [MissingPermissionsException](MissingPermissionsException)
-- [ApplicationCall](ApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [CallApplicationRequest](CallApplicationRequest) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [IncomingApplicationCall](IncomingApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [DeclineOptions](DeclineOptions) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ApplicationCallEventListener](ApplicationCallEventListener) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [CameraVideoAddedEvent](CameraVideoAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ScreenShareAddedEvent](ScreenShareAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ConferenceJoinedEvent](ConferenceJoinedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ConferenceLeftEvent](ConferenceLeftEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantDeafEvent](ParticipantDeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantJoinedEvent](ParticipantJoinedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantJoiningEvent](ParticipantJoiningEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantLeftEvent](ParticipantLeftEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantMutedEvent](ParticipantMutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantUndeafEvent](ParticipantUndeafEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantUnmutedEvent](ParticipantUnmutedEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Participant](Participant) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantState](ParticipantState) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ParticipantMedia](ParticipantMedia) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Audio](Audio) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Endpoint](Endpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [EndpointType](EndpointType) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [WebrtcEndpoint](WebrtcEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [PhoneEndpoint](PhoneEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [SipEndpoint](SipEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />

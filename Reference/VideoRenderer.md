@@ -2,6 +2,8 @@
 - [`VideoRenderer(Context context, AttributeSet attributeSet)`](#video-renderer-with-attributes)
 - [`void init()`](#init)
 
+\
+\
 <a name="video-renderer"></a>
 
 ## `VideoRenderer(Context context)`
@@ -19,6 +21,8 @@ Interface to global information about an application environment.
 
 - [`VideoRenderer`](./VideoRenderer) - Created instance.
 
+\
+\
 <a name="video-renderer-with-attributes"></a>
 
 ## `VideoRenderer(Context context, AttributeSet attributeSet)`
@@ -37,6 +41,8 @@ Interface to global information about an application environment.
 
 - [`VideoRenderer`](./VideoRenderer) - Created instance.
 
+\
+\
 <a name="init"></a>
 
 ## `init()`
@@ -51,4 +57,4 @@ Initializes object of `VideoRenderer` class.
 
 ### Returns
 
-- `none`
+- `N/A`

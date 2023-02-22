@@ -1,28 +1,32 @@
-- [`static void registerForActiveConnection(String token, Context context, IncomingCallEventListener incomingCallEventListener)`](#register-for-active-connection)
-- [`static void enablePushNotification(String token, Context context)`](#enable-push-notification)
-- [`static void enablePushNotification(String token, Context context, EventListener<EnablePushNotificationResult> listener)`](#enable-push-notification-with-result)
-- [`static void disablePushNotification(String token, Context context)`](#disable-push-notification)
-- [`static OutgoingCall call(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#call)
-- [`static OutgoingCall call(CallRequest callRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-with-options)
-- [`static OutgoingCall callPhoneNumber(CallRequest callRequest) throws MissingPermissionsException, IllegalStatusException`](#call-phone-number)
-- [`static OutgoingCall callPhoneNumber(CallRequest callRequest, CallPhoneNumberOptions callPhoneNumberOptions) throws MissingPermissionsException, IllegalStatusException`](#call-phone-number-with-options)
-- [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest) throws MissingPermissionsException, IllegalStatusException`](#call-conversations)
-- [`static OutgoingCall callConversations(CallConversationsRequest callConversationsRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-conversations-with-options)
-- [`static boolean isIncomingCall(Map<String, String> payload)`](#is-incoming-call)
-- [`static void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handle-incoming-call)
-- [`static Call getActiveCall()`](#get-active-call)
-- [`static Conference getActiveConference()`](#get-active-conference)
-- [`static Conference joinConference(ConferenceRequest conferenceRequest) throws MissingPermissionsException, IllegalStatusException`](#join-conference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
+- [`void registerForActiveConnection(String token, Context context, IncomingCallEventListener incomingCallEventListener)`](#register-for-active-connection)
+- [`void registerForActiveConnection(String token, Context context, IncomingApplicationCallEventListener incomingApplicationCallEventListener)`](#register-for-active-connection-application)
+- [`void enablePushNotification(String token, Context context)`](#enable-push-notification)
+- [`void enablePushNotification(String token, Context context, EventListener<EnablePushNotificationResult> listener)`](#enable-push-notification-with-result)
+- [`void disablePushNotification(String token, Context context)`](#disable-push-notification)
 
-#### Calls API:
+- [`WebrtcCall callWebrtc(CallWebrtcRequest callWebrtcRequest) throws MissingPermissionsException, IllegalStatusException`](#call-webrtc)
+- [`WebrtcCall callWebrtc(CallWebrtcRequest callWebrtcRequest, WebrtcCallOptions webrtcCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-webrtc-with-options)
+- [`PhoneCall callPhone(CallPhoneRequest callPhoneRequest) throws MissingPermissionsException, IllegalStatusException`](#call-phone)
+- [`PhoneCall callPhone(CallPhoneRequest callPhoneRequest, PhoneCallOptions phoneCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-phone-with-options)
+- [`ViberCall callViber(CallViberRequest callViberRequest) throws MissingPermissionsException, IllegalStatusException`](#call-viber)
+- [`ViberCall callViber(CallViberRequest callViberRequest, ViberCallOptions viberCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-viber-with-options)
+- [`RoomCall joinRoom(RoomRequest request) throws MissingPermissionsException, IllegalStatusException`](#join-room)
+- [`RoomCall joinRoom(RoomRequest request, RoomCallOptions options) throws MissingPermissionsException, IllegalStatusException`](#join-room-with-options)
+- [`ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application)
+- [`ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, ApplicationCallOptions applicationCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options)
 
-- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException`](#call-application-with-options) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static ApplicationCall getActiveApplicationCall()`](#get-active-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static void registerForActiveConnection(String token, Context context, IncomingApplicationCallEventListener incomingApplicationCallEventListener)`](#register-for-active-connection-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static boolean isIncomingApplicationCall(Map<String, String> payload)`](#is-incoming-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [`static void handleIncomingApplicationCall(Map<String, String> payload, Context context, IncomingApplicationCallEventListener incomingApplicationCallEventListener)`](#handle-incoming-application-call) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`Call getActiveCall()`](#get-active-call)
+- [`RoomCall getActiveRoomCall()`](#get-active-room-call)
+- [`ApplicationCall getActiveApplicationCall()`](#get-active-application-call)
 
+- [`boolean isIncomingCall(Map<String, String> payload)`](#is-incoming-call)
+- [`void handleIncomingCall(Map<String, String> payload, Context context, IncomingCallEventListener incomingCallEventListener)`](#handle-incoming-call)
+
+- [`boolean isIncomingApplicationCall(Map<String, String> payload)`](#is-incoming-application-call)
+- [`void handleIncomingApplicationCall(Map<String, String> payload, Context context, IncomingApplicationCallEventListener incomingApplicationCallEventListener)`](#handle-incoming-application-call)
+- [`static InfobipRTC getInstance()`](#get-instance)
+\
+\
 <a name="register-for-active-connection"></a>
 
 ## `registerForActiveConnection(token, context, incomingCallEventListener)`
@@ -38,18 +42,21 @@ Starts listening for incoming calls using active WebSocket connection to Infobip
   [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
 - `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
   the `android.content.Context` class.
-- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Interface defining method
+- `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Interface defining a method
   that will be executed once an incoming call event is received.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 String token = obtainToken();
-InfobipRTC.registerForActiveConnection(
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+InfobipRTC infobipRTC = infobipRTC.getInstance();
+infobipRTC.registerForActiveConnection(
     token,
     getApplicationContext(),
     new IncomingCallEventListener() {
@@ -64,6 +71,52 @@ InfobipRTC.registerForActiveConnection(
 );
 ```
 
+\
+\
+<a name="register-for-active-connection-application"></a>
+
+## `registerForActiveConnection(token, context, incomingApplicationCallEventListener)`
+
+### Description
+
+Starts listening for incoming application calls using active WebSocket connection to Infobip WebRTC platform.
+
+### Arguments
+
+- `token`: [`String`](https://developer.android.com/reference/java/lang/String) - Authentication token generated by
+  client's app via Infobip's
+  [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
+- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
+  the `android.content.Context` class.
+- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) - Interface defining a method
+  that will be executed once an incoming application call event is received.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+infobipRTC.registerForActiveConnection(
+    token,
+    getApplicationContext(),
+    new IncomingApplicationCallEventListener() {
+        @Override
+        public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
+            IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+            Log.d("WebRTC", "Received incoming call from:  " + incomingApplicationCall.from());
+            incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+            incomingApplicationCall.accept(); // or incomingApplicationCall.decline();
+        }
+    }
+);
+```
+
+\
+\
 <a name="enable-push-notification"></a>
 
 ## `enablePushNotification(token, context)`
@@ -82,15 +135,18 @@ Enable push notifications on a physical device for receiving incoming call event
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 String token = obtainToken();
-InfobipRTC.enablePushNotification(token, getApplicationContext());
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+infobipRTC.enablePushNotification(token, getApplicationContext());
 ```
 
+\
+\
 <a name="enable-push-notification-with-result"></a>
 
 ## `enablePushNotification(token, context, listener)`
@@ -103,28 +159,29 @@ used to observe whether the registration for push notifications was successful o
 ### Arguments
 
 - `token`: [`String`](https://developer.android.com/reference/java/lang/String) - Authentication token generated by
-  client's app via Infobip's
-  [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
+  client's app via Infobip's [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
 - `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
   the `android.content.Context` class.
-- `listener`: [`EventListener<EnablePushNotificationResult>`](./EventListener) - Listener receiving
-  [`EnablePushNotificationResult`](./EnablePushNotificationResult).
+- `listener`: [`EventListener<EnablePushNotificationResult>`](./EventListener) - Listener receiving [`EnablePushNotificationResult`](./EnablePushNotificationResult).
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 String token = obtainToken();
-InfobipRTC.enablePushNotification(
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+infobipRTC.enablePushNotification(
     token,
     getApplicationContext(),
     result -> Log.d("WebRTC", String.format("Push registration result: %s", result.getStatus()))
 );
 ```
 
+\
+\
 <a name="disable-push-notification"></a>
 
 ## `disablePushNotification(token, context)`
@@ -136,25 +193,27 @@ Disable push notifications for the device. After this, the device will no longer
 ### Arguments
 
 - `token`: [`String`](https://developer.android.com/reference/java/lang/String) - Authentication token generated by
-  client's app via Infobip's
-  [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
+  client's app via Infobip's [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
 - `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
   the `android.content.Context` class.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 String token = obtainToken();
-InfobipRTC.disablePushNotification(token,getApplicationContext());
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+infobipRTC.disablePushNotification(token, getApplicationContext());
 ```
 
-<a name="call"></a>
+\
+\
+<a name="call-webrtc"></a>
 
-## `call(callRequest)`
+## `callWebrtc(callWebrtcRequest)`
 
 ### Description
 
@@ -162,11 +221,11 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 
 ### Arguments
 
-- `callRequest`: [`CallRequest`](./CallRequest) - Object containing all information needed to make an outgoing call.
+- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`WebrtcCall`](./WebrtcCall) - Instance of the `WebrtcCall`.
 
 ### Throws
 
@@ -184,13 +243,17 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 
 ```java
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
-OutgoingCall call = InfobipRTC.call(callRequest);
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(token, getApplicationContext(), "Alice", new DefaultWebrtcCallEventListener());
+WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
 ```
 
-<a name="call-with-options"></a>
+\
+\
+<a name="call-webrtc-with-options"></a>
 
-## `call(callRequest, callOptions)`
+## `callWebrtc(callWebrtcRequest, webrtcCallOptions)`
 
 ### Description
 
@@ -198,12 +261,12 @@ Makes an outgoing call to another user of Infobip's WebRTC platform, using addit
 
 ### Arguments
 
-- `callRequest`: [`CallRequest`](./CallRequest) - Object containing all information needed to make an outgoing call.
-- `callOptions`: [`CallOptions`](./CallOptions) - Additional options used to configure an outgoing call.
+- `callWebrtcRequest`: [`CallWebrtcRequest`](./CallWebrtcRequest) - Object containing all information needed to make an outgoing call.
+- `webrtcCallOptions`: [`WebrtcCallOptions`](./WebrtcCallOptions) - Additional options used to configure an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`WebrtcCall`](./WebrtcCall) - Instance of the `WebrtcCall`.
 
 ### Throws
 
@@ -219,49 +282,32 @@ Makes an outgoing call to another user of Infobip's WebRTC platform, using addit
 
 ### Example
 
-- Example of initiating call with video
-
 ```java
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
-CallOptions callOptions = CallOptions.builder().video(true).build();
-OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(token, getApplicationContext(), "Alice", new DefaultWebrtcCallEventListener());
+WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder().video(true).build();
+WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions);
 ```
 
-- Example of initiating call with video and recording turned on
+\
+\
+<a name="call-phone"></a>
 
-```java
-String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "Alice", new DefaultCallEventListener());
-RecordingOptions recordingOptions = RecordingOptions
-                                      .builder()
-                                      .audio(true)
-                                      .video(true)
-                                      .build();
-CallOptions callOptions = CallOptions
-                            .builder()
-                            .video(true)
-                            .recordingOptions(recordingOptions)
-                            .build();
-OutgoingCall call = InfobipRTC.call(callRequest, callOptions);
-```
-
-<a name="call-phone-number"></a>
-
-## `callPhoneNumber(callRequest)`
+## `callPhone(callPhoneRequest)`
 
 ### Description
 
-Makes an outgoing call to a given phone number (physical device, connected to Public Switched Telephone Network, mobile
-or landline).
+Makes an outgoing call to a given phone number (physical device, connected to Public Switched Telephone Network, mobile or landline).
 
 ### Arguments
 
-- `callRequest`: [`CallRequest`](./CallRequest) - Object containing all information needed to make an outgoing call.
+- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`PhoneCall`](./PhoneCall) - Instance of the `PhoneCall`.
 
 ### Throws
 
@@ -279,13 +325,16 @@ or landline).
 
 ```java
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793026727", new DefaultCallEventListener());
-OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest);
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallPhoneRequest callPhoneRequest = new CallPhoneRequest(token, getApplicationContext(), "41793026727", new DefaultPhoneCallEventListener());
+PhoneCall phoneCall = infobipRTC.callPhone(callPhoneRequest);
 ```
+\
+\
+<a name="call-phone-with-options"></a>
 
-<a name="call-phone-number-with-options"></a>
-
-## `callPhoneNumber(callRequest, callPhoneNumberOptions)`
+## `callPhone(callPhoneRequest, phoneCallOptions)`
 
 ### Description
 
@@ -294,13 +343,12 @@ or landline), using additional options.
 
 ### Arguments
 
-- `callRequest`: [`CallRequest`](./CallRequest) - Object containing all information needed to make an outgoing call.
-- `callPhoneNumberOptions`: [`CallPhoneNumberOptions`](./CallPhoneNumberOptions) - Additional options used to configure
-  an outgoing call.
+- `callPhoneRequest`: [`CallPhoneRequest`](./CallPhoneRequest) - Object containing all information needed to make an outgoing call.
+- `phoneCallOptions`: [`PhoneCallOptions`](./PhoneCallOptions) - Additional options used to configure an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`PhoneCall`](./PhoneCall) - Instance of the `PhoneCall`.
 
 ### Throws
 
@@ -316,49 +364,114 @@ or landline), using additional options.
 
 ### Example
 
-- Example of initiating call to phone number
-
 ```java
 String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793026727", new DefaultCallEventListener());
-CallPhoneNumberOptions callPhoneNumberOptions = CallPhoneNumberOptions.builder().from("33755531044").build();
-OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions);
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallPhoneRequest callPhoneRequest = new CallPhoneRequest(token, getApplicationContext(), "41793026727", new DefaultPhoneCallEventListener());
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder().from("33755531044").build();
+PhoneCall phoneCall = infobipRTC.callPhone(callPhoneRequest, phoneCallOptions);
 ```
 
-- Example of initiating call to phone number with recording turned on
+\
+\
+<a name="call-viber"></a>
 
-```java
-String token = obtainToken();
-CallRequest callRequest = new CallRequest(token, getApplicationContext(), "41793026727", new DefaultCallEventListener());
-RecordingOptions recordingOptions = RecordingOptions
-                                      .builder()
-                                      .audio(true)
-                                      .build();
-CallPhoneNumberOptions callPhoneNumberOptions = CallPhoneNumberOptions
-                            .builder()
-                            .from("33755531044")
-                            .recordingOptions(recordingOptions)
-                            .build();
-OutgoingCall call = InfobipRTC.callPhoneNumber(callRequest, callPhoneNumberOptions);
-```
-
-
-<a name="call-conversations"></a>
-
-## `callConversations(callConversationsRequest)`
+## `callViber(callViberRequest)`
 
 ### Description
 
-Makes an outgoing call to Infobip Conversations platform.
+Makes an outgoing call to a given Viber phone number.
 
 ### Arguments
 
-- `callConversationsRequest`: [`CallConversationsRequest`](./CallConversationsRequest) - Object containing all
-  information needed to make an outgoing call.
+- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an outgoing call.
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`ViberCall`](./ViberCall) - Instance of the `ViberCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallViberRequest callViberRequest = new CallViberRequest(token, getApplicationContext(), "41727620397", "41793026727", new DefaultViberCallEventListener());
+ViberCall viberCall = infobipRTC.callViber(callViberRequest);
+```
+
+\
+\
+<a name="call-viber-with-options"></a>
+
+## `callViber(callViberRequest, viberCallOptions)`
+
+### Description
+
+Makes an outgoing call to a given Viber phone number, using additional options.
+
+### Arguments
+
+- `callViberRequest`: [`CallViberRequest`](./CallViberRequest) - Object containing all information needed to make an outgoing call.
+- `viberCallOptions`: [`ViberCallOptions`](./ViberCallOptions) - Additional options used to configure an outgoing call.
+
+### Returns
+
+- [`ViberCall`](./ViberCall) - Instance of the `ViberCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallViberRequest callViberRequest = new CallViberRequest(token, getApplicationContext(), "41727620397", "41793026727", new DefaultViberCallEventListener());
+ViberCallOptions viberCallOptions = ViberCallOptions.builder().audio(true).build();
+ViberCall viberCall = infobipRTC.callViber(callViberRequest, viberCallOptions);
+```
+
+\
+\
+<a name="join-room"></a>
+
+## `joinRoom(roomRequest)`
+
+### Description
+
+Joins a room on Infobip's WebRTC platform.
+
+### Arguments
+
+- `roomRequest`: [`RoomRequest`](./RoomRequest) - Object containing all information needed to join a room.
+
+### Returns
+
+- [`RoomCall`](./RoomCall) - Instance of the `RoomCall`.
 
 ### Throws
 
@@ -375,31 +488,30 @@ Makes an outgoing call to Infobip Conversations platform.
 
 ```java
 String token = obtainToken();
-CallConversationsRequest callConversationsRequest = new CallConversationsRequest(
-        token,
-        getApplicationContext(),
-        new DefaultCallEventListener()
-);
-OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest);
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "room-test", new DefaultRoomCallEventListener());
+RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
 ```
 
-<a name="call-conversations-with-options"></a>
+\
+\
+<a name="join-room-with-options"></a>
 
-## `callConversations(callConversationsRequest, callOptions)`
+## `joinRoom(roomRequest, roomCallOptions)`
 
 ### Description
 
-Makes an outgoing call to Infobip Conversations platform, using additional options.
+Joins a room on Infobip's WebRTC platform, using additional options.
 
 ### Arguments
 
-- `callConversationsRequest`: [`CallConversationsRequest`](./CallConversationsRequest) - Object containing all
-  information needed to make an outgoing call.
-- `callOptions`: [`CallOptions`](./CallOptions) - Additional options used to configure an outgoing call.
+- `roomRequest`: [`RoomRequest`](./RoomRequest) - Object containing all information needed to join a room.
+- `roomCallOptions`: [`RoomCallOptions`](./RoomCallOptions) - Additional options used to configure a room call
 
 ### Returns
 
-- [`OutgoingCall`](./OutgoingCall) - Instance of the `OutgoingCall`.
+- [`RoomCall`](./RoomCall) - Instance of the `RoomCall`.
 
 ### Throws
 
@@ -414,38 +526,191 @@ Makes an outgoing call to Infobip Conversations platform, using additional optio
 
 ### Example
 
-- Example of initiating call to Conversations
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "room-test", new DefaultRoomCallEventListener());
+RoomCallOptions roomCallOptions = new RoomCallOptions.builder().video(true).build();
+RoomCall roomCall = infobipRTC.joinRoom(roomRequest, roomCallOptions);
+```
+
+\
+\
+<a name="call-application"></a>
+
+## `callApplication(callApplicationRequest)`
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Examples
+
+- example of initiating an application call
 
 ```java
 String token = obtainToken();
-CallConversationsRequest callConversationsRequest = new CallConversationsRequest(
-        token,
-        getApplicationContext(),
-        new DefaultCallEventListener()
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
+ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
+```
+
+- example of initiating a call towards Infobip Conversations
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
+       token, 
+       getApplicationContext(),
+       InfobipApplication.CONVERSATIONS.getApplication(), 
+       new DefaultApplicationCallEventListener()
 );
-CallOptions callOptions = CallOptions.builder().customData(Map.of("userId", "bgxy-as45-ddf3")).build();
-OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
+           
+ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 ```
 
-- Example of initiating call to Conversations with recording turned on
+\
+\
+<a name="call-application-with-options"></a>
+
+## `callApplication(callApplicationRequest, applicationCallOptions)`
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application.
+
+### Arguments
+
+- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) - Object containing all information needed to make an application call.
+- `applicationCallOptions`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Additional options used to configure an outgoing application call.
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+  - the internet connection is not available
+  - destination number / identity is invalid
+  - there is already a call / conference in progress
+  - token used for authentication has expired or is invalid
+  - token needed for authentication was not provided
+
+### Examples
 
 ```java
 String token = obtainToken();
-CallConversationsRequest callConversationsRequest = new CallConversationsRequest(token, getApplicationContext(), new DefaultCallEventListener());
-RecordingOptions recordingOptions = RecordingOptions
-                                      .builder()
-                                      .audio(true)
-                                      .video(true)
-                                      .build();
-CallOptions callOptions = CallOptions
-                            .builder()
-                            .video(true)
-                            .recordingOptions(recordingOptions)
-                            .customData(Map.of("userId", "bgxy-as45-ddf3"))
-                            .build();
-OutgoingCall call = InfobipRTC.callConversations(callConversationsRequest, callOptions);
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().customData(Map.of("userId", "bgxy-as45-ddf3")).build();
+ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
 ```
 
+\
+\
+<a name="get-active-call"></a>
+
+## `getActiveCall()`
+
+### Description
+
+Get currently active call if it exists.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Call`](./Call) - Instance of the currently active call. `null` if there is no active call.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+Call activeCall = infobipRTC.getActiveCall();
+```
+
+\
+\
+<a name="get-active-room-call"></a>
+
+## `getActiveRoomCall()`
+
+### Description
+
+Get currently active room call if it exists.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RoomCall`](./RoomCall) - Instance of the currently active room call. `null` if there is no active room.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+```
+
+\
+\
+<a name="get-active-application-call"></a>
+
+## `getActiveApplicationCall()`
+
+### Description
+
+Get currently active application call if it exists.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the currently active application call. `null` if there is no active application call.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall activeApplicationCall = infobipRTC.getActiveApplicationCall();
+```
+
+\
+\
 <a name="is-incoming-call"></a>
 
 ## `isIncomingCall(payload)`
@@ -468,16 +733,20 @@ Check if received push notification is incoming call.
 
 ```java
 class FcmService extends FirebaseMessagingService {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
         Map<String, String> payload = remoteMessage.getData();
-        if (InfobipRTC.isIncomingCall(payload)) {
+        if (infobipRTC.isIncomingCall(payload)) {
             // handle incoming call (see 'handleIncomingCall' method)
         }
     }
 }
 ```
 
+\
+\
 <a name="handle-incoming-call"></a>
 
 ## `handleIncomingCall(payload, context, incomingCallEventListener)`
@@ -496,274 +765,45 @@ method.
 - `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
   the `android.content.Context` class.
 - `incomingCallEventListener`: [`IncomingCallEventListener`](./IncomingCallEventListener) - Interface defining method
-  that will be executed once an incoming call event is received.
+  that will be executed once an incoming call event has been received.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 class FcmService extends FirebaseMessagingService {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
         Map<String, String> payload = remoteMessage.getData();
-        if (InfobipRTC.isIncomingCall(payload)) {
-            InfobipRTC.handleIncomingCall(
-                    payload,
-                    getAplicationContext(),
-                    new IncomingCallEventListener() {
-                        @Override
-                        public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
-                            IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
-                            Log.d("WebRTC", "Received an incoming call from:  " + incomingCall.source());
-                            incomingCall.setEventListener(new DefaultCallEventListener());
-                            incomingCall.accept(); // or incomingCall.decline();
-                        }
+        if (infobipRTC.isIncomingCall(payload)) {
+            infobipRTC.handleIncomingCall(
+                payload,
+                getAplicationContext(),
+                new IncomingCallEventListener() {
+                    @Override
+                    public void onIncomingCall(IncomingCallEvent incomingCallEvent) {
+                        IncomingCall incomingCall = incomingCallEvent.getIncomingCall();
+                        Log.d("WebRTC", "Received an incoming call from:  " + incomingCall.source());
+                        incomingCall.setEventListener(new DefaultCallEventListener());
+                        incomingCall.accept(); // or incomingCall.decline();
                     }
+                }
             );
         }
     }
 }
 ```
 
-<a name="get-active-call"></a>
-
-## `getActiveCall()`
-
-### Description
-
-Get currently active call if exists.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`Call`](./Call) - Instance of the currently active call. `null` if there is no active call.
-
-### Example
-
-```java
-Call activeCall = InfobipRTC.getActiveCall();
-```
-
-<a name="get-active-conference"></a>
-
-## `getActiveConference()`
-
-### Description
-
-Get currently active conference if exists.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`Conference`](./Conference) - Instance of the currently active conference. `null` if there is no active conference.
-
-### Example
-
-```java
-Conference activeConference = InfobipRTC.getActiveConference();
-```
-
-<a name="join-conference"></a>
-
-## `joinConference(conferenceRequest)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
-
-### `This method is currently in beta phase.`
-
-### Description
-
-Joins a conference call on Infobip's WebRTC platform.
-
-### Arguments
-
-- `conferenceRequest`: [`ConferenceRequest`](./ConferenceRequest) - Object containing all information needed to join a
-  conference.
-
-### Returns
-
-- [`Conference`](./Conference) - Instance of the `Conference`.
-
-### Throws
-
-- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
-  accepted. It contains a message describing the issue.
-- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
-  contains a message describing the issue. This exception can be thrown in the following scenarios:
-  - the internet connection is not available
-  - there is already a call / conference in progress
-  - token used for authentication has expired or is invalid
-  - token needed for authentication was not provided
-
-### Example
-
-```java
-String token = obtainToken();
-String conferenceId = "conference-demo";
-ConferenceRequest conferenceRequest = new ConferenceRequest(
-        getApplicationContext(),
-        conferenceId,
-        token,
-        new DefaultConferenceEventListener()
-);
-Conference conference = InfobipRTC.joinConference(conferenceRequest);
-```
-
 \
 \
-<a name="call-application"></a>
-
-## `static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException` <img src="https://img.shields.io/badge/-Calls-orange" />
-
-### Description
-
-Makes an outgoing application call through Infobip's Calls platform to your application.
-
-### Arguments
-
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) -
-  Object containing all information needed to make an application call.
-
-### Returns
-
-- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
-
-### Throws
-
-- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
-  accepted. It contains a message describing the issue.
-- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
-  contains a message describing the issue. This exception can be thrown in the following scenarios:
-  - the internet connection is not available
-  - destination number / identity is invalid
-  - there is already a call / conference in progress
-  - token used for authentication has expired or is invalid
-  - token needed for authentication was not provided
-
-### Examples
-
-```java
-String token = obtainToken();
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
-ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
-```
-
-\
-\
-<a name="call-application-with-options"></a>
-
-## `static ApplicationCall callApplication(CallApplicationRequest callApplicationRequest, CallOptions callOptions) throws MissingPermissionsException, IllegalStatusException` <img src="https://img.shields.io/badge/-Calls-orange" />
-
-### Description
-
-Makes an outgoing application call through Infobip's Calls platform to your application.
-
-### Arguments
-
-- `callApplicationRequest`: [`CallApplicationRequest`](./CallApplicationRequest) -
-  Object containing all information needed to make an application call.
-- `options`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an application call.
-
-### Returns
-
-- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
-
-### Throws
-
-- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
-  accepted. It contains a message describing the issue.
-- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
-  contains a message describing the issue. This exception can be thrown in the following scenarios:
-  - the internet connection is not available
-  - destination number / identity is invalid
-  - there is already a call / conference in progress
-  - token used for authentication has expired or is invalid
-  - token needed for authentication was not provided
-
-### Examples
-
-```java
-String token = obtainToken();
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
-CallOptions callOptions = CallOptions.builder().video(true).build();
-ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest, callOptions);
-```
-
-\
-\
-<a name="get-active-application-call"></a>
-
-## `static ApplicationCall getActiveApplicationCall()` <img src="https://img.shields.io/badge/-Calls-orange" />
-
-### Description
-
-Get currently active application call if exists.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`ApplicationCall`](./ApplicationCall) - Instance of the currently active application call. `null` if there is no active application call.
-
-### Example
-
-```java
-ApplicationCall activeApplicationCall = InfobipRTC.getActiveApplicationCall();
-```
-
-<a name="register-for-active-connection-application"></a>
-
-## `static registerForActiveConnection(token, context, incomingApplicationCallEventListener)` <img src="https://img.shields.io/badge/-Calls-orange" />
-
-### Description
-
-Starts listening for incoming application calls using active WebSocket connection to Infobip WebRTC platform.
-
-### Arguments
-
-- `token`: [`String`](https://developer.android.com/reference/java/lang/String) - Authentication token generated by
-  client's app via Infobip's
-  [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint.
-- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
-  the `android.content.Context` class.
-- `incomingApplicationCallEventListener`: [`IncomingApplicationCallEventListener`](./IncomingApplicationCallEventListener) - Interface defining method
-  that will be executed once an incoming application call event is received.
-
-### Returns
-
-- `none`
-
-### Example
-
-```java
-String token = obtainToken();
-InfobipRTC.registerForActiveConnection(
-    token,
-    getApplicationContext(),
-    new IncomingApplicationCallEventListener() {
-        @Override
-        public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-            IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-            Log.d("WebRTC", "Received incoming call from:  " + incomingApplicationCall.from());
-            incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
-            incomingApplicationCall.accept(); // or incomingApplicationCall.decline();
-        }
-    }
-);
-```
-
 <a name="is-incoming-application-call"></a>
 
-## `static isIncomingApplicationCall(payload)` <img src="https://img.shields.io/badge/-Calls-orange" />
+## `isIncomingApplicationCall(payload)`
 
 ### Description
 
@@ -783,19 +823,23 @@ Check if received push notification is an incoming application call.
 
 ```java
 class FcmService extends FirebaseMessagingService {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
         Map<String, String> payload = remoteMessage.getData();
-        if (InfobipRTC.isIncomingApplicationCall(payload)) {
+        if (infobipRTC.isIncomingApplicationCall(payload)) {
             // handle incoming application call (see 'handleIncomingApplicationCall' method)
         }
     }
 }
 ```
 
+\
+\
 <a name="handle-incoming-application-call"></a>
 
-## `static handleIncomingApplicationCall(payload, context, incomingApplicationCallEventListener)` <img src="https://img.shields.io/badge/-Calls-orange" />
+## `handleIncomingApplicationCall(payload, context, incomingApplicationCallEventListener)`
 
 ### Description
 
@@ -815,30 +859,56 @@ method.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```java
 class FcmService extends FirebaseMessagingService {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
         Map<String, String> payload = remoteMessage.getData();
-        if (InfobipRTC.isIncomingApplicationCall(payload)) {
-            InfobipRTC.handleIncomingApplicationCall(
-                    payload,
-                    getAplicationContext(),
-                    new IncomingApplicationCallEventListener() {
-                        @Override
-                        public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-                            IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-                            Log.d("WebRTC", "Received an incoming application call from:  " + incomingApplicationCall.from());
-                            incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
-                            incomingApplicationCall.accept(); // or incomingApplicationCall.decline();
-                        }
+        if (infobipRTC.isIncomingApplicationCall(payload)) {
+            infobipRTC.handleIncomingApplicationCall(
+                payload,
+                getAplicationContext(),
+                new IncomingApplicationCallEventListener() {
+                    @Override
+                    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
+                        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+                        Log.d("WebRTC", "Received an incoming application call from:  " + incomingApplicationCall.from());
+                        incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+                        incomingApplicationCall.accept(); // or incomingApplicationCall.decline();
                     }
+                }
             );
         }
     }
 }
+```
+
+\
+\
+<a name="get-instance"></a>
+
+## `getInstance()`
+
+### Description
+
+Gets a current instance of InfobipRTC if it exists, if not, creates a new InfobipRTC instance
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`InfobipRTC`](./InfobipRTC) - Instance of the InfobipRTC interface. 
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ```

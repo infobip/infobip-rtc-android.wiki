@@ -65,8 +65,10 @@ the application using our Javascript SDK should call the [`callApplication`](./I
 
 ```java
 String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
-ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
+ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 ```
 
 When this code is triggered, your backend application will receive the `CALL_RECEIVED` event on its event webhook
@@ -103,6 +105,8 @@ From the SDK side, you can use the [`hangup`](./ApplicationCall#hangup) method t
 
 ```java
 String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     token,
     getApplicationContext(),
@@ -110,7 +114,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     new DefaultApplicationCallEventListener()
 );
 
-ApplicationCall applicationCall = InfobipRTC.callApplication(callApplicationRequest);
+ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {

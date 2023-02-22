@@ -1,4 +1,5 @@
 - [`ScreenCapturer(int screenCaptureIntentResult, Intent screenCaptureIntentData)`](#screen-capturer)
+
 \
 \
 <a name="screen-capturer"></a>

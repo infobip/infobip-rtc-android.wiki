@@ -1,60 +1,9 @@
-- [`void onEstablished(CallEstablishedEvent callEstablishedEvent)`](#on-established)
-- [`void onHangup(CallHangupEvent callHangupEvent)`](#on-hangup)
-- [`void onError(CallErrorEvent callErrorEvent)`](#on-error)
 - [`void onRinging(CallRingingEvent callRingingEvent)`](#on-ringing)
 - [`void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`](#on-early-media)
-- [`void onUpdated(CallUpdatedEvent callUpdatedEvent)`](#on-updated)
-\
-\
-<a name="on-established"></a>
+- [`void onEstablished(CallEstablishedEvent callEstablishedEvent)`](#on-established)
+- [`void onHangup(CallHangupEvent callHangupEvent)`](#on-hangup)
+- [`void onError(ErrorEvent errorEvent)`](#on-error)
 
-## `onEstablished(callEstablishedEvent)`
-
-### Description
-
-Method that fires when call between two parties is established and media starts to flow.
-
-### Arguments
-
-- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance with all relevant data.
-
-### Returns
-
-- `none`
-\
-\
-<a name="on-hangup"></a>
-
-## `onHangup(callHangupEvent)`
-
-### Description
-
-Method that fires when call that was established hangs up successfully.
-
-### Arguments
-
-- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance with all relevant data.
-
-### Returns
-
-- `none`
-\
-\
-<a name="on-error"></a>
-
-## `onError(callErrorEvent)`
-
-### Description
-
-Method that fires when call fails with an error before it was established.
-
-### Arguments
-
-- `callErrorEvent`: [`CallErrorEvent`](./CallErrorEvent) - Event instance with all relevant data.
-
-### Returns
-
-- `none`
 \
 \
 <a name="on-ringing"></a>
@@ -63,15 +12,16 @@ Method that fires when call fails with an error before it was established.
 
 ### Description
 
-Method that fires when outgoing call starts ringing at other party's device.
+Method that is triggered when a call is ringing
 
 ### Arguments
 
-- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance with all relevant data.
+- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance which is used when a call is ringing. Does not contain any additional data.
 
 ### Returns
 
-- `none`
+- `N/A`
+
 \
 \
 <a name="on-early-media"></a>
@@ -80,29 +30,66 @@ Method that fires when outgoing call starts ringing at other party's device.
 
 ### Description
 
-Method that fires when there is a ringback tone from the other side. It is used for [`phone number`](./InfobipRTC#callPhoneNumber) calls only.
+Method that is triggered when there is media to be played before establishing a call.
 
 ### Arguments
 
-- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance with all relevant data.
+- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance which is used when there is media to be played before establishing a call. Does not contain any additional data.
 
 ### Returns
 
-- `none`
-\
-\
-<a name="on-updated"></a>
+- `N/A`
 
-## `onUpdated(callUpdatedEvent)`
+\
+\
+<a name="on-established"></a>
+
+## `onEstablished(callEstablishedEvent)`
 
 ### Description
 
-Method that fires when call media is updated. Triggered when local or remote video is added to call or screen sharing started or stopped.
+Method that is triggered when a call is established.
 
 ### Arguments
 
-- `callUpdatedEvent`: [`CallUpdatedEvent`](./CallUpdatedEvent) - Received event with all relevant data.
+- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance relevant for establishing a call. Does not contain any additional data.
 
 ### Returns
 
-- `none`
+- `N/A`
+
+\
+\
+<a name="on-hangup"></a>
+
+## `onHangup(callHangupEvent)`
+
+### Description
+
+Method that is triggered when a call has been hung up. This covers both normal hang up and when a call has been hung up because of an error.
+
+### Arguments
+
+- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance which contains data relevant for the hangup. Contains data about the hangup error code, which informs if the call ended without an error or with a certain error (depending on the code).
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-error"></a>
+
+## `onError(errorEvent)`
+
+### Description
+
+Method that is triggered when a call has encountered an error which does not hang up the call.
+
+### Arguments
+
+- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
+
+### Returns
+
+- `N/A`

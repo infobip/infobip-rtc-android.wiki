@@ -2,6 +2,8 @@
 - [`String getName()`](#get-name)
 - [`String getDescription()`](#get-description)
 
+\
+\
 <a name="get-id"></a>
 
 ## `getId()`
@@ -19,6 +21,8 @@ Getter for the `id` field.
 - [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `id` field representing the error
   code ID.
 
+\
+\
 <a name="get-name"></a>
 
 ## `getName()`
@@ -36,6 +40,8 @@ Getter for the `name` field.
 - [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing the
   error code name.
 
+\
+\
 <a name="get-description"></a>
 
 ## `getDescription()`
