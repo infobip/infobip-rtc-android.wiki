@@ -37,6 +37,7 @@ With the release of SDK 2.0, several elements are changing or are being deprecat
     * Note that you can use our [Calls API platform](./Integration-with-Calls-API) to orchestrate the connection between
       the webRTC and SIP call legs.
 * Error codes have been updated to be more granular.
+* The service that handles token changes, `FcmTokenRefresher`, that should be added to your app's manifest, has had a minor change in its package name. It has been changed from `com.infobip.webrtc.sdk.impl.fcm.FcmTokenRefresher` to `com.infobip.webrtc.sdk.impl.push.FcmTokenRefresher`
 
 The deprecated [SDK 1.x documentation](https://github.com/infobip/infobip-rtc-android-1.x-deprecated) can still be
 consulted, until the effective end of support of the SDK 1.x.
