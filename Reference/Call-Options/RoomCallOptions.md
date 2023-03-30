@@ -74,8 +74,10 @@ Getter for `audioOptions` field.
 ### Example
 
 ```java
-AudioOptions audioOptions = AudioOptions.builder().build();
-AudioOptions audioOptions = RoomCallOptions.builder().audioOptions(audioOptions).build().getAudioOptions();
+RoomCallOptions roomCallOptions = RoomCallOptions.builder()
+        .audioOption(AudioOptions.builder().build())
+        .build();
+AudioOptions audioOptions = roomCallOptions.getAudioOptions();
 ```
 
 \
@@ -123,6 +125,35 @@ Getter for `videoOptions` field.
 ### Example
 
 ```java
-VideoOptions videoOptions = VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build();
-VideoOptions videoOptions = RoomCallOptions.builder().videoOptions(videoOptions).build().getVideoOptions();
+RoomCallOptions roomCallOptions = RoomCallOptions.builder()
+        .videoOptions(VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build())
+        .build();
+VideoOptions videoOptions = roomCallOptions.getVideoOptions();
+```
+
+\
+\
+<a name="get-recording-options"></a>
+
+## `RecordingOptions getRecordingOptions()`
+
+### Description
+
+Getter for `recordingOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
+
+### Example
+
+```java
+RoomCallOptions roomCallOptions = RoomCallOptions.builder()
+        .recordingOptions(RecordingOptions.builder().recordingType(RecordingType.AUDIO_AND_VIDEO).build())
+        .build();
+RecordingOptions recordingOptions = roomCallOptions.getRecordingOptions();
 ```

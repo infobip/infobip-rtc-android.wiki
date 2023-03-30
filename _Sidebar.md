@@ -18,11 +18,11 @@
 
 - [InfobipRTC](InfobipRTC)
 
-- [BasicCall](BasicCall)
-- [IncomingBasicCall](IncomingBasicCall)
-- [BasicCallRequest](BasicCallRequest)
-- [BasicCallOptions](BasicCallOptions)
-- [BasicCallEventListener](BasicCallEventListener)
+- [Call](Call)
+- [IncomingCall](IncomingCall)
+- [CallRequest](CallRequest)
+- [CallOptions](CallOptions)
+- [CallEventListener](CallEventListener)
 
 - [WebrtcCall](WebrtcCall)
 - [IncomingWebrtcCall](IncomingWebrtcCall)
@@ -51,11 +51,12 @@
 - [ApplicationCallEventListener](ApplicationCallEventListener)
 - [IncomingApplicationCallEventListener](IncomingApplicationCallEventListener)
 
-- [CallOptions](CallOptions)
 - [AudioOptions](AudioOptions)
 - [VideoOptions](VideoOptions)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
+- [RecordingOptions](RecordingOptions)
+- [RecordingType](RecordingType)
 
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)

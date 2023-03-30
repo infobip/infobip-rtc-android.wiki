@@ -75,8 +75,10 @@ Getter for `videoOptions` field.
 ### Example
 
 ```java
-VideoOptions videoOptions = VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build();
-VideoOptions videoOptions = WebrtcCallOptions.builder().videoOptions(videoOptions).build().getVideoOptions();
+WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder()
+        .videoOptions(VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build())
+        .build();
+VideoOptions videoOptions = webrtcCallOptions.getVideoOptions();
 ```
 
 \

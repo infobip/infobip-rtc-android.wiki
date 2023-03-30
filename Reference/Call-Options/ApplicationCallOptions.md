@@ -75,8 +75,10 @@ Getter for `audioOptions` field.
 ### Example
 
 ```java
-AudioOptions audioOptions = AudioOptions.builder().build();
-AudioOptions audioOptions = ApplicationCallOptions.builder().audioOptions(audioOptions).build().getAudioOptions();
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
+        .audioOptions(AudioOptions.builder().build())
+        .build();
+AudioOptions audioOptions = applicationCallOptions.getAudioOptions();
 ```
 
 \
@@ -124,11 +126,10 @@ Getter for `videoOptions` field.
 ### Example
 
 ```java
-VideoOptions videoOptions = VideoOptions.builder()
-                            .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
-                            .build();
-
-VideoOptions videoOptions = ApplicationCallOptions.builder().videoOptions(videoOptions).build().getVideoOptions();
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
+        .videoOptions(VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build())
+        .build();
+VideoOptions videoOptions = applicationCallOptions.getVideoOptions();
 ```
 
 \
