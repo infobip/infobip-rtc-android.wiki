@@ -6,7 +6,7 @@
 \
 <a name="video-renderer"></a>
 
-## `VideoRenderer(Context context)`
+## `VideoRenderer(context)`
 
 ### Description
 
@@ -25,7 +25,7 @@ Interface to global information about an application environment.
 \
 <a name="video-renderer-with-attributes"></a>
 
-## `VideoRenderer(Context context, AttributeSet attributeSet)`
+## `VideoRenderer(context, attributeSet)`
 
 ### Description
 

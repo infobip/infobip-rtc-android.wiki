@@ -7,7 +7,7 @@
 \
 <a name="builder"></a>
 
-## `static builder()`
+## `builder()`
 
 ### Description
 
@@ -32,7 +32,7 @@ CallOptions callOptions = builder.build();
 \
 <a name="is-audio"></a>
 
-## `boolean isAudio()`
+## `isAudio()`
 
 ### Description
 
@@ -56,7 +56,7 @@ boolean audio = CallOptions.builder().audio(true).build().isAudio();
 \
 <a name="get-audio-options"></a>
 
-## `AudioOptions getAudioOptions()`
+## `getAudioOptions()`
 
 ### Description
 
@@ -83,7 +83,7 @@ AudioOptions audioOptions = callOptions.getAudioOptions();
 \
 <a name="get-recording-options"></a>
 
-## `RecordingOptions getRecordingOptions()`
+## `getRecordingOptions()`
 
 ### Description
 

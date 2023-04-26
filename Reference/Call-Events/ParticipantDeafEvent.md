@@ -4,7 +4,7 @@
 \
 <a name="get-participant"></a>
 
-## `Participant getParticipant()`
+## `getParticipant()`
 
 ### Description
 

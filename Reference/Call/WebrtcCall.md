@@ -111,7 +111,7 @@ WebrtcCallEventListener webrtcCallEventListener = webrtcCall.getEventListener();
 \
 <a name="camera-video"></a>
 
-## `cameraVideo(cameraVideo) throws ActionFailedException`
+## `cameraVideo(cameraVideo)`
 
 ### Description
 
@@ -141,7 +141,7 @@ webrtcCall.cameraVideo(true);
 \
 <a name="start-screen-share"></a>
 
-## `startScreenShare(screenCapturer) throws ActionFailedException`
+## `startScreenShare(screenCapturer)`
 
 ### Description
 
@@ -184,7 +184,7 @@ public class Foo extends AppCompatActivity {
 \
 <a name="stop-screen-share"></a>
 
-## `stopScreenShare() throws ActionFailedException`
+## `stopScreenShare()`
 
 ### Description
 
@@ -516,7 +516,7 @@ Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrienta
 \
 <a name="hangup"></a>
 
-## `void hangup()`
+## `hangup()`
 
 ### Description
 

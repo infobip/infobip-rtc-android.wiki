@@ -4,7 +4,7 @@
 \
 <a name="get-track"></a>
 
-## `RTCVideoTrack getTrack()`
+## `getTrack()`
 
 ### Description
 

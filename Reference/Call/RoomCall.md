@@ -273,7 +273,7 @@ Map<String, RemoteVideo> remoteVideos = roomCall.remoteVideos();
 \
 <a name="mute"></a>
 
-## `mute(shouldMute) throws ActionFailedException`
+## `mute(shouldMute)`
 
 ### Description
 
@@ -303,7 +303,7 @@ roomCall.mute(true);
 \
 <a name="muted"></a>
 
-## `boolean muted()`
+## `muted()`
 
 ### Description
 
@@ -329,7 +329,7 @@ roomCall.mute(!roomCall.muted());
 \
 <a name="set-speakerphone"></a>
 
-## `void speakerphone(boolean enabled)`
+## `speakerphone(enabled)`
 
 ### Description
 
@@ -354,7 +354,7 @@ roomCall.speakerphone(true);
 \
 <a name="get-speakerphone"></a>
 
-## `boolean speakerphone()`
+## `speakerphone()`
 
 ### Description
 
@@ -380,7 +380,7 @@ roomCall.speakerphone(!roomCall.speakerphone());
 \
 <a name="send-dtmf"></a>
 
-## `sendDTMF(dtmf) throws ActionFailedException`
+## `sendDTMF(dtmf)`
 
 ### Description
 
@@ -413,7 +413,7 @@ roomCall.sendDTMF("7");
 \
 <a name="camera-video"></a>
 
-## `void cameraVideo(boolean cameraVideo) throws ActionFailedException`
+## `cameraVideo(cameraVideo)`
 
 ### Description
 
@@ -444,7 +444,7 @@ roomCall.cameraVideo(true);
 \
 <a name="has-camera-video"></a>
 
-## `boolean hasCameraVideo()`
+## `hasCameraVideo()`
 
 ### Description
 
@@ -470,7 +470,7 @@ boolean hasCameraVideo = roomCall.hasCameraVideo();
 \
 <a name="start-screen-share"></a>
 
-## `void startScreenShare(ScreenCapturer screenCapturer) throws ActionFailedException`
+## `startScreenShare(screenCapturer)`
 
 ### Description
 
@@ -513,7 +513,7 @@ public class Foo extends AppCompatActivity {
 \
 <a name="stop-screen-share"></a>
 
-## `void stopScreenShare() throws ActionFailedException`
+## `stopScreenShare()`
 
 ### Description
 
@@ -543,7 +543,7 @@ roomCall.stopScreenShare();
 \
 <a name="has-screen-share"></a>
 
-## `boolean hasScreenShare()`
+## `hasScreenShare()`
 
 ### Description
 
@@ -569,7 +569,7 @@ Log.d("WebRTC", String.format("Has screen share: %s", roomCall.hasScreenShare())
 \
 <a name="local-camera-track"></a>
 
-## `RTCVideoTrack localCameraTrack()`
+## `localCameraTrack()`
 
 ### Description
 
@@ -598,7 +598,7 @@ if (localCamera != null) {
 \
 <a name="local-screen-share-track"></a>
 
-## `RTCVideoTrack localScreenShareTrack()`
+## `localScreenShareTrack()`
 
 ### Description
 
@@ -627,7 +627,7 @@ if (localScreenShare != null) {
 \
 <a name="set-event-listener"></a>
 
-## `void setEventListener(ApplicationCallEventListener applicationCallEventListener)`
+## `setEventListener(roomCallEventListener)`
 
 ### Description
 
@@ -670,7 +670,7 @@ roomCall.setEventListener(new RoomCallEventListener() {
 \
 <a name="get-event-listener"></a>
 
-## `RoomCallEventListener getEventListener()`
+## `getEventListener()`
 
 ### Description
 
@@ -696,7 +696,7 @@ RoomCallEventListener roomCallEventListener = roomCall.getEventListener();
 \
 <a name="set-camera-orientation"></a>
 
-## `void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`
+## `cameraOrientation(cameraOrientation)`
 
 ### Description
 
@@ -722,7 +722,7 @@ roomCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
 \
 <a name="get-camera-orientation"></a>
 
-## `VideoOptions.CameraOrientation cameraOrientation()`
+## `cameraOrientation()`
 
 ### Description
 
@@ -749,7 +749,7 @@ Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrienta
 \
 <a name="leave"></a>
 
-## `void leave()`
+## `leave()`
 
 ### Description
 

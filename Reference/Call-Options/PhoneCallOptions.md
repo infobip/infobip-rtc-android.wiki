@@ -7,7 +7,7 @@
 \
 <a name="builder"></a>
 
-## `static builder()`
+## `builder()`
 
 ### Description
 
@@ -32,7 +32,7 @@ PhoneCallOptions phoneCallOptions = builder.build();
 \
 <a name="from"></a>
 
-## `String getFrom()`
+## `getFrom()`
 
 ### Description
 

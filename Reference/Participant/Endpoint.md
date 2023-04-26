@@ -5,7 +5,7 @@
 \
 <a name="identifier"></a>
 
-## `String identifier()`
+## `identifier()`
 
 ### Description
 
@@ -34,7 +34,7 @@ public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
 \
 <a name="display-identifier"></a>
 
-## `String displayIdentifier()`
+## `displayIdentifier()`
 
 ### Description
 

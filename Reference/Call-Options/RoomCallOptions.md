@@ -8,7 +8,7 @@
 \
 <a name="builder"></a>
 
-## `static builder()`
+## `builder()`
 
 ### Description
 
@@ -33,7 +33,7 @@ RoomCallOptions roomCallOptions = builder.build();
 \
 <a name="is-audio"></a>
 
-## `boolean isAudio()`
+## `isAudio()`
 
 ### Description
 
@@ -57,7 +57,7 @@ boolean audio = RoomCallOptions.builder().audio(true).build().isAudio();
 \
 <a name="get-audio-options"></a>
 
-## `AudioOptions getAudioOptions()`
+## `getAudioOptions()`
 
 ### Description
 
@@ -84,7 +84,7 @@ AudioOptions audioOptions = roomCallOptions.getAudioOptions();
 \
 <a name="is-video"></a>
 
-## `boolean isVideo()`
+## `isVideo()`
 
 ### Description
 
@@ -108,7 +108,7 @@ boolean video = RoomCallOptions.builder().video(true).build().isVideo();
 \
 <a name="get-video-options"></a>
 
-## `VideoOptions getVideoOptions()`
+## `getVideoOptions()`
 
 ### Description
 
@@ -135,7 +135,7 @@ VideoOptions videoOptions = roomCallOptions.getVideoOptions();
 \
 <a name="get-recording-options"></a>
 
-## `RecordingOptions getRecordingOptions()`
+## `getRecordingOptions()`
 
 ### Description
 

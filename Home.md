@@ -117,6 +117,7 @@ Reference documentation is also available:
 - [EnablePushNotificationResult](EnablePushNotificationResult)
 - [EventListener](EventListener)
 - [Status](Status)
+- [VideoRemovalReason](VideoRemovalReason)
 
 - [IllegalStatusException](IllegalStatusException)
 - [MissingPermissionsException](MissingPermissionsException)

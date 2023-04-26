@@ -5,7 +5,7 @@
 \
 <a name="get-incoming-application-call"></a>
 
-## `IncomingApplicationCall getIncomingApplicationCall()`
+## `getIncomingApplicationCall()`
 
 ### Description
 

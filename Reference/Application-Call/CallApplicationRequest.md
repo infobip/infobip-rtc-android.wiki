@@ -8,7 +8,7 @@
 \
 <a name="call-application-request"></a>
 
-## `CallApplicationRequest(String token, Context context, String applicationId, ApplicationCallEventListener applicationCallEventListener)`
+## `CallApplicationRequest(token, context, applicationId, applicationCallEventListener)`
 
 ### Description
 
@@ -67,7 +67,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 \
 <a name="get-token"></a>
 
-## `String getToken()`
+## `getToken()`
 
 ### Description
 
@@ -119,7 +119,7 @@ Log.d("WebRTC", "Token: " + callApplicationRequest.getToken());
 \
 <a name="get-context"></a>
 
-## `Context getContext()`
+## `getContext()`
 
 ### Description
 
@@ -171,7 +171,7 @@ Log.d("WebRTC", "Context: " + callApplicationRequest.getContext());
 \
 <a name="get-application-id"></a>
 
-## `String getApplicationId()`
+## `getApplicationId()`
 
 ### Description
 
@@ -219,6 +219,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 Log.d("WebRTC", "Destination: " + callApplicationRequest.getApplicationId());
 ```
+
 \
 \
 <a name="get-application-call-event-listener"></a>

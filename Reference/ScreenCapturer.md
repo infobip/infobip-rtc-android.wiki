@@ -4,7 +4,7 @@
 \
 <a name="screen-capturer"></a>
 
-## `ScreenCapturer(int screenCaptureIntentResult, Intent screenCaptureIntentData)`
+## `ScreenCapturer(screenCaptureIntentResult, screenCaptureIntentData)`
 
 ### Description
 

@@ -5,7 +5,7 @@
 \
 <a name="add-sink"></a>
 
-## `addSink(VideoRenderer videoRenderer)`
+## `addSink(videoRenderer)`
 
 ### Description
 
@@ -23,7 +23,7 @@ Add a video renderer to get video from the video track in `proxy` field.
 \
 <a name="remove-sink"></a>
 
-## `removeSink(VideoRenderer videoRenderer)`
+## `removeSink(videoRenderer)`
 
 ### Description
 

@@ -36,7 +36,7 @@ public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
 \
 <a name="get-deaf"></a>
 
-## `Boolean getDeaf()`
+## `getDeaf()`
 
 ### Description
 
@@ -66,7 +66,7 @@ public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
 \
 <a name="get-talking"></a>
 
-## `Boolean getTalking()`
+## `getTalking()`
 
 ### Description
 

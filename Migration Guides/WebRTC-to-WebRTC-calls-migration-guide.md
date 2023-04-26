@@ -136,13 +136,12 @@ With the SDK 2.0 release, a set of new events should be handled for camera and s
   * [`CameraVideoAddedEvent`](./CameraVideoAddedEvent)
   * [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent)
   * [`ScreenShareAddedEvent`](./ScreenShareAddedEvent)
-  
+  * [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent)
 
 > When you remove local camera or screen share video, their respective handler will trigger:
  >  * `onCameraVideoRemoved` for removing local camera video.
  >  * `onScreenShareRemoved` for removing local screen share.
-
-    
+ 
 * For remote video and screen share handling, you will receive the following events which you need to handle:
   * [`CameraVideoAddedEvent`](./CameraVideoAddedEvent)
   * [`ScreenShareAddedEvent`](./ScreenShareAddedEvent)

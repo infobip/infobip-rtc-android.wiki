@@ -1,16 +1,16 @@
 # `extends` [`CallEventListener`](./CallEventListener)
 
-- [`onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
-- [`onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
-- [`onCameraVideoRemoved()`](#on-camera-video-removed)
-- [`onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
-- [`onScreenShareRemoved()`](#on-screen-share-removed)
-- [`onRemoteCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
-- [`onRemoteCameraVideoRemoved()`](#on-camera-video-removed)
-- [`onRemoteScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
-- [`onRemoteScreenShareRemoved()`](#on-screen-share-removed)
-- [`onRemoteMuted()`](#on-remote-muted)
-- [`onRemoteUnmuted()`](#on-remote-unmuted)
+- [`void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
+- [`void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
+- [`void onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
+- [`void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent)`](#on-screen-share-removed)
+- [`void onRemoteCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
+- [`void onRemoteCameraVideoRemoved()`](#on-camera-video-removed)
+- [`void onRemoteScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
+- [`void onRemoteScreenShareRemoved()`](#on-screen-share-removed)
+- [`void onRemoteMuted()`](#on-remote-muted)
+- [`void onRemoteUnmuted()`](#on-remote-unmuted)
 
 \
 \
@@ -88,7 +88,7 @@ Method that is triggered when screen sharing has been started locally on a call.
 \
 <a name="on-screen-share-removed"></a>
 
-## `onScreenShareRemoved()`
+## `onScreenShareRemoved(screenShareRemovedEvent)`
 
 ### Description
 
@@ -96,7 +96,8 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Arguments
 
-- `none`
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
+  reason for the screenshare removal.
 
 ### Returns
 

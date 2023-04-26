@@ -9,7 +9,7 @@
 \
 <a name="builder"></a>
 
-## `static builder()`
+## `builder()`
 
 ### Description
 
@@ -34,7 +34,7 @@ WebrtcCallOptions webrtcCallOptions = builder.build();
 \
 <a name="is-video"></a>
 
-## `boolean isVideo()`
+## `isVideo()`
 
 ### Description
 
@@ -58,7 +58,7 @@ boolean video = WebrtcCallOptions.builder().video(true).build().isVideo();
 \
 <a name="get-video-options"></a>
 
-## `VideoOptions getVideoOptions()`
+## `getVideoOptions()`
 
 ### Description
 
@@ -85,7 +85,7 @@ VideoOptions videoOptions = webrtcCallOptions.getVideoOptions();
 \
 <a name="get-custom-data"></a>
 
-## `Map<String, String> getCustomData()`
+## `getCustomData()`
 
 ### Description
 

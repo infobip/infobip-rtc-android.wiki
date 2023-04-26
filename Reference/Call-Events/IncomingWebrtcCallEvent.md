@@ -5,7 +5,7 @@
 \
 <a name="get-incoming-webrtc-call"></a>
 
-## `IncomingWebrtcCall getIncomingWebrtcCall()`
+## `getIncomingWebrtcCall()`
 
 ### Description
 
@@ -32,7 +32,7 @@ IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent ->
 \
 <a name="get-custom-data"></a>
 
-## `Map<String, String> getCustomData()`
+## `getCustomData()`
 
 ### Description
 

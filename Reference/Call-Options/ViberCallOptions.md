@@ -6,7 +6,7 @@
 \
 <a name="builder"></a>
 
-## `static builder()`
+## `builder()`
 
 ### Description
 

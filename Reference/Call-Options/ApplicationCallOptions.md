@@ -9,7 +9,7 @@
 \
 <a name="builder"></a>
 
-## `static builder()`
+## `builder()`
 
 ### Description
 
@@ -34,7 +34,7 @@ ApplicationCallOptions options = builder.build();
 \
 <a name="is-audio"></a>
 
-## `boolean isAudio()`
+## `isAudio()`
 
 ### Description
 
@@ -58,7 +58,7 @@ boolean audio = ApplicationCallOptions.builder().audio(true).build().isAudio();
 \
 <a name="get-audio-options"></a>
 
-## `AudioOptions getAudioOptions()`
+## `getAudioOptions()`
 
 ### Description
 
@@ -85,7 +85,7 @@ AudioOptions audioOptions = applicationCallOptions.getAudioOptions();
 \
 <a name="is-video"></a>
 
-## `boolean isVideo()`
+## `isVideo()`
 
 ### Description
 
@@ -109,7 +109,7 @@ boolean video = ApplicationCallOptions.builder().video(true).build().isVideo();
 \
 <a name="get-video-options"></a>
 
-## `VideoOptions getVideoOptions()`
+## `getVideoOptions()`
 
 ### Description
 
@@ -136,7 +136,7 @@ VideoOptions videoOptions = applicationCallOptions.getVideoOptions();
 \
 <a name="get-custom-data"></a>
 
-## `Map<String, String> getCustomData()`
+## `getCustomData()`
 
 ### Description
 

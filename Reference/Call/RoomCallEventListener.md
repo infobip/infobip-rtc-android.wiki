@@ -5,7 +5,7 @@
 - [`void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
 - [`void onCameraVideoRemoved()`](#on-camera-video-removed)
 - [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
-- [`void onScreenShareRemoved()`](#on-screen-share-removed)
+- [`void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent)`](#on-screen-share-removed)
 - [`void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`](#on-participant-joining)
 - [`void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent)`](#on-participant-joined)
 - [`void onParticipantLeft(ParticipantLeftEvent participantLeftEvent)`](#on-participant-left)
@@ -79,7 +79,7 @@ Method that is triggered when a call has encountered an error which does not han
 \
 <a name="on-camera-video-added"></a>
 
-## `void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`
+## `onCameraVideoAdded(cameraVideoAddedEvent)`
 
 ### Description
 
@@ -97,7 +97,7 @@ Method that is triggered when camera video has been added locally on a call.
 \
 <a name="on-camera-video-updated"></a>
 
-## `void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`
+## `onCameraVideoUpdated(cameraVideoUpdatedEvent)`
 
 ### Description
 
@@ -116,7 +116,7 @@ Method that is triggered when camera video has been updated (in any way changed)
 \
 <a name="on-camera-video-removed"></a>
 
-## `void onCameraVideoRemoved()`
+## `onCameraVideoRemoved()`
 
 ### Description
 
@@ -134,7 +134,7 @@ Method that is triggered when camera video has been removed locally on a call.
 \
 <a name="on-screen-share-added"></a>
 
-## `void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`
+## `onScreenShareAdded(screenShareAddedEvent)`
 
 ### Description
 
@@ -153,7 +153,7 @@ Method that is triggered when screen sharing has been started locally on a call.
 \
 <a name="on-screen-share-removed"></a>
 
-## `void onScreenShareRemoved()`
+## `onScreenShareRemoved(screenShareRemovedEvent)`
 
 ### Description
 
@@ -161,7 +161,8 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Arguments
 
-- `none`
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
+  reason for the screenshare removal.
 
 ### Returns
 
@@ -171,7 +172,7 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 \
 <a name="on-participant-joining"></a>
 
-## `void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`
+## `onParticipantJoining(participantJoiningEvent)`
 
 ### Description
 
@@ -263,7 +264,7 @@ Method that is triggered when another participant has removed their camera video
 \
 <a name="on-participant-screen-share-added"></a>
 
-## `void onParticipantScreenShareAdded(ParticipantScreenShareAddedEvent participantScreenShareAddedEvent)`
+## `onParticipantScreenShareAdded(participantScreenShareAddedEvent)`
 
 ### Description
 
@@ -281,7 +282,7 @@ Method that is triggered when another participant has shared their screen to the
 \
   <a name="on-participant-screen-share-removed"></a>
 
-## `void onParticipantScreenShareRemoved(ParticipantScreenShareRemovedEvent participantScreenShareRemovedEvent)`
+## `onParticipantScreenShareRemoved(participantScreenShareRemovedEvent)`
 
 ### Description
 
@@ -300,7 +301,7 @@ Method that is triggered when another participant has removed their shared scree
 \
 <a name="on-participant-muted"></a>
 
-## `void onParticipantMuted(ParticipantMutedEvent participantMutedEvent)`
+## `onParticipantMuted(participantMutedEvent)`
 
 ### Description
 
@@ -318,7 +319,7 @@ Method that is triggered when another participant has been muted in the room.
 \
 <a name="on-participant-unmuted"></a>
 
-## `void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`
+## `onParticipantUnmuted(participantUnmutedEvent)`
 
 ### Description
 
@@ -336,7 +337,7 @@ Method that is triggered when another participant has been unmuted in the room.
 \
 <a name="on-participant-deaf"></a>
 
-## `void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`
+## `onParticipantDeaf(participantDeafEvent)`
 
 ### Description
 
@@ -354,7 +355,7 @@ Method that is triggered when another participant has been deafened in the room.
 \
 <a name="on-participant-undeaf"></a>
 
-## `void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`
+## `onParticipantUndeaf(participantUndeafEvent)`
 
 ### Description
 
@@ -372,7 +373,7 @@ Method that is triggered when another participant has been undeafened in the roo
 \
 <a name="on-participant-started-talking"></a>
 
-## `void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`
+## `onParticipantStartedTalking(participantStartedTalkingEvent)`
 
 ### Description
 
@@ -390,7 +391,7 @@ Method that is triggered when another participant starts talking in the room.
 \
 <a name="on-participant-stopped-talking"></a>
 
-## `void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`
+## `onParticipantStoppedTalking(participantStoppedTalkingEvent)`
 
 ### Description
 

@@ -5,7 +5,7 @@
 \
 <a name="get-camera"></a>
 
-## `RTCVideoTrack getCamera()`
+## `getCamera()`
 
 ### Description
 
@@ -23,7 +23,7 @@ Returns the participant's camera video track.
 \
 <a name="get-screen-share"></a>
 
-## `RTCVideoTrack getScreenShare()`
+## `getScreenShare()`
 
 ### Description
 

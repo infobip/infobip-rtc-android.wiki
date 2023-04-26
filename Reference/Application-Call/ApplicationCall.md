@@ -31,7 +31,7 @@
 \
 <a name="id"></a>
 
-## `String id()`
+## `id()`
 
 ### Description
 
@@ -66,7 +66,7 @@ Toast.makeText(getApplicationContext(), "Call ID: " + applicationCall.id(), Toas
 \
 <a name="call-options"></a>
 
-## `ApplicationCallOptions options()`
+## `options()`
 
 ### Description
 
@@ -103,7 +103,7 @@ Toast.makeText(getApplicationContext(), "Call options: " + applicationCall.optio
 \
 <a name="custom-data"></a>
 
-## `Map<String, String> customData()`
+## `customData()`
 
 ### Description
 
@@ -140,7 +140,7 @@ Toast.makeText(getApplicationContext(), "Custom data: " + applicationCall.custom
 \
 <a name="status"></a>
 
-## `CallStatus status()`
+## `status()`
 
 ### Description
 
@@ -175,7 +175,7 @@ Toast.makeText(getApplicationContext(), "Call status: " + applicationCall.status
 \
 <a name="duration"></a>
 
-## `int duration()`
+## `duration()`
 
 ### Description
 
@@ -222,7 +222,7 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
 \
 <a name="start-time"></a>
 
-## `Date startTime()`
+## `startTime()`
 
 ### Description
 
@@ -257,7 +257,7 @@ Toast.makeText(getApplicationContext(), "Start time: " + applicationCall.startTi
 \
 <a name="establish-time"></a>
 
-## `Date establishTime()`
+## `establishTime()`
 
 ### Description
 
@@ -299,7 +299,7 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
 \
 <a name="end-time"></a>
 
-## `Date endTime()`
+## `endTime()`
 
 ### Description
 
@@ -346,7 +346,7 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
 \
 <a name="application-id"></a>
 
-## `String applicationId()`
+## `applicationId()`
 
 ### Description
 
@@ -381,7 +381,7 @@ Toast.makeText(getApplicationContext(), "Application ID: " + applicationCall.app
 \
 <a name="participants"></a>
 
-## `List<Participant> participants()`
+## `participants()`
 
 ### Description
 
@@ -418,7 +418,7 @@ for (Participant participant : applicationCall.participants()) {
 \
 <a name="remote-videos"></a>
 
-## `Map<String, RemoteVideo> remoteVideos()`
+## `remoteVideos()`
 
 ### Description
 
@@ -436,7 +436,7 @@ Returns a list of participant's camera videos and screen shares.
 \
 <a name="mute"></a>
 
-## `void mute(boolean shouldMute) throws ActionFailedException`
+## `mute(shouldMute)`
 
 ### Description
 
@@ -482,7 +482,7 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
 \
 <a name="muted"></a>
 
-## `boolean muted()`
+## `muted()`
 
 ### Description
 
@@ -518,7 +518,7 @@ Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG)
 \
 <a name="set-speakerphone"></a>
 
-## `void speakerphone(boolean enabled)`
+## `speakerphone(enabled)`
 
 ### Description
 
@@ -559,7 +559,7 @@ applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
 \
 <a name="get-speakerphone"></a>
 
-## `boolean speakerphone()`
+## `speakerphone()`
 
 ### Description
 
@@ -595,7 +595,7 @@ Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toa
 \
 <a name="send-dtmf"></a>
 
-## `sendDTMF(dtmf) throws ActionFailedException`
+## `sendDTMF(dtmf)`
 
 ### Description
 
@@ -642,7 +642,7 @@ applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
 \
 <a name="camera-video"></a>
 
-## `void cameraVideo(boolean cameraVideo) throws ActionFailedException`
+## `cameraVideo(cameraVideo)`
 
 ### Description
 
@@ -673,7 +673,7 @@ applicationCall.cameraVideo(true);
 \
 <a name="has-camera-video"></a>
 
-## `boolean hasCameraVideo()`
+## `hasCameraVideo()`
 
 ### Description
 
@@ -713,7 +713,7 @@ Toast.makeText(getApplicationContext(), "Call " + hasCameraVideo + " camera vide
 \
 <a name="start-screen-share"></a>
 
-## `void startScreenShare(ScreenCapturer screenCapturer) throws ActionFailedException`
+## `startScreenShare(screenCapturer)`
 
 ### Description
 
@@ -762,7 +762,7 @@ public class Foo extends AppCompatActivity {
 \
 <a name="stop-screen-share"></a>
 
-## `void stopScreenShare() throws ActionFailedException`
+## `stopScreenShare()`
 
 ### Description
 
@@ -792,7 +792,7 @@ applicationCall.stopScreenShare();
 \
 <a name="has-screen-share"></a>
 
-## `boolean hasScreenShare()`
+## `hasScreenShare()`
 
 ### Description
 
@@ -818,7 +818,7 @@ Log.d("WebRTC", String.format("Application call %s is sharing screen: %s", appli
 \
 <a name="local-camera-track"></a>
 
-## `RTCVideoTrack localCameraTrack()`
+## `localCameraTrack()`
 
 ### Description
 
@@ -852,7 +852,7 @@ if (localCamera != null) {
 \
 <a name="local-screen-share-track"></a>
 
-## `RTCVideoTrack localScreenShareTrack()`
+## `localScreenShareTrack()`
 
 ### Description
 
@@ -886,7 +886,7 @@ if (localScreenShare != null) {
 \
 <a name="set-event-listener"></a>
 
-## `void setEventListener(ApplicationCallEventListener applicationCallEventListener)`
+## `setEventListener(applicationCallEventListener)`
 
 ### Description
 
@@ -944,7 +944,7 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
 \
 <a name="get-event-listener"></a>
 
-## `ApplicationCallEventListener getEventListener()`
+## `getEventListener()`
 
 ### Description
 
@@ -980,7 +980,7 @@ ApplicationCallEventListener applicationCallEventListener = applicationCall.getE
 \
 <a name="set-camera-orientation"></a>
 
-## `void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`
+## `cameraOrientation(cameraOrientation)`
 
 ### Description
 
@@ -1029,7 +1029,7 @@ applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
 \
 <a name="get-camera-orientation"></a>
 
-## `VideoOptions.CameraOrientation cameraOrientation()`
+## `cameraOrientation()`
 
 ### Description
 
@@ -1075,7 +1075,7 @@ Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrienta
 \
 <a name="hangup"></a>
 
-## `void hangup()`
+## `hangup()`
 
 ### Description
 

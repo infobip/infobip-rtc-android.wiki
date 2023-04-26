@@ -4,7 +4,7 @@
 \
 <a name="get-audio"></a>
 
-## `Audio getAudio()`
+## `getAudio()`
 
 ### Description
 

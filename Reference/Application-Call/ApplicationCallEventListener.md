@@ -7,7 +7,7 @@
 - [`void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
 - [`void onCameraVideoRemoved()`](#on-camera-video-removed)
 - [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
-- [`void onScreenShareRemoved()`](#on-screen-share-removed)
+- [`void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent)`](#on-screen-share-removed)
 - [`void onConferenceJoined(ConferenceJoinedEvent conferenceJoinedEvent)`](#on-conference-joined)
 - [`void onConferenceLeft(ConferenceLeftEvent conferenceLeftEvent)`](#on-conference-left)
 - [`void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`](#on-participant-joining)
@@ -28,7 +28,7 @@
 \
 <a name="on-ringing"></a>
 
-## `void onRinging(CallRingingEvent callRingingEvent)`
+## `onRinging(callRingingEvent)`
 
 ### Description
 
@@ -47,7 +47,7 @@ Does not contain any additional data.
 \
 <a name="on-early-media"></a>
 
-## `void onEarlyMedia(CallEarlyMediaEvent callEarlyMediaEvent)`
+## `onEarlyMedia(callEarlyMediaEvent)`
 
 ### Description
 
@@ -65,7 +65,7 @@ Method that is triggered when there is media to be played before establishing a 
 \
 <a name="on-established"></a>
 
-## `void onEstablished(CallEstablishedEvent callEstablishedEvent)`
+## `onEstablished(callEstablishedEvent)`
 
 ### Description
 
@@ -83,7 +83,7 @@ Method that is triggered when a call is established.
 \
 <a name="on-hangup"></a>
 
-## `void onHangup(CallHangupEvent callHangupEvent)`
+## `onHangup(callHangupEvent)`
 
 ### Description
 
@@ -103,7 +103,7 @@ Contains data about the hangup error code, which informs if the call ended witho
 \
 <a name="on-error"></a>
 
-## `void onError(ErrorEvent errorEvent)`
+## `onError(errorEvent)`
 
 ### Description
 
@@ -122,7 +122,7 @@ Method that is triggered when a call has encountered an error which does not han
 \
 <a name="on-camera-video-added"></a>
 
-## `void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`
+## `onCameraVideoAdded(cameraVideoAddedEvent)`
 
 ### Description
 
@@ -140,7 +140,7 @@ Method that is triggered when camera video has been added locally on a call.
 \
 <a name="on-camera-video-updated"></a>
 
-## `void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`
+## `onCameraVideoUpdated(cameraVideoUpdatedEvent)`
 
 ### Description
 
@@ -159,7 +159,7 @@ RTC video track.
 \
 <a name="on-camera-video-removed"></a>
 
-## `void onCameraVideoRemoved()`
+## `onCameraVideoRemoved()`
 
 ### Description
 
@@ -177,7 +177,7 @@ Method that is triggered when camera video has been removed locally on a call.
 \
 <a name="on-screen-share-added"></a>
 
-## `void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`
+## `onScreenShareAdded(screenShareAddedEvent)`
 
 ### Description
 
@@ -196,7 +196,7 @@ RTC video track.
 \
 <a name="on-screen-share-removed"></a>
 
-## `void onScreenShareRemoved()`
+## `onScreenShareRemoved(screenShareRemovedEvent)`
 
 ### Description
 
@@ -204,7 +204,8 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Arguments
 
-- `none`
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the 
+  reason for the screenshare removal.
 
 ### Returns
 
@@ -214,7 +215,7 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 \
 <a name="on-conference-joined"></a>
 
-## `void onConferenceJoined(ConferenceJoinedEvent conferenceJoinedEvent)`
+## `onConferenceJoined(conferenceJoinedEvent)`
 
 ### Description
 
@@ -233,7 +234,7 @@ that has been joined. Contains data about the conference id, name, and the parti
 \
 <a name="on-conference-left"></a>
 
-## `void onConferenceLeft(ConferenceLeftEvent conferenceLeftEvent)`
+## `onConferenceLeft(conferenceLeftEvent)`
 
 ### Description
 
@@ -252,7 +253,7 @@ the conference has been left. Contains data about the error code that the confer
 \
 <a name="on-participant-joining"></a>
 
-## `void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`
+## `onParticipantJoining(participantJoiningEvent)`
 
 ### Description
 
@@ -271,7 +272,7 @@ that is currently trying to join the conference.
 \
 <a name="on-participant-joined"></a>
 
-## `void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent)`
+## `onParticipantJoined(participantJoinedEvent)`
 
 ### Description
 
@@ -290,7 +291,7 @@ that has joined the conference.
 \
 <a name="on-participant-left"></a>
 
-## `void onParticipantLeft(ParticipantLeftEvent participantLeftEvent)`
+## `onParticipantLeft(participantLeftEvent)`
 
 ### Description
 
@@ -309,7 +310,7 @@ that has left the conference.
 \
 <a name="on-participant-camera-video-added"></a>
 
-## `void onParticipantCameraVideoAdded(ParticipantCameraVideoAddedEvent participantCameraVideoAddedEvent)`
+## `onParticipantCameraVideoAdded(participantCameraVideoAddedEvent)`
 
 ### Description
 
@@ -328,7 +329,7 @@ Event instance which contains data about the added remote camera video and which
 \
 <a name="on-participant-camera-video-removed"></a>
 
-## `void onParticipantCameraVideoRemoved(ParticipantCameraVideoRemovedEvent participantCameraVideoRemovedEvent)`
+## `onParticipantCameraVideoRemoved(participantCameraVideoRemovedEvent)`
 
 ### Description
 
@@ -347,7 +348,7 @@ Event instance which contains data describing which participant removed their ca
 \
 <a name="on-participant-screen-share-added"></a>
 
-## `void onParticipantScreenShareAdded(ParticipantScreenShareAddedEvent participantScreenShareAddedEvent)`
+## `onParticipantScreenShareAdded(participantScreenShareAddedEvent)`
 
 ### Description
 
@@ -366,7 +367,7 @@ Event instance which contains data about the added remote screenshare video and 
 \
 <a name="on-participant-screen-share-removed"></a>
 
-## `void onParticipantScreenShareRemoved(ParticipantScreenShareRemovedEvent participantScreenShareRemovedEvent)`
+## `onParticipantScreenShareRemoved(participantScreenShareRemovedEvent)`
 
 ### Description
 
@@ -385,7 +386,7 @@ Event instance which contains data describing which participant removed their sc
 \
 <a name="on-participant-muted"></a>
 
-## `void onParticipantMuted(ParticipantMutedEvent participantMutedEvent)`
+## `onParticipantMuted(participantMutedEvent)`
 
 ### Description
 
@@ -404,7 +405,7 @@ has been muted.
 \
 <a name="on-participant-unmuted"></a>
 
-## `void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`
+## `onParticipantUnmuted(participantUnmutedEvent)`
 
 ### Description
 
@@ -423,7 +424,7 @@ has been unmuted.
 \
 <a name="on-participant-deaf"></a>
 
-## `void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`
+## `onParticipantDeaf(participantDeafEvent)`
 
 ### Description
 
@@ -442,7 +443,7 @@ has been deafened.
 \
 <a name="on-participant-undeaf"></a>
 
-## `void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`
+## `onParticipantUndeaf(participantUndeafEvent)`
 
 ### Description
 
@@ -461,7 +462,7 @@ has been undeafened.
 \
 <a name="on-participant-started-talking"></a>
 
-## `void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`
+## `onParticipantStartedTalking(participantStartedTalkingEvent)`
 
 ### Description
 
@@ -480,7 +481,7 @@ which participant has started talking.
 \
 <a name="on-participant-stopped-talking"></a>
 
-## `void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`
+## `onParticipantStoppedTalking(participantStoppedTalkingEvent)`
 
 ### Description
 

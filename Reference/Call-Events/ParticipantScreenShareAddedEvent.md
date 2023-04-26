@@ -5,7 +5,7 @@
 \
 <a name="get-participant"></a>
 
-## `Participant getParticipant()`
+## `getParticipant()`
 
 ### Description
 
@@ -23,7 +23,7 @@ Returns the participant that turned on their screenshare video.
 \
 <a name="get-track"></a>
 
-## `RTCVideoTrack getTrack()`
+## `getTrack()`
 
 ### Description
 

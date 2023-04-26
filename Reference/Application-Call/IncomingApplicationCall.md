@@ -11,7 +11,7 @@
 \
 <a name="from"></a>
 
-## `String from()`
+## `from()`
 
 ### Description
 
@@ -42,7 +42,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 \
 <a name="from-display-name"></a>
 
-## `String fromDisplayName()`
+## `fromDisplayName()`
 
 ### Description
 
@@ -73,7 +73,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 \
 <a name="accept"></a>
 
-## `void accept()`
+## `accept()`
 
 ### Description
 
@@ -105,7 +105,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 \
 <a name="accept-with-call-options"></a>
 
-## `void accept(ApplicationCallOptions applicationCallOptions)`
+## `accept(applicationCallOptions)`
 
 ### Description
 
@@ -148,7 +148,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 \
 <a name="decline"></a>
 
-## `void decline()`
+## `decline()`
 
 ### Description
 
@@ -180,7 +180,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 \
 <a name="decline-with-decline-options"></a>
 
-## `void decline(DeclineOptions declineOptions)`
+## `decline(declineOptions)`
 
 ### Description
 

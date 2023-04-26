@@ -6,7 +6,7 @@
 \
 <a name="get-error-code"></a>
 
-## `ErrorCode getErrorCode()`
+## `getErrorCode()`
 
 ### Description
 

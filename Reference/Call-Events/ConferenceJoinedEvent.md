@@ -6,7 +6,7 @@
 \
 <a name="get-id"></a>
 
-## `String getId()`
+## `getId()`
 
 ### Description
 
@@ -25,7 +25,7 @@ which this event has been received.
 \
 <a name="get-name"></a>
 
-## `String getName()`
+## `getName()`
 
 ### Description
 
@@ -44,7 +44,7 @@ joined, for which this event has been received.
 \
 <a name="get-participants"></a>
 
-## `List<Participant> getParticipants()`
+## `getParticipants()`
 
 ### Description
 
