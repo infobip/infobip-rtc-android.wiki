@@ -17,6 +17,8 @@
 - [`RTCVideoTrack remoteScreenShareTrack()`](#remote-screen-share-track)
 - [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#set-camera-orientation)
 - [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
+- [`void pauseIncomingVideo()`](#pause-incoming-video)
+- [`void resumeIncomingVideo()`](#resume-incoming-video)
 - [`void hangup()`](#hangup)
 
 \
@@ -481,7 +483,6 @@ requested one. Default is `front`.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 webrtcCall.cameraOrientation(VideoOptions.CameraOrientation.BACK)
-});
 ```
 
 \
@@ -509,7 +510,58 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 String cameraOrientation = webrtcCall.cameraOrientation().name();
 Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
-});
+```
+
+\
+\
+<a name="pause-incoming-video"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Pauses incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.pauseIncomingVideo();
+```
+
+\
+\
+<a name="resume-incoming-video"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Resumes incoming video media.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.resumeIncomingVideo();
 ```
 
 \
