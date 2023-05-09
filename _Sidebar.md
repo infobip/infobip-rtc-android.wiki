@@ -7,6 +7,7 @@
   - [Permissions](Permissions)
 - [Events](Events)
 - [Integration with Calls API](Integration-with-Calls-API)
+- [Network quality events](Network-Quality-Events)
 
 ## Migration guides
 
@@ -105,6 +106,10 @@
 - [EventListener](EventListener)
 - [Status](Status)
 - [VideoRemovalReason](VideoRemovalReason)
+
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [NetworkQuality](NetworkQuality)
+- [NetworkQualityEventListener](NetworkQualityEventListener)
 
 - [IllegalStatusException](IllegalStatusException)
 - [MissingPermissionsException](MissingPermissionsException)

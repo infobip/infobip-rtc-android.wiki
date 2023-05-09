@@ -1,5 +1,6 @@
 - [`String getId()`](#get-id)
 - [`String getName()`](#get-name)
+- [`List<Participants> getParticipants()`](#get-participants)
 
 \
 \

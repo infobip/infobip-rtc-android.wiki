@@ -25,6 +25,8 @@
 - [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
 - [`void pauseIncomingVideo()`](#pause-incoming-video)
 - [`void resumeIncomingVideo()`](#resume-incoming-video)
+- [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
+- [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void leave()`](#leave)
 
 \
@@ -797,6 +799,71 @@ Resumes incoming video media.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = (WebrtcCall) infobipRTC.getActiveRoomCall();
 roomCall.resumeIncomingVideo();
+```
+
+\
+\
+<a name="set-network-quality-event-listener"></a>
+## `setNetworkQualityEventListener(networkQualityEventListener)`
+
+### Description
+Configures event handler for network quality events.
+
+### Arguments
+- `networkQualityEventListener`: [`networkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to handle network quality events properly.
+
+### Returns
+- `N/A`
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "test", new DefaultRoomCallEventListener());
+RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
+
+roomCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
+    @Override
+    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
+        runOnUiThread(() -> {
+            NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+            Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
+        });
+    }
+});
+```
+
+\
+\
+<a name="get-network-quality-event-listener"></a>
+
+## `getNetworkQualityEventListener()`
+
+### Description
+
+Returns event handler for network quality events.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`NetworkQualityEventListener`](./NetworkQualityEventListener) -
+  Interface that should be implemented in order to handle network quality events properly.
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "test", new DefaultRoomCallEventListener());
+RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
+
+NetworkQualityEventListner networkQualityEventListner = roomCall.getNetworkQualityEventListener()
 ```
 
 \

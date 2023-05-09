@@ -12,6 +12,8 @@
 - [`void speakerphone(boolean enabled)`](#set-speakerphone)
 - [`boolean speakerphone()`](#get-speakerphone)
 - [`void sendDTMF(String dtmf) throws ActionFailedException`](#send-dtmf)
+- [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
+- [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void hangup()`](#hangup)
 
 \
@@ -469,6 +471,86 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
 webrtcCall.sendDTMF("7")
+```
+
+\
+\
+<a name="set-network-quality-event-listener"></a>
+## `setNetworkQualityEventListener(networkQualityEventListener)`
+
+### Description
+
+Configures event handler for network quality events.
+
+### Arguments
+
+- `networkQualityEventListener`: [`networkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to handle network quality events properly.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
+    token,
+    getApplicationContext(),
+    "45g2gql9ay4a2blu55uk1628",
+    new DefaultWebrtcCallEventListener()
+);
+
+WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
+
+webrtcCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
+    @Override
+    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
+        runOnUiThread(() -> {
+            NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+            Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
+        });
+    }
+});
+```
+
+\
+\
+<a name="get-network-quality-event-listener"></a>
+
+## `getNetworkQualityEventListener()`
+
+### Description
+
+Returns event handler for network quality events.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`NetworkQualityEventListener`](./NetworkQualityEventListener) -
+  Interface that should be implemented in order to handle network quality events properly.
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+
+CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
+    token,
+    getApplicationContext(),
+    "45g2gql9ay4a2blu55uk1628",
+    new DefaultWebrtcCallEventListener()
+);
+
+WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
+
+NetworkQualityEventListner networkQualityEventListner = webrtcCall.getNetworkQualityEventListener()
 ```
 
 \

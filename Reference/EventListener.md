@@ -1,5 +1,4 @@
 - [`void onEvent(T event)`](#on-event)
-
 \
 \
 <a name="on-event"></a>
