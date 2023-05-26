@@ -15,6 +15,7 @@
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void hangup()`](#hangup)
+- [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 
 \
 \
@@ -119,7 +120,7 @@ CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
 
 WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
 webrtcCall.setEventListener(new WebrtcCallEventListener() {
-    ...
+    // ...
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         int durationInSeconds = webrtcCall.duration();
@@ -129,7 +130,6 @@ webrtcCall.setEventListener(new WebrtcCallEventListener() {
         String duration = String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds);
         Toast.makeText(getApplicationContext(), "Duration: " + duration, Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -201,12 +201,11 @@ CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
 
 WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
 webrtcCall.setEventListener(new WebrtcCallEventListener() {
-    ...
+    // ...
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         Toast.makeText(getApplicationContext(), "Establish time: " + webrtcCall.establishTime(), Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -243,7 +242,7 @@ CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
 
 WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
 webrtcCall.setEventListener(new WebrtcCallEventListener() {
-    ...
+    // ...
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         webrtcCall.hangup();
@@ -253,7 +252,6 @@ webrtcCall.setEventListener(new WebrtcCallEventListener() {
     public void onHangup(CallHangupEvent callHangupEvent) {
         Toast.makeText(getApplicationContext(), "End time: " + webrtcCall.endTime(), Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -279,7 +277,7 @@ Returns the endpoint from which the call originated.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-Endpoint source = infobipRTC.getActiveCall().source()
+Endpoint source = infobipRTC.getActiveCall().source();
 ```
 
 \
@@ -304,7 +302,7 @@ Returns the endpoint which received the call.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-Endpoint destination = infobipRTC.getActiveCall.destination()
+Endpoint destination = infobipRTC.getActiveCall.destination();
 ```
 
 \
@@ -329,7 +327,7 @@ Returns the remote endpoint which is participating in the call.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-Endpoint counterpart = infobipRTC.getActiveCall.counterpart()
+Endpoint counterpart = infobipRTC.getActiveCall.counterpart();
 ```
 
 \
@@ -358,8 +356,8 @@ Controls whether the user's audio in the call should be muted after this action.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
-webrtcCall.mute()
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.mute();
 ```
 
 \
@@ -384,8 +382,8 @@ Returns the information whether the user's audio is muted or not.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
-webrtcCall.mute(!webrtcCall.muted())
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.mute(!webrtcCall.muted());
 ```
 
 \
@@ -396,11 +394,13 @@ webrtcCall.mute(!webrtcCall.muted())
 
 ### Description
 
-Controls whether the audio should be played on the speakerphone. Disabled by default.
+Controls whether the audio should be played on the speakerphone. Disabled by default. If disabled, the audio will be
+played through the next available audio device based on the priority order.
 
 ### Arguments
 
-- `enabled`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be played on the speakerphone, otherwise `false`.
+- `enabled`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be
+  played on the speakerphone, otherwise `false`.
 
 ### Returns
 
@@ -410,8 +410,8 @@ Controls whether the audio should be played on the speakerphone. Disabled by def
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
-webrtcCall.speakerphone(true)
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.speakerphone(true);
 ```
 
 \
@@ -436,8 +436,8 @@ Returns information whether speakerphone is enabled.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
-webrtcCall.speakerphone(!webrtcCall.speakerphone())
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.speakerphone(!webrtcCall.speakerphone());
 ```
 
 \
@@ -469,8 +469,8 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
-webrtcCall.sendDTMF("7")
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.sendDTMF("7");
 ```
 
 \
@@ -484,7 +484,7 @@ Configures event handler for network quality events.
 
 ### Arguments
 
-- `networkQualityEventListener`: [`networkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to handle network quality events properly.
+- `networkQualityEventListener`: [`NetworkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to handle network quality events properly.
 
 ### Returns
 
@@ -550,7 +550,7 @@ CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
 
 WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
 
-NetworkQualityEventListner networkQualityEventListner = webrtcCall.getNetworkQualityEventListener()
+NetworkQualityEventListner networkQualityEventListner = webrtcCall.getNetworkQualityEventListener();
 ```
 
 \
@@ -576,9 +576,34 @@ the hangup is processed by Infobip WebRTC platform.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall()
-webrtcCall.hangup()
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.hangup();
 ```
 
+\
+\
+<a name="audio-device-manager"></a>
 
+## `audioDeviceManager()`
 
+### Description
+
+Returns the instance of [`AudioDeviceManager`](./AudioDeviceManager) that should be used to manage the audio devices in
+the current call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioDeviceManager`](./AudioDeviceManager) - An instance of `AudioDeviceManager` specifically designed for handling
+  audio devices.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+Set<AudioDeviceIdentifier> availableDevices = webrtcCall.audioDeviceManager().getAvailableAudioDevices();
+```

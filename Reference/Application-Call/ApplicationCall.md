@@ -30,6 +30,7 @@
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void hangup()`](#hangup)
+- [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 
 \
 \
@@ -208,7 +209,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new ApplicationCallEventListener() {
-    ...
+    // ...
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         int durationInSeconds = applicationCall.duration();
@@ -218,7 +219,6 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
         String duration = String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds);
         Toast.makeText(getApplicationContext(), "Duration: " + duration, Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -290,12 +290,11 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new ApplicationCallEventListener() {
-    ...
+    // ...
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         Toast.makeText(getApplicationContext(), "Establish time: " + applicationCall.establishTime(), Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -332,7 +331,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new ApplicationCallEventListener() {
-    ...
+    // ...
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         applicationCall.hangup();
@@ -342,7 +341,6 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
     public void onHangup(CallHangupEvent callHangupEvent) {
         Toast.makeText(getApplicationContext(), "End time: " + applicationCall.endTime(), Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -473,12 +471,11 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new ApplicationCallEventListener() {
-    ...
+    // ...
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         applicationCall.mute(true);
     }
-    ...
 });
 ```
 
@@ -526,7 +523,8 @@ Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG)
 
 ### Description
 
-Toggles whether sound should be played on the speakerphone or not. When call is started, it is disabled by default.
+Controls whether the audio should be played on the speakerphone. Disabled by default. If disabled, the audio will be
+played through the next available audio device based on the priority order.
 
 ### Arguments
 
@@ -845,7 +843,7 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
 ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().video(true).build();
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
-...
+// ...
 RTCVideoTrack localCamera = applicationCall.localCameraTrack();
 if (localCamera != null) {
     localCamera.addSink(localVideoRenderer);
@@ -879,7 +877,7 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
 ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().video(true).build();
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
-...
+// ...
 RTCVideoTrack localScreenShare = applicationCall.localScreenShareTrack();
 if (localScreenShare != null) {
     localScreenShare.addSink(localVideoRenderer);
@@ -920,7 +918,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new ApplicationCallEventListener() {
-    ...
+    // ...
     @Override
     public void onRinging(CallRingingEvent callRingingEvent) {
         Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
@@ -940,7 +938,6 @@ applicationCall.setEventListener(new ApplicationCallEventListener() {
     public void onError(ErrorEvent errorEvent) {
         Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -1204,7 +1201,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 
-NetworkQualityEventListner networkQualityEventListner = applicationCall.getNetworkQualityEventListener()
+NetworkQualityEventListner networkQualityEventListner = applicationCall.getNetworkQualityEventListener();
 ```
 
 \
@@ -1245,4 +1242,32 @@ applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
         applicationCall.hangup();
     }
 });
+```
+
+\
+\
+<a name="audio-device-manager"></a>
+
+## `audioDeviceManager()`
+
+### Description
+
+Returns the instance of [`AudioDeviceManager`](./AudioDeviceManager) that should be used to manage the audio devices in
+the current call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioDeviceManager`](./AudioDeviceManager) - An instance of `AudioDeviceManager` specifically designed for handling
+  audio devices.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+Set<AudioDeviceIdentifier> availableDevices = applicationCall.audioDeviceManager().getAvailableAudioDevices();
 ```

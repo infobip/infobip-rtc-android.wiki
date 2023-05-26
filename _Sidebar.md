@@ -8,6 +8,7 @@
 - [Events](Events)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
+- [Audio device manager](Audio-Device-Manager)
 
 ## Migration guides
 

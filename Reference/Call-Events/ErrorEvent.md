@@ -25,7 +25,7 @@ Getter for the `errorCode` field.
 DefaultRoomCallEventListener roomCallEventListener = new DefaultRoomCallEventListener() {
     @Override
     public void onError(ErrorEvent errorEvent) {
-        Log.d("Room", String.format("Error: %s.", errorEvent.getErrorCode().getDescription()));
+        Log.e("WebRTC", String.format("Error: %s.", errorEvent.getErrorCode().getDescription()));
     }
 };
 ```

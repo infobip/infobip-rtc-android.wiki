@@ -28,6 +28,7 @@
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void leave()`](#leave)
+- [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 
 \
 \
@@ -337,7 +338,8 @@ roomCall.mute(!roomCall.muted());
 
 ### Description
 
-Controls whether the audio should be played on the speakerphone. Disabled by default.
+Controls whether the audio should be played on the speakerphone. Disabled by default. If disabled, the audio will be
+played through the next available audio device based on the priority order.
 
 ### Arguments
 
@@ -651,7 +653,7 @@ Configures event handler for room call events.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
 roomCall.setEventListener(new RoomCallEventListener() {
-    ...
+    // ...
     @Override
     public void onRoomJoined(RoomJoinedEvent roomJoinedEvent) {
         Toast.makeText(getApplicationContext(), "Room joined!", Toast.LENGTH_LONG);
@@ -666,7 +668,6 @@ roomCall.setEventListener(new RoomCallEventListener() {
     public void onParticipantLeft(ParticipantLeftEvent participantLeftEvent) {
         Toast.makeText(getApplicationContext(), "Participant left!", Toast.LENGTH_LONG);
     }
-    ...
 });
 ```
 
@@ -704,7 +705,8 @@ RoomCallEventListener roomCallEventListener = roomCall.getEventListener();
 
 ### Description
 
-Change the local camera facing mode. No action will be performed if the current camera facing mode is the same as the requested one. Default is `front`.
+Change the local camera facing mode. No action will be performed if the current camera facing mode is the same as the
+requested one. Default is `front`.
 
 ### Arguments
 
@@ -863,7 +865,7 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "test", new DefaultRoomCallEventListener());
 RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
 
-NetworkQualityEventListner networkQualityEventListner = roomCall.getNetworkQualityEventListener()
+NetworkQualityEventListner networkQualityEventListner = roomCall.getNetworkQualityEventListener();
 ```
 
 \
@@ -893,4 +895,32 @@ Leaves the room, which results in the following events:
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 roomCall.leave();
+```
+
+\
+\
+<a name="audio-device-manager"></a>
+
+## `audioDeviceManager()`
+
+### Description
+
+Returns the instance of [`AudioDeviceManager`](./AudioDeviceManager) that should be used to manage the audio devices in
+the current call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioDeviceManager`](./AudioDeviceManager) - An instance of `AudioDeviceManager` specifically designed for handling
+  audio devices.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+Set<AudioDeviceIdentifier> availableDevices = roomCall.audioDeviceManager().getAvailableAudioDevices();
 ```
