@@ -1,5 +1,6 @@
 - [`static VideoOptions.Builder builder()`](#builder)
 - [`VideoOptions.CameraOrientation getCameraOrientation()`](#get-camera-orientation)
+- [`VideoOptions.VideoMode getVideoMode()`](#get-video-mode)
 
 \
 \
@@ -51,4 +52,31 @@ VideoOptions videoOptions = VideoOptions.builder()
         .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
         .build();
 VideoOptions.CameraOrientation cameraOrientation = videoOptions.getCameraOrientation();
+```
+
+\
+\
+<a name="get-video-mode"></a>
+
+## `getVideoMode()`
+
+### Description
+
+Getter for `videoMode` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoOptions.VideoMode`](./VideoMode) - value of `videoMode` field.
+
+### Example
+
+```java
+VideoOptions videoOptions = VideoOptions.builder()
+        .videoMode(VideoOptions.VideoMode.PRESENTATION)
+        .build();
+VideoOptions.VideoMode videoMode = videoOptions.getVideoMode();
 ```
