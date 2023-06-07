@@ -36,8 +36,28 @@ Configures event handler for phone call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-PhoneCall phoneCall = infobipRTC.callPhone(callPhoneRequest);
-phoneCall.setEventListener(new DefaultPhoneCallEventListener())
+PhoneCall phoneCall = (PhoneCall) infobipRTC.getActiveCall();
+phoneCall.setEventListener(new DefaultPhoneCallEventListener() {
+    @Override
+    public void onRinging(CallRingingEvent callRingingEvent) {
+        Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onHangup(CallHangupEvent callHangupEvent) {
+        Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onError(ErrorEvent errorEvent) {
+        Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+    }
+});
 ```
 
 \
@@ -62,7 +82,7 @@ Returns event handler for phone call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-PhoneCall phoneCall = infobipRTC.callPhone(callPhoneRequest);
+PhoneCall phoneCall = (PhoneCall) infobipRTC.getActiveCall();
 PhoneCallEventListener phoneCallEventListener = phoneCall.getEventListener();
 ```
 

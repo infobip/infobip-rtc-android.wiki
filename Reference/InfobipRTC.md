@@ -706,7 +706,7 @@ Get currently active application call if it exists.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall activeApplicationCall = infobipRTC.getActiveApplicationCall();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 ```
 
 \

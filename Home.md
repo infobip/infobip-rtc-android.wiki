@@ -127,5 +127,12 @@ Reference documentation is also available:
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
 
+- [AudioDevice](AudioDevice)
+- [AudioDeviceType](AudioDeviceType)
+- [AudioDeviceManager](AudioDeviceManager)
+- [ActiveAudioDeviceChangedEvent](ActiveAudioDeviceChangedEvent)
+- [AvailableAudioDevicesChangedEvent](AvailableAudioDevicesChangedEvent)
+- [AudioDeviceEventListener](AudioDeviceEventListener)
+
 - [IllegalStatusException](IllegalStatusException)
 - [MissingPermissionsException](MissingPermissionsException)

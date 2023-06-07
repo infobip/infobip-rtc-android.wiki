@@ -1,11 +1,11 @@
-- [`void onActiveAudioDeviceChanged(AudioDeviceIdentifier activeAudioDevice)`](#on-active-audio-device-changed)
-- [`void onAvailableAudioDevicesChanged(Set<AudioDeviceIdentifier> availableAudioDevices)`](#on-available-audio-devices-changed)
+- [`void onActiveAudioDeviceChanged(ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent)`](#on-active-audio-device-changed)
+- [`void onAvailableAudioDevicesChanged(AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent)`](#on-available-audio-devices-changed)
 
 \
 \
 <a name="on-active-audio-device-changed"></a>
 
-## `onActiveAudioDeviceChanged(activeAudioDevice)`
+## `onActiveAudioDeviceChanged(activeAudioDeviceChangedEvent)`
 
 ### Description
 
@@ -13,8 +13,8 @@ Method that is triggered when the currently active audio device has changed.
 
 ### Arguments
 
-- `activeAudioDevice`: [`AudioDeviceIdentifier`](./AudioDeviceIdentifier) - The identifier for the currently active
-  audio device.
+- `activeAudioDeviceChangedEvent`: [`ActiveAudioDeviceChangedEvent`](./ActiveAudioDeviceChangedEvent) - An event
+  instance containing a newly active audio device.
 
 ### Returns
 
@@ -23,11 +23,10 @@ Method that is triggered when the currently active audio device has changed.
 ### Example
 
 ```java
-AudioDeviceEventListener audioDeviceEventListener = new AudioDeviceEventListener() {
-    // ...
+AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventListener() {
     @Override
-    public void onActiveAudioDeviceChanged(@NonNull AudioDeviceIdentifier activeAudioDevice) {
-        String name = activeAudioDevice.getName();
+    public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
+        String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
         Log.d("WebRTC", String.format("Active audio device changed, now using %s", name));
     }
 });
@@ -37,7 +36,7 @@ AudioDeviceEventListener audioDeviceEventListener = new AudioDeviceEventListener
 \
 <a name="on-available-audio-devices-changed"></a>
 
-## `onAvailableAudioDevicesChanged(availableAudioDevices)`
+## `onAvailableAudioDevicesChanged(availableAudioDevicesChangedEvent)`
 
 ### Description
 
@@ -46,8 +45,8 @@ connected or previously connected audio device is disconnected.
 
 ### Arguments
 
-- `availableAudioDevices`: [`Set<AudioDeviceIdentifier>`](./AudioDeviceIdentifier) - The set of identifiers for
-  currently available audio device sorted by the priority order.
+- `availableAudioDevicesChangedEvent`: [`AvailableAudioDevicesChangedEvent`](./AvailableAudioDevicesChangedEvent) - An
+  event instance containing a set of newly available audio devices.
 
 ### Returns
 
@@ -56,12 +55,11 @@ connected or previously connected audio device is disconnected.
 ### Example
 
 ```java
-AudioDeviceEventListener audioDeviceEventListener = new AudioDeviceEventListener() {
-    // ...
+AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventListener() {
     @Override
-    public void onAvailableAudioDevicesChanged(@NonNull Set<AudioDeviceIdentifier> availableAudioDevices) {
-        Log.d("WebRTC", "Available audio devices list updated.");
-        updateListOfAvailableDevices(availableAudioDevices);
+    public void onAvailableAudioDevicesChanged(@NonNull AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent) {
+        Log.d("WebRTC", "Available audio devices have changed.");
+        updateListOfAvailableAudioDevices(availableAudioDevicesChangedEvent.getAvailableAudioDevices());
     }
 });
 ```

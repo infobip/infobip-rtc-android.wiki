@@ -1,8 +1,8 @@
 - [`void setAudioDeviceEventListener(AudioDeviceEventListener audioDeviceEventListener)`](#set-audio-device-event-listener)
 - [`AudioDeviceEventListener getAudioDeviceEventListener()`](#get-audio-device-event-listener)
-- [`AudioDeviceIdentifier getActiveDevice()`](#get-active-device)
-- [`Set<AudioDeviceIdentifier> getAvailableAudioDevices()`](#get-available-devices)
-- [`void selectAudioDevice(AudioDeviceIdentifier audioDevice) throws MissingPermissionsException`](#select-audio-device)
+- [`AudioDevice getActiveDevice()`](#get-active-device)
+- [`Set<AudioDevice> getAvailableAudioDevices()`](#get-available-devices)
+- [`void selectAudioDevice(AudioDevice audioDevice) throws MissingPermissionsException`](#select-audio-device)
 
 \
 \
@@ -38,17 +38,17 @@ AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 // Set the audio device event listener
 audioDeviceManager.setAudioDeviceEventListener(new AudioDeviceEventListener() {
     @Override
-    public void onActiveAudioDeviceChanged(@NonNull AudioDeviceIdentifier activeAudioDevice) {
+    public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
         // Handle the active audio device change event
-        String name = activeAudioDevice.getName();
+        String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
         Log.d("WebRTC", String.format("Active audio device changed, now using %s", name));
     }
 
     @Override
-    public void onAvailableAudioDevicesChanged(@NonNull Set<AudioDeviceIdentifier> availableAudioDevices) {
+    public void onAvailableAudioDevicesChanged(@NonNull AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent) {
         // Handle the available audio devices change event
         Log.d("WebRTC", "Available audio devices list updated.");
-        updateListOfAvailableDevices(availableAudioDevices);
+        updateListOfAvailableAudioDevices(availableAudioDevicesChangedEvent.getAvailableAudioDevices());
     }
 });
 ```
@@ -106,7 +106,7 @@ be triggered to notify you about the new active device.
 
 ### Returns
 
-- [`AudioDeviceIdentifier`](./AudioDeviceIdentifier) - An object representing the currently used audio device.
+- [`AudioDevice`](./AudioDevice) - An object representing the currently used audio device.
 
 ### Example
 
@@ -122,7 +122,7 @@ ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
 // Get the active device
-AudioDeviceIdentifier activeDevice = audioDeviceManager.getActiveDevice();
+AudioDevice activeDevice = audioDeviceManager.getActiveDevice();
 ```
 
 \
@@ -132,8 +132,8 @@ AudioDeviceIdentifier activeDevice = audioDeviceManager.getActiveDevice();
 
 ### Description
 
-Retrieves the set of available audio devices sorted according to the priority order. Please note that the set of
-available audio devices can change if a new device is connected or the current device is disconnected. In such cases,
+Retrieves a set of available audio devices sorted by the priority order. Please note that the set of available audio
+devices can change if a new device is connected or the current device is disconnected. In such cases,
 the [`onAvailableAudioDevicesChanged`](./AudioDeviceEventListener#on-available-audio-devices-changed) method will be
 triggered to notify you about the new available devices.
 
@@ -143,8 +143,8 @@ triggered to notify you about the new available devices.
 
 ### Returns
 
-- [`Set<AudioDeviceIdentifier>`](./AudioDeviceIdentifier) - A set containing the currently available audio devices
-  sorted according to the priority order.
+- [`Set<AudioDevice>`](./AudioDevice) - A set containing the currently available audio devices sorted by the priority
+  order.
 
 ### Example
 
@@ -160,7 +160,7 @@ ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
 // Get the available devices
-Set<AudioDeviceIdentifier> availableDevices = audioDeviceManager.getAvailableAudioDevices();
+Set<AudioDevice> availableAudioDevices = audioDeviceManager.getAvailableAudioDevices();
 ```
 
 \
@@ -178,7 +178,7 @@ triggered to notify you about the new active device.
 
 ## Arguments
 
-- `audioDevice`: [`AudioDeviceIdentifier`](./AudioDeviceIdentifier) - The audio device to set as active.
+- `audioDevice`: [`AudioDevice`](./AudioDevice) - The audio device to be set as active.
 
 ### Returns
 
@@ -209,11 +209,11 @@ ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
 // Get the list of available audio devices
-List<AudioDeviceIdentifier> availableAudioDevices = new ArrayList<>(audioDeviceManager.getAvailableAudioDevices());
+List<AudioDevice> availableAudioDevices = new ArrayList<>(audioDeviceManager.getAvailableAudioDevices());
 
 try {
     // Select the first available audio device
-    AudioDeviceIdentifier audioDevice = availableAudioDevices.get(0);
+    AudioDevice audioDevice = availableAudioDevices.get(0);
     audioDeviceManager.selectAudioDevice(audioDevice);
 } catch (MissingPermissionsException e) {
     Log.e("WebRTC", String.format("Error setting active device: %s", e.getMessage()));

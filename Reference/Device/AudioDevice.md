@@ -1,44 +1,89 @@
-- [`BLUETOOTH`](#bluetooth)
-- [`WIRED_HEADSET`](#wired_headset)
-- [`EARPIECE`](#earpiece)
-- [`SPEAKER`](#speaker)
+- [`AudioDeviceType getAudioDeviceType()`](#get-audio-device-type)
+- [`String getName()`](#get-name)
+- [`int getPriorityLevel()`](#get-priority-level)
 
 \
 \
-<a name="bluetooth"></a>
+<a name="get-audio-device-type"></a>
 
-## `BLUETOOTH`
+## `getAudioDeviceType()`
 
 ### Description
 
-Audio device representing bluetooth headset. Has the highest priority level 4.
+Getter for the `audioDeviceType` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioDeviceType`](./AudioDeviceType) - An enum value representing the audio device type.
+
+### Example
+
+```java
+@Override
+public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
+    AudioDeviceType audioDeviceType = activeAudioDeviceChangedEvent.getActiveAudioDevice().getAudioDeviceType();
+    Log.d("WebRTC", "Active audio device type is: " + audioDeviceType);
+}
+```
 
 \
 \
-<a name="wired_headset"></a>
+<a name="get-name"></a>
 
-## `WIRED_HEADSET`
+## `getName()`
 
 ### Description
 
-Audio device representing wired headset. Has the priority level 3.
+Getter for the `name` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`String`](https://developer.android.com/reference/java/lang/String) - A human-readable name describing the audio
+  device. If device has no name (such as speaker and earpiece), default name for that audio device type is used.
+
+### Example
+
+```java
+@Override
+public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
+    String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
+    Log.d("WebRTC", "Name of active audio device is " + name);
+}
+```
 
 \
 \
-<a name="earpiece"></a>
+<a name="get-priority-level"></a>
 
-## `EARPIECE`
+## `getPriorityLevel()`
 
 ### Description
 
-Audio device representing earpiece. Has the priority level 2.
+Getter for the `priorityLevel` field.
 
-\
-\
-<a name="speaker"></a>
+### Arguments
 
-## `SPEAKER`
+- `none`
 
-### Description
+### Returns
 
-Audio device representing speaker. Has the lowest priority level 1.
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The priority level of the audio device. The value
+  ranges from 1 to 4, where 1 represents the lowest priority and 4 represents the highest priority level.
+
+### Example
+
+```java
+@Override
+public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
+    int priorityLevel = activeAudioDeviceChangedEvent.getActiveAudioDevice().getPriorityLevel();
+    Log.d("WebRTC", "Active audio device has prioriy level " + priorityLevel);
+}
+```

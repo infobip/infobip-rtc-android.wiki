@@ -38,7 +38,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     token,
     getApplicationContext(),
     "45g2gql9ay4a2blu55uk1628",
-    new ApplicationCallEventListener() {
+    new DefaultApplicationCallEventListener() {
         @Override
         public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
             Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
@@ -58,7 +58,6 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
         public void onRinging(CallRingingEvent callRingingEvent) {
             Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
         }
-        ...
     }
 );
 ```
@@ -89,7 +88,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     token,
     getApplicationContext(),
     "45g2gql9ay4a2blu55uk1628",
-    new ApplicationCallEventListener() {
+    new DefaultApplicationCallEventListener() {
         @Override
         public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
             Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
@@ -110,7 +109,6 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
             Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
         }
     }
-    ...
 );
 
 Log.d("WebRTC", "Token: " + callApplicationRequest.getToken());
@@ -141,7 +139,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     token,
     getApplicationContext(),
     "45g2gql9ay4a2blu55uk1628",
-    new ApplicationCallEventListener() {
+    new DefaultApplicationCallEventListener() {
         @Override
         public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
             Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
@@ -162,7 +160,6 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
             Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
         }
     }
-    ...
 );
 
 Log.d("WebRTC", "Context: " + callApplicationRequest.getContext());
@@ -193,7 +190,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     token,
     getApplicationContext(),
     "45g2gql9ay4a2blu55uk1628",
-    new ApplicationCallEventListener() {
+    new DefaultApplicationCallEventListener() {
         @Override
         public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
             Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
@@ -214,7 +211,6 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
             Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
         }
     }
-    ...
 );
 
 Log.d("WebRTC", "Destination: " + callApplicationRequest.getApplicationId());
@@ -246,7 +242,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
     token,
     getApplicationContext(),
     "45g2gql9ay4a2blu55uk1628",
-    new ApplicationCallEventListener() {
+    new DefaultApplicationCallEventListener() {
         @Override
         public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
             Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
@@ -267,7 +263,6 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
             Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
         }
     }
-    ...
 );
 
 ApplicationCallEventListener applicationCallEvenListener = callApplicationRequest.getApplicationCallEventListener();

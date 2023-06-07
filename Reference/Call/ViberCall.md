@@ -36,8 +36,28 @@ Configures event handler for viber call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ViberCall viberCall = infobipRTC.callViber(callViberRequest);
-viberCall.setEventListener(new DefaultViberCallEventListener())
+ViberCall viberCall = (ViberCall) infobipRTC.getActiveCall();
+viberCall.setEventListener(new DefaultViberCallEventListener() {
+    @Override
+    public void onRinging(CallRingingEvent callRingingEvent) {
+        Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onHangup(CallHangupEvent callHangupEvent) {
+        Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onError(ErrorEvent errorEvent) {
+        Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+    }
+});
 ```
 
 \
@@ -62,7 +82,7 @@ Returns event handler for viber call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ViberCall viberCall = infobipRTC.callViber(callViberRequest);
+ViberCall viberCall = (ViberCall) infobipRTC.getActiveCall();
 ViberCallEventListener viberCallEventListener = viberCall.getEventListener();
 ```
 

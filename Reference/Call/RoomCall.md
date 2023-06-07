@@ -51,12 +51,8 @@ Returns a unique call identifier.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-RoomcallEventListener roomCallEventListener = createRoomCallEventListener();
-RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "test", roomCallEventListener);
-RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
 Toast.makeText(getApplicationContext(), "Call ID: " + roomCall.id(), Toast.LENGTH_LONG);
 ```
 
@@ -327,7 +323,8 @@ Returns information whether the user's audio in the room is muted.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.mute(!roomCall.muted());
+String muted = roomCall.muted() ? "muted" : "not muted";
+Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
 ```
 
 \
@@ -379,7 +376,8 @@ Returns information whether speakerphone is enabled or not.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.speakerphone(!roomCall.speakerphone());
+String speakerphoneOn = roomCall.speakerphone() ? "on" : "off"; 
+Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
 ```
 
 \
@@ -498,8 +496,6 @@ Starts sharing screen with the active room call. Needs to be called after RoomJo
 
 ```java
 public class Foo extends AppCompatActivity {
-    InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -508,7 +504,7 @@ public class Foo extends AppCompatActivity {
         }
 
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
-        
+        InfobipRTC infobipRTC = InfobipRTC.getInstance();
         RoomCall roomCall = infobipRTC.getActiveRoomCall();
         roomCall.startScreenShare(screenCapturer);
     }
@@ -651,9 +647,8 @@ Configures event handler for room call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
-roomCall.setEventListener(new RoomCallEventListener() {
-    // ...
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+roomCall.setEventListener(new DefaultRoomCallEventListener() {
     @Override
     public void onRoomJoined(RoomJoinedEvent roomJoinedEvent) {
         Toast.makeText(getApplicationContext(), "Room joined!", Toast.LENGTH_LONG);
@@ -799,7 +794,7 @@ Resumes incoming video media.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = (WebrtcCall) infobipRTC.getActiveRoomCall();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
 roomCall.resumeIncomingVideo();
 ```
 
@@ -820,12 +815,8 @@ Configures event handler for network quality events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "test", new DefaultRoomCallEventListener());
-RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
-
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
 roomCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
@@ -859,12 +850,8 @@ Returns event handler for network quality events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-RoomRequest roomRequest = new RoomRequest(token, getApplicationContext(), "test", new DefaultRoomCallEventListener());
-RoomCall roomCall = infobipRTC.joinRoom(roomRequest);
-
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
 NetworkQualityEventListner networkQualityEventListner = roomCall.getNetworkQualityEventListener();
 ```
 
@@ -922,5 +909,5 @@ the current call.
 ```java 
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-Set<AudioDeviceIdentifier> availableDevices = roomCall.audioDeviceManager().getAvailableAudioDevices();
+AudioDeviceManager audioDeviceManager = roomCall.audioDeviceManager();
 ```

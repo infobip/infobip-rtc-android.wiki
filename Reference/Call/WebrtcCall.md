@@ -53,7 +53,7 @@ Getter for the `customData` field
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions);
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 Toast.makeText(getApplicationContext(), "Custom data: " + webrtcCall.customData(), Toast.LENGTH_LONG);
 ```
 
@@ -79,8 +79,28 @@ Configures event handler for webrtc call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-viberCall.setEventListener(new DefaultViberCallEventListener())
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.setEventListener(new DefaultWebrtcCallEventListener() {
+    @Override
+    public void onRinging(CallRingingEvent callRingingEvent) {
+        Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+        Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onHangup(CallHangupEvent callHangupEvent) {
+        Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+    }
+
+    @Override
+    public void onError(ErrorEvent errorEvent) {
+        Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+    }
+});
 ```
 
 \
@@ -105,7 +125,7 @@ Returns event handler for WebRTC call events.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 WebrtcCallEventListener webrtcCallEventListener = webrtcCall.getEventListener();
 ```
 
@@ -165,8 +185,6 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 
 ```java
 public class Foo extends AppCompatActivity {
-    InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -175,9 +193,14 @@ public class Foo extends AppCompatActivity {
         }
 
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
-        
+        InfobipRTC infobipRTC = InfobipRTC.getInstance();
         WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
         webrtcCall.startScreenShare(screenCapturer);
+    }
+
+    public void startScreenShare() {
+        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
     }
 }
 ```
@@ -343,13 +366,8 @@ Returns video track for local camera video.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(token, getApplicationContext(), "Alice", new DefaultWebrtcCallEventListener());
-WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder().video(true).build();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions);
-...
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 RTCVideoTrack localCamera = webrtcCall.localCameraTrack();
 if (localCamera != null) {
     localCamera.addSink(localVideoRenderer);
@@ -377,13 +395,8 @@ Returns video track for local screen share.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(token, getApplicationContext(), "Alice", new DefaultWebrtcCallEventListener());
-WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder().video(true).build();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions);
-...
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 RTCVideoTrack localScreenShare = webrtcCall.localScreenShareTrack();
 if (localScreenShare != null) {
     localScreenShare.addSink(localVideoRenderer);
@@ -411,13 +424,8 @@ Returns video track for remote camera video.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(token, getApplicationContext(), "Alice", new DefaultWebrtcCallEventListener());
-WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder().video(true).build();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions);
-...
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 RTCVideoTrack remoteCamera = webrtcCall.remoteCameraTrack();
 if (remoteCamera != null) {
     remoteCamera.addSink(remoteVideoRenderer);
@@ -445,13 +453,8 @@ Returns video track for remote screen share.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(token, getApplicationContext(), "Alice", new DefaultWebrtcCallEventListener());
-WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder().video(true).build();
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest, webrtcCallOptions);
-...
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 RTCVideoTrack remoteScreenShare = webrtcCall.remoteScreenShareTrack();
 if (remoteScreenShare != null) {
     remoteScreenShare.addSink(remoteVideoRenderer);
@@ -589,4 +592,3 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 webrtcCall.hangup()
 ```
-

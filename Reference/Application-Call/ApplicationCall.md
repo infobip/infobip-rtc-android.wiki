@@ -53,17 +53,8 @@ Returns a unique call identifier.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 Toast.makeText(getApplicationContext(), "Call ID: " + applicationCall.id(), Toast.LENGTH_LONG);
 ```
 
@@ -88,19 +79,8 @@ Returns call options used to construct an application call.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCallOptions options = ApplicationCallOptions.builder().build();
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, options);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 Toast.makeText(getApplicationContext(), "Call options: " + applicationCall.options(), Toast.LENGTH_LONG);
 ```
 
@@ -125,19 +105,8 @@ Getter for the `customData` field
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().build();
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 Toast.makeText(getApplicationContext(), "Custom data: " + applicationCall.customData(), Toast.LENGTH_LONG);
 ```
 
@@ -162,18 +131,9 @@ Returns current call status.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-Toast.makeText(getApplicationContext(), "Call status: " + applicationCall.status(), Toast.LENGTH_LONG);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+Toast.makeText(getApplicationContext(), "Call status: " + applicationCal.status(), Toast.LENGTH_LONG);
 ```
 
 \
@@ -197,19 +157,9 @@ Returns call duration in seconds calculated from the time call was established. 
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new ApplicationCallEventListener() {
-    // ...
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         int durationInSeconds = applicationCall.duration();
@@ -243,18 +193,9 @@ Returns the time when the call started (but was not yet established).
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-Toast.makeText(getApplicationContext(), "Start time: " + applicationCall.startTime(), Toast.LENGTH_LONG).show();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+Toast.makeText(getApplicationContext(), "Start time: " + applicationCal.startTime(), Toast.LENGTH_LONG).show();
 ```
 
 \
@@ -278,19 +219,9 @@ Returns the time when the call was established. Initially, establishTime is `nul
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new ApplicationCallEventListener() {
-    // ...
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         Toast.makeText(getApplicationContext(), "Establish time: " + applicationCall.establishTime(), Toast.LENGTH_LONG);
@@ -319,29 +250,15 @@ Returns the time when the call finished. Initially, endTime is `null`.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new ApplicationCallEventListener() {
-    // ...
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        applicationCall.hangup();
-    }
-
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         Toast.makeText(getApplicationContext(), "End time: " + applicationCall.endTime(), Toast.LENGTH_LONG);
     }
 });
+applicationCall.hangup();
 ```
 
 \
@@ -365,18 +282,9 @@ Returns a unique application identifier associated with your backend application
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-Toast.makeText(getApplicationContext(), "Application ID: " + applicationCall.applicationId(), Toast.LENGTH_LONG);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+Toast.makeText(getApplicationContext(), "Application ID: " + applicatioCall.applicationId(), Toast.LENGTH_LONG);
 ```
 
 \
@@ -400,18 +308,9 @@ Returns the list of participants currently connected with this application call.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-for (Participant participant : applicationCall.participants()) {
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+for (Participant participant : applicationCall.participants()) 
     Log.d("WebRTC", String.format("Participant name: %s", participant.endpoint.displayIdentifier()));
 }
 ```
@@ -459,24 +358,9 @@ Toggles mute option.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new ApplicationCallEventListener() {
-    // ...
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        applicationCall.mute(true);
-    }
-});
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.mute(true);
 ```
 
 \
@@ -500,17 +384,8 @@ Returns information whether audio is muted or not.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 String muted = applicationCall.muted() ? "muted" : "not muted";
 Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
 ```
@@ -538,23 +413,9 @@ played through the next available audio device based on the priority order.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        applicationCall.speakerphone(true);
-    }
-});
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.speakerphone(true);
 ```
 
 \
@@ -578,17 +439,8 @@ Returns information whether speakerphone is enabled or not.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 String speakerphoneOn = applicationCall.speakerphone() ? "on" : "off";
 Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
 ```
@@ -621,23 +473,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        applicationCall.sendDTMF("1");
-    }
-});
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.sendDTMF("1");
 ```
 
 \
@@ -694,19 +532,8 @@ Returns information whether the current application call has camera video or not
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().video(true).build();
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 String hasCameraVideo = applicationCall.hasCameraVideo() ? "has" : "doesn't have";
 Toast.makeText(getApplicationContext(), "Call " + hasCameraVideo + " camera video", Toast.LENGTH_LONG);
 ```
@@ -737,9 +564,6 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 
 ```java
 public class Foo extends AppCompatActivity {
-    private InfobipRTC infobipRTC = InfobipRTC.getInstance();
-    private ApplicationCall applicationCall;
-    
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -748,8 +572,8 @@ public class Foo extends AppCompatActivity {
         }
 
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
-        
-        Call applicationCall = infobipRTC.getActiveApplicationCall();
+        InfobipRTC infobipRTC = InfobipRTC.getInstance();
+        ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
         applicationCall.startScreenShare(screenCapturer);
     }
 
@@ -837,13 +661,8 @@ Returns video track for local camera video.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
-ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().video(true).build();
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
-// ...
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 RTCVideoTrack localCamera = applicationCall.localCameraTrack();
 if (localCamera != null) {
     localCamera.addSink(localVideoRenderer);
@@ -871,13 +690,8 @@ Returns video track for local screen share.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(token, getApplicationContext(), "45g2gql9ay4a2blu55uk1628", new DefaultApplicationCallEventListener());
-ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().video(true).build();
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
-// ...
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 RTCVideoTrack localScreenShare = applicationCall.localScreenShareTrack();
 if (localScreenShare != null) {
     localScreenShare.addSink(localVideoRenderer);
@@ -906,19 +720,9 @@ Configures event handler for application call events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new ApplicationCallEventListener() {
-    // ...
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
     @Override
     public void onRinging(CallRingingEvent callRingingEvent) {
         Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
@@ -963,18 +767,9 @@ Returns event handler for application call events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-ApplicationCallEventListener applicationCallEventListener = applicationCall.getEventListener();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+ApplicationCallEventListener applicationCallEventListener = applicationall.getEventListener();
 ```
 
 \
@@ -998,32 +793,9 @@ Change local camera orientation.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-VideoOptions videoOptions = VideoOptions.builder()
-                            .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
-                            .build();
-
-ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
-                          .video(true)
-                          .videoOptions(videoOptions)
-                          .build();
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        applicationCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
-    }
-});
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
 ```
 
 \
@@ -1047,26 +819,8 @@ Get current camera orientation.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-VideoOptions videoOptions = VideoOptions.builder()
-                            .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
-                            .build();
-
-ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
-                          .video(true)
-                          .videoOptions(videoOptions)
-                          .build();
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest, applicationCallOptions);
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 String cameraOrientation = applicationCall.cameraOrientation().name();
 Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
 });
@@ -1144,18 +898,8 @@ Configures event handler for network quality events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 applicationCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
@@ -1183,24 +927,14 @@ Returns event handler for network quality events.
 
 ### Returns
 
-- [`NetworkQualityEventListener`](./NetworkQualityEventListener) -
-  Interface that should be implemented in order to handle network quality events properly.
+- [`NetworkQualityEventListener`](./NetworkQualityEventListener) - An interface that should be implemented in order to
+  handle network quality events properly.
 
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 NetworkQualityEventListner networkQualityEventListner = applicationCall.getNetworkQualityEventListener();
 ```
 
@@ -1225,23 +959,9 @@ Hangs up call.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
-);
-
-ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        applicationCall.hangup();
-    }
-});
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.hangup();
 ```
 
 \
@@ -1269,5 +989,5 @@ the current call.
 ```java 
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Set<AudioDeviceIdentifier> availableDevices = applicationCall.audioDeviceManager().getAvailableAudioDevices();
+AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 ```

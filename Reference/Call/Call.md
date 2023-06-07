@@ -38,17 +38,8 @@ Returns a unique call identifier.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 Toast.makeText(getApplicationContext(), "Call ID: " + webrtcCall.id(), Toast.LENGTH_LONG);
 ```
 
@@ -73,17 +64,8 @@ Returns current call status.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 Toast.makeText(getApplicationContext(), "Call status: " + webrtcCall.status(), Toast.LENGTH_LONG);
 ```
 
@@ -108,19 +90,9 @@ Returns call duration in seconds calculated from the time call was established. 
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-webrtcCall.setEventListener(new WebrtcCallEventListener() {
-    // ...
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.setEventListener(new DefaultWebrtcCallEventListener() {
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         int durationInSeconds = webrtcCall.duration();
@@ -154,18 +126,9 @@ Returns the time when the call started (but was not yet established). Initially,
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-Toast.makeText(getApplicationContext(), "Start time: " + webrtcCall.startTime(), Toast.LENGTH_LONG).show();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+Toast.makeText(getApplicationContext(), "Start time: " + webrtcall.startTime(), Toast.LENGTH_LONG).show();
 ```
 
 \
@@ -189,19 +152,9 @@ Returns the time when the call was established. Initially, establishTime is `nul
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-webrtcCall.setEventListener(new WebrtcCallEventListener() {
-    // ...
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.setEventListener(new DefaultWebrtcCallEventListener( {
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         Toast.makeText(getApplicationContext(), "Establish time: " + webrtcCall.establishTime(), Toast.LENGTH_LONG);
@@ -230,29 +183,15 @@ Returns the time when the call finished. Initially, endTime is `null`.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-webrtcCall.setEventListener(new WebrtcCallEventListener() {
-    // ...
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        webrtcCall.hangup();
-    }
-
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.setEventListener(new DefaultWebrtcCallEventListener( {
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         Toast.makeText(getApplicationContext(), "End time: " + webrtcCall.endTime(), Toast.LENGTH_LONG);
     }
 });
+webrtcCall.hangup();
 ```
 
 \
@@ -277,7 +216,8 @@ Returns the endpoint from which the call originated.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-Endpoint source = infobipRTC.getActiveCall().source();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+Endpoint source = webrtcCall.source();
 ```
 
 \
@@ -302,7 +242,8 @@ Returns the endpoint which received the call.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-Endpoint destination = infobipRTC.getActiveCall.destination();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+Endpoint destination = webrtcCall.destination();
 ```
 
 \
@@ -327,7 +268,8 @@ Returns the remote endpoint which is participating in the call.
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-Endpoint counterpart = infobipRTC.getActiveCall.counterpart();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+Endpoint counterpart = webrtcCall.counterpart();
 ```
 
 \
@@ -357,7 +299,7 @@ Controls whether the user's audio in the call should be muted after this action.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.mute();
+webrtcCall.mute(true);
 ```
 
 \
@@ -383,7 +325,8 @@ Returns the information whether the user's audio is muted or not.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.mute(!webrtcCall.muted());
+String muted = webrtcCall.muted() ? "muted" : "not muted";
+Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
 ```
 
 \
@@ -437,7 +380,8 @@ Returns information whether speakerphone is enabled.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.speakerphone(!webrtcCall.speakerphone());
+String speakerphoneOn = webrtcCall.speakerphone() ? "on" : "off";
+Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
 ```
 
 \
@@ -493,18 +437,8 @@ Configures event handler for network quality events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 webrtcCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
@@ -538,18 +472,8 @@ Returns event handler for network quality events.
 ### Example
 
 ```java
-String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
-
-CallWebrtcRequest callWebrtcRequest = new CallWebrtcRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultWebrtcCallEventListener()
-);
-
-WebrtcCall webrtcCall = infobipRTC.callWebrtc(callWebrtcRequest);
-
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 NetworkQualityEventListner networkQualityEventListner = webrtcCall.getNetworkQualityEventListener();
 ```
 
@@ -605,5 +529,5 @@ the current call.
 ```java 
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-Set<AudioDeviceIdentifier> availableDevices = webrtcCall.audioDeviceManager().getAvailableAudioDevices();
+AudioDeviceManager audioDeviceManager = webrtcCall.audioDeviceManager();
 ```
