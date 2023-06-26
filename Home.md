@@ -101,6 +101,10 @@ Reference documentation is also available:
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
 - [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent)
 
+- [AudioStats](AudioStats)
+- [TotalMediaStats](TotalMediaStats)
+- [CurrentMediaStats](CurrentMediaStats)
+
 - [Participant](Participant)
 - [ParticipantState](ParticipantState)
 - [ParticipantMedia](ParticipantMedia)
