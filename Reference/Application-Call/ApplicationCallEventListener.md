@@ -23,6 +23,8 @@
 - [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
 - [`void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`](#on-participant-stopped-talking)
+- [`void onDialogJoined(DialogJoinedEvent dialogJoinedEvent)`](#on-dialog-joined)
+- [`void onDialogLeft(DialogLeftEvent dialogLeftEvent)`](#on-dialog-left)
 
 \
 \
@@ -491,6 +493,43 @@ Method that is triggered when another participant stops talking in the conferenc
 
 - `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance which contains data
 which participant has stopped talking.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-dialog-joined"></a>
+
+## `onDialogJoined(dialogJoinedEvent)`
+
+### Description
+
+Method that is triggered when the call joins a dialog.
+
+### Arguments
+
+- `dialogJoinedEvent`: [`DialogJoinedEvent`](./DialogJoinedEvent) - Event instance which contains data about the joined dialog, including the dialog id and the remote participant.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-dialog-left"></a>
+
+## `onDialogLeft(dialogLeftEvent)`
+
+### Description
+
+Method that is triggered when the call leaves the dialog.
+
+### Arguments
+
+- `dialogLeftEvent`: [`DialogLeftEvent`](./DialogLeftEvent) - Event instance which contains data about the manner in which
+  the dialog has been left, including the error code that the dialog has been left with, be it no error or other.
 
 ### Returns
 

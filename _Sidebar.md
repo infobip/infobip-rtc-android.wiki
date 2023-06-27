@@ -86,6 +86,8 @@
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
 - [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent)
+- [DialogJoinedEvent](DialogJoinedEvent)
+- [DialogLeftEvent](DialogLeftEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
