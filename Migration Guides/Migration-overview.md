@@ -12,7 +12,7 @@ ___
 
 ### Upgrade to Infobip RTC Android SDK 2.0 version
 
-Before you start with the migration, you need to upgrade the **infobip-rtc** dependency to version 2.0.0 or newer,
+Before you start with the migration, you need to upgrade the **infobip-rtc** dependency to version 2.1.0 or newer,
 which can be pulled from the Maven Central repository, and placed inside Your `build.gradle` file.
 
 > Please keep in mind, as of **31/10/2023**, the SDK 1.x will no longer be supported.
