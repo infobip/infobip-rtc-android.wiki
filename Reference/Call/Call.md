@@ -14,8 +14,9 @@
 - [`void sendDTMF(String dtmf) throws ActionFailedException`](#send-dtmf)
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
-- [`void hangup()`](#hangup)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
+- [`void lowDataMode(boolean enabled)`](#low-data-mode)
+- [`void hangup()`](#hangup)
 
 \
 \
@@ -479,33 +480,6 @@ NetworkQualityEventListner networkQualityEventListner = webrtcCall.getNetworkQua
 
 \
 \
-<a name="hangup"></a>
-
-## `hangup()`
-
-### Description
-
-Hangs up the call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after
-the hangup is processed by Infobip WebRTC platform.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- `N/A`
-
-### Example
-
-```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.hangup();
-```
-
-\
-\
 <a name="audio-device-manager"></a>
 
 ## `audioDeviceManager()`
@@ -531,3 +505,58 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 AudioDeviceManager audioDeviceManager = webrtcCall.audioDeviceManager();
 ```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode(enabled)`
+
+### Description
+
+Sets data consumption for audio calls based on the `enabled` argument.
+If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+
+### Arguments
+
+- [`enabled`](https://developer.android.com/reference/java/lang/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.lowDataMode(true);
+```
+
+\
+\
+<a name="hangup"></a>
+
+## `hangup()`
+
+### Description
+
+Hangs up the call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after
+the hangup is processed by Infobip WebRTC platform.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.hangup();
+```
+

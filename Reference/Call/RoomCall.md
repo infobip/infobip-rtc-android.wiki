@@ -27,8 +27,9 @@
 - [`void resumeIncomingVideo()`](#resume-incoming-video)
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
-- [`void leave()`](#leave)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
+- [`void lowDataMode(boolean enabled)`](#low-data-mode)
+- [`void leave()`](#leave)
 
 \
 \
@@ -857,6 +858,61 @@ NetworkQualityEventListner networkQualityEventListner = roomCall.getNetworkQuali
 
 \
 \
+<a name="audio-device-manager"></a>
+
+## `audioDeviceManager()`
+
+### Description
+
+Returns the instance of [`AudioDeviceManager`](./AudioDeviceManager) that should be used to manage the audio devices in
+the current call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioDeviceManager`](./AudioDeviceManager) - An instance of `AudioDeviceManager` specifically designed for handling
+  audio devices.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+AudioDeviceManager audioDeviceManager = roomCall.audioDeviceManager();
+```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode(enabled)`
+
+### Description
+
+Sets data consumption for audio calls based on the `enabled` argument.
+If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+
+### Arguments
+
+- [`enabled`](https://developer.android.com/reference/java/lang/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+roomCall.lowDataMode(true);
+```
+
+\
+\
 <a name="leave"></a>
 
 ## `leave()`
@@ -884,30 +940,3 @@ RoomCall roomCall = infobipRTC.getActiveRoomCall();
 roomCall.leave();
 ```
 
-\
-\
-<a name="audio-device-manager"></a>
-
-## `audioDeviceManager()`
-
-### Description
-
-Returns the instance of [`AudioDeviceManager`](./AudioDeviceManager) that should be used to manage the audio devices in
-the current call.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`AudioDeviceManager`](./AudioDeviceManager) - An instance of `AudioDeviceManager` specifically designed for handling
-  audio devices.
-
-### Example
-
-```java 
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-AudioDeviceManager audioDeviceManager = roomCall.audioDeviceManager();
-```
