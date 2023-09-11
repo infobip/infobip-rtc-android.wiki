@@ -3,6 +3,9 @@
 - [`AudioOptions getAudioOptions()`](#get-audio-options)
 - [`boolean isVideo()`](#is-video)
 - [`VideoOptions getVideoOptions()`](#get-video-options)
+- [`RecordingOptions getRecordingOptions()`](#get-recording-options)
+- [`Map<String, String> getCustomData()`](#get-custom-data)
+- [`static class Builder`](#builder-class)
 
 \
 \
@@ -12,7 +15,7 @@
 
 ### Description
 
-Creates builder instance used to build a new instance of `RoomCallOptions`.
+Creates a builder instance used to build a new instance of `RoomCallOptions`.
 
 ### Arguments
 
@@ -20,13 +23,12 @@ Creates builder instance used to build a new instance of `RoomCallOptions`.
 
 ### Returns
 
-- [`RoomCallOptions.Builder`](./RoomCallOptions) - instance of builder.
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
 
 ### Example
 
 ```java
-RoomCallOptions.Builder builder = RoomCallOptions.builder();
-RoomCallOptions roomCallOptions = builder.build();
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder();
 ```
 
 \
@@ -37,7 +39,7 @@ RoomCallOptions roomCallOptions = builder.build();
 
 ### Description
 
-Getter for `audio` field.
+Getter for the `audio` field.
 
 ### Arguments
 
@@ -45,12 +47,14 @@ Getter for `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `audio` field.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `audio` field indicating whether
+  the call should include local audio.
 
 ### Example
 
 ```java
-boolean audio = RoomCallOptions.builder().audio(true).build().isAudio();
+RoomCallOptions roomCallOptions = RoomCallOptions.builder().audio(false).build();
+boolean audio = roomCallOptions.isAudio();
 ```
 
 \
@@ -61,7 +65,7 @@ boolean audio = RoomCallOptions.builder().audio(true).build().isAudio();
 
 ### Description
 
-Getter for `audioOptions` field.
+Getter for the `audioOptions` field.
 
 ### Arguments
 
@@ -69,13 +73,14 @@ Getter for `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - value of `audioOptions` field.
+- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
+  the audio.
 
 ### Example
 
 ```java
 RoomCallOptions roomCallOptions = RoomCallOptions.builder()
-        .audioOption(AudioOptions.builder().build())
+        .audioOptions(AudioOptions.builder().lowDataMode(true).build())
         .build();
 AudioOptions audioOptions = roomCallOptions.getAudioOptions();
 ```
@@ -88,7 +93,7 @@ AudioOptions audioOptions = roomCallOptions.getAudioOptions();
 
 ### Description
 
-Getter for `video` field.
+Getter for the `video` field.
 
 ### Arguments
 
@@ -96,12 +101,14 @@ Getter for `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `video` field.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `video` field indicating whether
+  the call should include local video.
 
 ### Example
 
 ```java
-boolean video = RoomCallOptions.builder().video(true).build().isVideo();
+RoomCallOptions roomCallOptions = RoomCallOptions.builder().video(true).build();
+boolean video = roomCallOptions.isVideo();
 ```
 
 \
@@ -112,7 +119,7 @@ boolean video = RoomCallOptions.builder().video(true).build().isVideo();
 
 ### Description
 
-Getter for `videoOptions` field.
+Getter for the `videoOptions` field.
 
 ### Arguments
 
@@ -120,7 +127,8 @@ Getter for `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - value of `videoOptions` field.
+- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+  the local video.
 
 ### Example
 
@@ -139,7 +147,7 @@ VideoOptions videoOptions = roomCallOptions.getVideoOptions();
 
 ### Description
 
-Getter for `recordingOptions` field.
+Getter for the `recordingOptions` field.
 
 ### Arguments
 
@@ -147,7 +155,8 @@ Getter for `recordingOptions` field.
 
 ### Returns
 
-- [`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
+- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field representing the recording
+  configuration to be used for the call.
 
 ### Example
 
@@ -156,4 +165,224 @@ RoomCallOptions roomCallOptions = RoomCallOptions.builder()
         .recordingOptions(RecordingOptions.builder().recordingType(RecordingType.AUDIO_AND_VIDEO).build())
         .build();
 RecordingOptions recordingOptions = roomCallOptions.getRecordingOptions();
+```
+
+\
+\
+<a name="get-custom-data"></a>
+
+## `getCustomData()`
+
+### Description
+
+Getter for `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+  representing the additional custom information added to the call options.
+
+### Example
+
+```java
+RoomCallOptions options = RoomCallOptions.builder()
+        .customData(Map.of("username", "Alice"))
+        .build();
+Map<String, String> customData = options.getCustomData();
+```
+
+\
+\
+<a name="builder-class"></a>
+
+## `Builder`
+
+- [`Builder audio(boolean audio)`](#builder-audio)
+- [`Builder video(boolean video)`](#builder-video)
+- [`Builder audioOptions(AudioOptions audioOptions)`](#builder-audio-options)
+- [`Builder videoOptions(VideoOptions videoOptions)`](#builder-video-options)
+- [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
+- [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`RoomCallOptions build()`](#builder-build)
+
+------------------------------------------------------------------------------------------------------------------------
+
+\
+\
+<a name="builder-audio"></a>
+
+## `audio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the local audio should be
+  enabled. Enabled by default.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().audio(false);
+```
+
+\
+\
+<a name="builder-video"></a>
+
+## `video(video)`
+
+### Description
+
+Setter for the `video` field.
+
+### Arguments
+
+- `video`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the video should be
+  enabled. Disabled by default.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().video(true);
+```
+
+\
+\
+<a name="builder-audio-options"></a>
+
+## `audioOptions(audioOptions)`
+
+### Description
+
+Setter for the `audioOptions` field.
+
+### Arguments
+
+- `audioOptions`: [`AudioOptions`](./AudioOptions) - Configuration used for the audio in the call.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+AudioOptions audioOptions = AudioOptions.builder().lowDataMode(true).build();
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().audioOptions(audioOptions);
+```
+
+\
+\
+<a name="builder-video-options"></a>
+
+## `videoOptions(videoOptions)`
+
+### Description
+
+Setter for the `videoOptions` field.
+
+### Arguments
+
+- `videoOptions`: [`VideoOptions`](./VideoOptions) - Configuration used for the local video in the call.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+VideoOptions videoOptions = VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build();
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().videoOptions(videoOptions);
+```
+
+\
+\
+<a name="builder-recording-options"></a>
+
+## `recordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Recording configuration to be used for the call.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```javascript
+RecordingOptions recordingOptions = RecordingOptions.Builder.recordingType(RecordingType.AUDIO_AND_VIDEO).build();
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().recordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="builder-custom-data"></a>
+
+## `customData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Object containing
+  custom additional information related to the outgoing call. Empty by default.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+Map<String, String> customData = Map.of("username", "Alice");
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `RoomCallOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RoomCallOptions`](./RoomCallOptions) - Instance of the `RoomCallOptions`.
+
+### Example
+
+```java
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder();
+RoomCallOptions roomCallOptions = roomCallOptionsBuilder.build();
 ```

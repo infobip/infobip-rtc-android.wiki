@@ -1,5 +1,6 @@
 - [`static RecordingOptions.Builder builder()`](#builder)
 - [`RecordingType getRecordingType()`](#get-recording-type)
+- [`static class Builder`](#builder-class)
 
 \
 \
@@ -9,7 +10,7 @@
 
 ### Description
 
-Creates builder instance used to build a new instance of `RecordingOptions`.
+Creates a builder instance used to build a new instance of `RecordingOptions`.
 
 ### Arguments
 
@@ -17,13 +18,12 @@ Creates builder instance used to build a new instance of `RecordingOptions`.
 
 ### Returns
 
-- [`RecordingOptions.Builder`](./RecordingOptions) - instance of builder.
+- [`RecordingOptions.Builder`](./RecordingOptions#builder-class) - Instance of the builder.
 
 ### Example
 
 ```java
-RecordingOptions.Builder builder = RecordingOptions.builder();
-RecordingOptions recordingOptions = builder.build();
+RecordingOptions.Builder recordingOptionsBuilder = RecordingOptions.builder();
 ```
 
 \
@@ -34,7 +34,7 @@ RecordingOptions recordingOptions = builder.build();
 
 ### Description
 
-Getter for `recordingType` field.
+Getter for the `recordingType` field.
 
 ### Arguments
 
@@ -42,13 +42,72 @@ Getter for `recordingType` field.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - value of `recordingType` field.
+- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
 
 ### Example
 
 ```java
-RecordingOptions recordingOptions = RecordingOptions.builder()
-        .cameraOrientation(RecordingType.AUDIO_AND_VIDEO)
-        .build();
+RecordingOptions recordingOptions = RecordingOptions.builder().recordingType(RecordingType.AUDIO).build();
 RecordingType recordingType = recordingOptions.getRecordingType();
+```
+
+\
+\
+<a name="builder-class"></a>
+
+## `Builder`
+
+- [`Builder recordingType(RecordingType recordingType)`](#builder-recording-type)
+- [`RecordingOptions build()`](#builder-build)
+
+------------------------------------------------------------------------------------------------------------------------
+
+\
+\
+<a name="builder-recording-type"></a>
+
+## `recordingType(recordingType)`
+
+### Description
+
+Setter for the `recordingType` field.
+
+### Arguments
+
+- `recordingType`: [`RecordingType`](./RecordingType) - Optional string type literal representing recording type
+  preference. Default value is [`UNDEFINED`](./RecordingType#undefined).
+
+### Returns
+
+- [`RecordingOptions.Builder`](./RecordingOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+RecordingOptions.Builder recordingOptionsBuilder = RecordingOptions.builder().recordingType(RecordingType.AUDIO);
+```
+
+\
+\
+<a name="builder-build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `RecordingOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingOptions`](./RecordingOptions) - Instance of the `RecordingOptions`.
+
+### Example
+
+```java
+RecordingOptions.Builder recordingOptionsBuilder = RecordingOptions.builder();
+RecordingOptions recordingOptions = recordingOptionsBuilder.build();
 ```

@@ -4,6 +4,7 @@
 - [`boolean isVideo()`](#is-video)
 - [`VideoOptions getVideoOptions()`](#get-video-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
+- [`static class Builder`](#builder-class)
 
 \
 \
@@ -13,7 +14,7 @@
 
 ### Description
 
-Creates builder instance used to build a new instance of `ApplicationCallOptions`.
+Creates a builder instance used to build a new instance of `ApplicationCallOptions`.
 
 ### Arguments
 
@@ -21,13 +22,12 @@ Creates builder instance used to build a new instance of `ApplicationCallOptions
 
 ### Returns
 
-- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions) - instance of builder.
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
 
 ### Example
 
 ```java
-ApplicationCallOptions.Builder builder = ApplicationCallOptions.builder();
-ApplicationCallOptions options = builder.build();
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder();
 ```
 
 \
@@ -38,7 +38,7 @@ ApplicationCallOptions options = builder.build();
 
 ### Description
 
-Getter for `audio` field.
+Getter for the `audio` field.
 
 ### Arguments
 
@@ -46,12 +46,14 @@ Getter for `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `audio` field.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `audio` field indicating whether
+  the call should include local audio.
 
 ### Example
 
 ```java
-boolean audio = ApplicationCallOptions.builder().audio(true).build().isAudio();
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().audio(false).build();
+boolean audio = applicationCallOptions.isAudio();
 ```
 
 \
@@ -62,7 +64,7 @@ boolean audio = ApplicationCallOptions.builder().audio(true).build().isAudio();
 
 ### Description
 
-Getter for `audioOptions` field.
+Getter for the `audioOptions` field.
 
 ### Arguments
 
@@ -70,13 +72,14 @@ Getter for `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - value of `audioOptions` field.
+- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
+  the audio.
 
 ### Example
 
 ```java
 ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
-        .audioOptions(AudioOptions.builder().build())
+        .audioOptions(AudioOptions.builder().lowDataMode(true).build())
         .build();
 AudioOptions audioOptions = applicationCallOptions.getAudioOptions();
 ```
@@ -89,7 +92,7 @@ AudioOptions audioOptions = applicationCallOptions.getAudioOptions();
 
 ### Description
 
-Getter for `video` field.
+Getter for the `video` field.
 
 ### Arguments
 
@@ -97,12 +100,14 @@ Getter for `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `video` field.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `video` field indicating whether
+  the call should include local video.
 
 ### Example
 
 ```java
-boolean video = ApplicationCallOptions.builder().video(true).build().isVideo();
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().video(true).build();
+boolean video = applicationCallOptions.isVideo();
 ```
 
 \
@@ -113,7 +118,7 @@ boolean video = ApplicationCallOptions.builder().video(true).build().isVideo();
 
 ### Description
 
-Getter for `videoOptions` field.
+Getter for the `videoOptions` field.
 
 ### Arguments
 
@@ -121,7 +126,8 @@ Getter for `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - value of `videoOptions` field.
+- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+  the local video.
 
 ### Example
 
@@ -149,11 +155,179 @@ Getter for `customData` field.
 ### Returns
 
 - [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
-  representing the additional custom information added to the call options
+  representing the additional custom information added to the call options.
 
 ### Example
 
 ```java
-ApplicationCallOptions options = ApplicationCallOptions.builder().customData(Map.of("username", "Alice")).build();
+ApplicationCallOptions options = ApplicationCallOptions.builder()
+        .customData(Map.of("username", "Alice"))
+        .build();
 Map<String, String> customData = options.getCustomData();
+```
+
+\
+\
+<a name="builder-class"></a>
+
+## `Builder`
+
+- [`Builder audio(boolean audio)`](#builder-audio)
+- [`Builder video(boolean video)`](#builder-video)
+- [`Builder audioOptions(AudioOptions audioOptions)`](#builder-audio-options)
+- [`Builder videoOptions(VideoOptions videoOptions)`](#builder-video-options)
+- [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`ApplicationCallOptions build()`](#builder-build)
+
+------------------------------------------------------------------------------------------------------------------------
+
+\
+\
+<a name="builder-audio"></a>
+
+## `audio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the local audio should be
+  enabled. Enabled by default.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().audio(false);
+```
+
+\
+\
+<a name="builder-video"></a>
+
+## `video(video)`
+
+### Description
+
+Setter for the `video` field.
+
+### Arguments
+
+- `video`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the video should be
+  enabled. Disabled by default.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().video(true);
+```
+
+\
+\
+<a name="builder-audio-options"></a>
+
+## `audioOptions(audioOptions)`
+
+### Description
+
+Setter for the `audioOptions` field.
+
+### Arguments
+
+- `audioOptions`: [`AudioOptions`](./AudioOptions) - Configuration used for the audio in the call.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+AudioOptions audioOptions = AudioOptions.builder().lowDataMode(true).build();
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().audioOptions(audioOptions);
+```
+
+\
+\
+<a name="builder-video-options"></a>
+
+## `videoOptions(videoOptions)`
+
+### Description
+
+Setter for the `videoOptions` field.
+
+### Arguments
+
+- `videoOptions`: [`VideoOptions`](./VideoOptions) - Configuration used for the local video in the call.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+VideoOptions videoOptions = VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build();
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().videoOptions(videoOptions);
+```
+
+\
+\
+<a name="builder-custom-data"></a>
+
+## `customData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Object containing
+  custom additional information. Empty by default. This object will be forwarded to the backend application.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+Map<String, String> customData = Map.of("username", "Alice");
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `ApplicationCallOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCallOptions`](./ApplicationCallOptions) - Instance of the `ApplicationCallOptions`.
+
+### Example
+
+```java
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+ApplicationCallOptions applicationCallOptions = applicationCallOptionsBuilder.build();
 ```

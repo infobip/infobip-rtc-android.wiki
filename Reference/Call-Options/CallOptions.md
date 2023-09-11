@@ -1,32 +1,6 @@
-- [`static CallOptions.Builder builder()`](#builder)
 - [`boolean isAudio()`](#is-audio)
 - [`AudioOptions getAudioOptions()`](#get-audio-options)
 - [`RecordingOptions getRecordingOptions()`](#get-recording-options)
-
-\
-\
-<a name="builder"></a>
-
-## `builder()`
-
-### Description
-
-Creates builder instance used to build a new instance of `CallOptions`.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`CallOptions.Builder`](./CallOptions) - instance of builder.
-
-### Example
-
-```java
-CallOptions.Builder builder = CallOptions.builder();
-CallOptions callOptions = builder.build();
-```
 
 \
 \
@@ -36,7 +10,7 @@ CallOptions callOptions = builder.build();
 
 ### Description
 
-Getter for `audio` field.
+Getter for the `audio` field.
 
 ### Arguments
 
@@ -44,12 +18,14 @@ Getter for `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - value of `audio` field.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `audio` field indicating whether
+  the call should include local audio.
 
 ### Example
 
 ```java
-boolean audio = CallOptions.builder().audio(true).build().isAudio();
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder().audio(false).build();
+boolean audio = phoneCallOptions.isAudio();
 ```
 
 \
@@ -60,7 +36,7 @@ boolean audio = CallOptions.builder().audio(true).build().isAudio();
 
 ### Description
 
-Getter for `audioOptions` field.
+Getter for the `audioOptions` field.
 
 ### Arguments
 
@@ -68,15 +44,16 @@ Getter for `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - value of `audioOptions` field.
+- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
+  the audio.
 
 ### Example
 
 ```java
-CallOptions callOptions = CallOptions.builder()
-        .audioOption(AudioOptions.builder().build())
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
+        .audioOptions(AudioOptions.builder().lowDataMode(true).build())
         .build();
-AudioOptions audioOptions = callOptions.getAudioOptions();
+AudioOptions audioOptions = phoneCallOptions.getAudioOptions();
 ```
 
 \
@@ -87,7 +64,7 @@ AudioOptions audioOptions = callOptions.getAudioOptions();
 
 ### Description
 
-Getter for `recordingOptions` field.
+Getter for the `recordingOptions` field.
 
 ### Arguments
 
@@ -95,13 +72,14 @@ Getter for `recordingOptions` field.
 
 ### Returns
 
-- [`RecordingOptions`](./RecordingOptions) - value of `recordingOptions` field.
+- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field representing the recording
+  configuration to be used for the call.
 
 ### Example
 
 ```java
-CallOptions callOptions = CallOptions.builder()
-        .recordingOptions(RecordingOptions.builder().recordingType(RecordingType.AUDIO_AND_VIDEO).build())
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
+        .recordingOptions(RecordingOptions.builder().recordingType(RecordingType.AUDIO).build())
         .build();
-RecordingOptions recordingOptions = callOptions.getRecordingOptions();
+RecordingOptions recordingOptions = phoneCallOptions.getRecordingOptions();
 ```

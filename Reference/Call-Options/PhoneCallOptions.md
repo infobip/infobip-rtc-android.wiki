@@ -1,7 +1,8 @@
 # `extends` [`CallOptions`](./CallOptions)
 
 - [`static PhoneCallOptions.Builder builder()`](#builder)
-- [`String from`](#from)
+- [`String getFrom()`](#from)
+- [`static class Builder`](#builder-class)
 
 \
 \
@@ -11,7 +12,7 @@
 
 ### Description
 
-Creates builder instance used to build a new instance of `PhoneCallOptions`.
+Creates a builder instance used to build a new instance of `PhoneCallOptions`.
 
 ### Arguments
 
@@ -19,21 +20,201 @@ Creates builder instance used to build a new instance of `PhoneCallOptions`.
 
 ### Returns
 
-- [`PhoneCallOptions.Builder`](./PhoneCallOptions) - instance of builder.
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
 
 ### Example
 
 ```java
-PhoneCallOptions.Builder builder = PhoneCallOptions.builder();
-PhoneCallOptions phoneCallOptions = builder.build();
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder();
 ```
 
 \
 \
-<a name="from"></a>
+<a name="get-from"></a>
 
 ## `getFrom()`
 
 ### Description
 
-Represents a phone number which will be displayed on the called device as the Caller ID.
+Getter for the `from` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `from` field indicating what phone
+  number should be used when making the call.
+
+### Example
+
+```java
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder().setFrom("33712345678").build();
+String from = phoneCallOptions.getFrom();
+```
+
+\
+\
+<a name="builder-class"></a>
+
+## `Builder`
+
+- [`Builder from(String from)`](#builder-from)
+- [`Builder audio(boolean audio)`](#builder-audio)
+- [`Builder audioOptions(AudioOptions audioOptions)`](#builder-audio-options)
+- [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
+- [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`PhoneCallOptions build()`](#builder-build)
+
+------------------------------------------------------------------------------------------------------------------------
+
+\
+\
+<a name="builder-from"></a>
+
+## `from(from)`
+
+### Description
+
+Setter for the `from` field.
+
+### Arguments
+
+- `from`: [`String`](https://developer.android.com/reference/java/lang/String) - Phone number used when making the call.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().from("33712345678");
+```
+
+\
+\
+<a name="builder-audio"></a>
+
+## `audio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the local audio should be
+  enabled. Enabled by default.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().audio(false);
+```
+
+\
+\
+<a name="builder-audio-options"></a>
+
+## `audioOptions(audioOptions)`
+
+### Description
+
+Setter for the `audioOptions` field.
+
+### Arguments
+
+- `audioOptions`: [`AudioOptions`](./AudioOptions) - Configuration used for the audio in the call.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+AudioOptions audioOptions = AudioOptions.builder().lowDataMode(true).build();
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().audioOptions(audioOptions);
+```
+
+\
+\
+<a name="builder-recording-options"></a>
+
+## `recordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Recording configuration to be used for the call.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```javascript
+RecordingOptions recordingOptions = RecordingOptions.Builder.recordingType(RecordingType.AUDIO).build();
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().recordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="builder-custom-data"></a>
+
+## `customData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Object containing
+  custom additional information related to the outgoing call. Empty by default.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+Map<String, String> customData = Map.of("username", "Alice");
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `PhoneCallOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PhoneCallOptions`](./PhoneCallOptions) - Instance of the `PhoneCallOptions`.
+
+### Example
+
+```java
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder();
+PhoneCallOptions phoneCallOptions = phoneCallOptionsBuilder.build();
+```

@@ -470,7 +470,7 @@ if (remoteScreenShare != null) {
 ### Description
 
 Change the local camera facing mode. No action will be performed if the current camera facing mode is the same as the
-requested one. Default is `front`.
+requested one. Default value is [`FRONT`](./CameraOrientation#front).
 
 ### Arguments
 

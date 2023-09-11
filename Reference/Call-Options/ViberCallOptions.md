@@ -1,6 +1,7 @@
 # `extends` [`CallOptions`](./CallOptions)
 
 - [`static ViberCallOptions.Builder builder()`](#builder)
+- [`static class Builder`](#builder-class)
 
 \
 \
@@ -10,7 +11,7 @@
 
 ### Description
 
-Creates builder instance used to build a new instance of `ViberCallOptions`.
+Creates a builder instance used to build a new instance of `ViberCallOptions`.
 
 ### Arguments
 
@@ -18,12 +19,150 @@ Creates builder instance used to build a new instance of `ViberCallOptions`.
 
 ### Returns
 
-- [`ViberCallOptions.Builder`](./ViberCallOptions) - instance of builder.
+- [`ViberCallOptions.Builder`](./ViberCallOptions#builder-class) - Instance of the builder.
 
 ### Example
 
 ```java
-ViberCallOptions.Builder builder = ViberCallOptions.builder();
-ViberCallOptions viberCallOptions = builder.build();
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder();
 ```
 
+\
+\
+<a name="builder-class"></a>
+
+## `Builder`
+
+- [`Builder audio(boolean audio)`](#builder-audio)
+- [`Builder audioOptions(AudioOptions audioOptions)`](#builder-audio-options)
+- [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
+- [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`ViberCallOptions build()`](#builder-build)
+
+------------------------------------------------------------------------------------------------------------------------
+
+\
+\
+<a name="builder-audio"></a>
+
+## `audio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the local audio should be
+  enabled. Enabled by default.
+
+### Returns
+
+- [`ViberCallOptions.Builder`](./ViberCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().audio(false);
+```
+
+\
+\
+<a name="builder-audio-options"></a>
+
+## `audioOptions(audioOptions)`
+
+### Description
+
+Setter for the `audioOptions` field.
+
+### Arguments
+
+- `audioOptions`: [`AudioOptions`](./AudioOptions) - Configuration used for the audio in the call.
+
+### Returns
+
+- [`ViberCallOptions.Builder`](./ViberCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+AudioOptions audioOptions = AudioOptions.builder().lowDataMode(true).build();
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().audioOptions(audioOptions);
+```
+
+\
+\
+<a name="builder-recording-options"></a>
+
+## `recordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`RecordingOptions`](./RecordingOptions) - Recording configuration to be used for the call.
+
+### Returns
+
+- [`ViberCallOptions.Builder`](./ViberCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```javascript
+RecordingOptions recordingOptions = RecordingOptions.Builder.recordingType(RecordingType.AUDIO).build();
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().recordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="builder-custom-data"></a>
+
+## `customData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Object containing
+  custom additional information related to the outgoing call. Empty by default.
+
+### Returns
+
+- [`ViberCallOptions.Builder`](./ViberCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+Map<String, String> customData = Map.of("username", "Alice");
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `ViberCallOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ViberCallOptions`](./ViberCallOptions) - Instance of the `ViberCallOptions`.
+
+### Example
+
+```java
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder();
+ViberCallOptions viberCallOptions = viberCallOptionsBuilder.build();
+```
