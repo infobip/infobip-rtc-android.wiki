@@ -20,6 +20,7 @@
 - [`void pauseIncomingVideo()`](#pause-incoming-video)
 - [`void resumeIncomingVideo()`](#resume-incoming-video)
 - [`void hangup()`](#hangup)
+- [`DataChannel dataChannel()`](#data-channel)
 
 \
 \
@@ -485,7 +486,7 @@ requested one. Default value is [`FRONT`](./CameraOrientation#front).
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.cameraOrientation(VideoOptions.CameraOrientation.BACK)
+webrtcCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
 ```
 
 \
@@ -590,5 +591,33 @@ Hangs up call.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.hangup()
+webrtcCall.hangup();
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Returns the instance of [`DataChannel`](./DataChannel) that should be used to send and receive data during the current
+call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel`](./DataChannel) - An instance of `DataChannel` specifically designed for handling actions on data
+  channel. `null` if data channel is not enabled in call options.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+DataChannel dataChannel = webrtcCall.dataChannel();
 ```

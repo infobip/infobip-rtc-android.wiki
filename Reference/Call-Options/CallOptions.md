@@ -1,6 +1,7 @@
 - [`boolean isAudio()`](#is-audio)
 - [`AudioOptions getAudioOptions()`](#get-audio-options)
 - [`RecordingOptions getRecordingOptions()`](#get-recording-options)
+- [`Map<String, String> getCustomData()`](#get-custom-data)
 
 \
 \
@@ -82,4 +83,30 @@ PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
         .recordingOptions(RecordingOptions.builder().recordingType(RecordingType.AUDIO).build())
         .build();
 RecordingOptions recordingOptions = phoneCallOptions.getRecordingOptions();
+```
+
+\
+\
+<a name="get-custom-data"></a>
+
+## `getCustomData()`
+
+### Description
+
+Getter for `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+  representing the additional custom information added to the call options.
+
+### Example
+
+```java
+CallOptions callOptions = CallOptions.builder().customData(Map.of("username", "Alice")).build();
+Map<String, String> customData = callOptions.getCustomData();
 ```

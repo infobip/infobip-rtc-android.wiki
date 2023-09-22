@@ -31,6 +31,7 @@
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 - [`void lowDataMode(boolean enabled)`](#low-data-mode)
+- [`DataChannel dataChannel()`](#data-channel)
 - [`void hangup()`](#hangup)
 
 \
@@ -904,10 +905,8 @@ ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 applicationCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
-        runOnUiThread(() -> {
-            NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
-            Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
-        });
+        NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+        Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
     }
 });
 ```
@@ -992,6 +991,34 @@ If `enabled` is set to `true`, audio quality will worsen, as data consumption wi
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 applicationCall.lowDataMode(true);
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Returns the instance of [`DataChannel`](./DataChannel) that should be used to send and receive data during the current
+call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel`](./DataChannel) - An instance of `DataChannel` specifically designed for handling actions on data
+  channel. `null` if data channel is not enabled in call options.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+DataChannel dataChannel = applicationCall.dataChannel();
 ```
 
 \

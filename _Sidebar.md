@@ -1,10 +1,11 @@
 ## Tutorials
 
 - Prerequisites
-  - [First-time setup](Setup)
-  - [Getting SDK](Getting-SDK)
-  - [Authentication](Authentication)
-  - [Permissions](Permissions)
+    - [First-time setup](Setup)
+    - [Getting SDK](Getting-SDK)
+    - [Authentication](Authentication)
+    - [Permissions](Permissions)
+    - [Getting-InfobipRTC-Client](Getting-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
@@ -61,6 +62,10 @@
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
 
+- [DataChannel](DataChannel)
+- [DataChannelEventListener](DataChannelEventListener)
+- [SendTextListener](SendTextListener)
+
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)
 - [CallHangupEvent](CallHangupEvent)
@@ -88,6 +93,8 @@
 - [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent)
 - [DialogJoinedEvent](DialogJoinedEvent)
 - [DialogLeftEvent](DialogLeftEvent)
+- [TextDeliveredEvent](TextDeliveredEvent)
+- [TextReceivedEvent](TextReceivedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

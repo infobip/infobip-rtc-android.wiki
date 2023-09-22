@@ -10,6 +10,7 @@ We have prepared few tutorials for you to get you started:
     - [Getting SDK](Getting-SDK)
     - [Authentication](Authentication)
     - [Permissions](Permissions)
+    - [Getting-InfobipRTC-Client](Getting-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
@@ -20,7 +21,7 @@ you need to start building awesome RTC-enabled apps.
 
 ---
 
-Following the major release of our new **RTC SDK 2.0**, we are deprecating the SDK 1.x releases. The SDK 1.x will be 
+Following the major release of our new **RTC SDK 2.0**, we are deprecating the SDK 1.x releases. The SDK 1.x will be
 **out of service on 31/10/2023**. To migrate from RTC SDK 1.x to 2.x, consult our migration guides:
 
 - [Migration overview](Migration-overview)
@@ -35,7 +36,7 @@ Reference documentation is also available:
 
 - [Call](Call)
 - [IncomingCall](IncomingCall)
-- [CallRequest](CallRequest) 
+- [CallRequest](CallRequest)
 - [CallOptions](CallOptions)
 - [CallEventListener](CallEventListener)
 
@@ -75,6 +76,10 @@ Reference documentation is also available:
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
 
+- [DataChannel](DataChannel)
+- [DataChannelEventListener](DataChannelEventListener)
+- [SendTextListener](SendTextListener)
+
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)
 - [CallHangupEvent](CallHangupEvent)
@@ -94,7 +99,7 @@ Reference documentation is also available:
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
-- [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent) 
+- [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent)
 - [ScreenShareAddedEvent](ScreenShareAddedEvent)
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
@@ -102,6 +107,8 @@ Reference documentation is also available:
 - [ParticipantScreenShareRemovedEvent](ParticipantScreenShareRemovedEvent)
 - [DialogJoinedEvent](DialogJoinedEvent)
 - [DialogLeftEvent](DialogLeftEvent)
+- [TextDeliveredEvent](TextDeliveredEvent)
+- [TextReceivedEvent](TextReceivedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

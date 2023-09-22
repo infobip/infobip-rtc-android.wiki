@@ -3,6 +3,7 @@
 - [`static WebrtcCallOptions.Builder builder()`](#builder)
 - [`boolean isVideo()`](#is-video)
 - [`VideoOptions getVideoOptions()`](#get-video-options)
+- [`boolean isDataChannel()`](#is-data-channel)
 - [`static class Builder`](#builder-class)
 
 \
@@ -71,7 +72,7 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
   the local video.
 
 ### Example
@@ -81,6 +82,32 @@ WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder()
         .videoOptions(VideoOptions.builder().cameraOrientation(VideoOptions.CameraOrientation.BACK).build())
         .build();
 VideoOptions videoOptions = webrtcCallOptions.getVideoOptions();
+```
+
+\
+\
+<a name="is-data-channel"></a>
+
+## `isDataChannel()`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `dataChannel` field indicating
+  whether the data channel should be created for this call.
+
+### Example
+
+```java
+WebrtcCallOptions webrtcCallOptions = WebrtcCallOptions.builder().dataChannel(true).build();
+boolean dataChannel = webrtcCallOptions.isDataChannel();
 ```
 
 \
@@ -95,6 +122,7 @@ VideoOptions videoOptions = webrtcCallOptions.getVideoOptions();
 - [`Builder videoOptions(VideoOptions videoOptions)`](#builder-video-options)
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
 - [`WebrtcCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -116,6 +144,7 @@ Setter for the `audio` field.
 
 ### Returns
 
+
 - [`WebrtcCallOptions.Builder`](./WebrtcCallOptions#builder-class) - Instance of the builder.
 
 ### Example
@@ -129,9 +158,6 @@ WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder()
 <a name="builder-video"></a>
 
 ## `video(video)`
-
-### Description
-
 Setter for the `video` field.
 
 ### Arguments
@@ -249,6 +275,31 @@ Setter for the `customData` field.
 ```java
 Map<String, String> customData = Map.of("username", "Alice");
 WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-data-channel"></a>
+
+## `dataChannel(dataChannel)`
+
+### Description
+
+Setter for the `dataChannel` field.
+
+### Arguments
+
+- `dataChannel`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the data channel
+  should be enabled. Disabled by default.
+
+### Returns
+
+- [`WebrtcCallOptions.Builder`](./WebrtcCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().dataChannel(true);
 ```
 
 \

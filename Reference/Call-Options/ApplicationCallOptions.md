@@ -4,6 +4,7 @@
 - [`boolean isVideo()`](#is-video)
 - [`VideoOptions getVideoOptions()`](#get-video-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
+- [`boolean isDataChannel()`](#is-data-channel)
 - [`static class Builder`](#builder-class)
 
 \
@@ -126,7 +127,7 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
   the local video.
 
 ### Example
@@ -146,7 +147,7 @@ VideoOptions videoOptions = applicationCallOptions.getVideoOptions();
 
 ### Description
 
-Getter for `customData` field.
+Getter for the `customData` field.
 
 ### Arguments
 
@@ -160,10 +161,34 @@ Getter for `customData` field.
 ### Example
 
 ```java
-ApplicationCallOptions options = ApplicationCallOptions.builder()
-        .customData(Map.of("username", "Alice"))
-        .build();
+ApplicationCallOptions options = ApplicationCallOptions.builder().customData(Map.of("username", "Alice")).build();
 Map<String, String> customData = options.getCustomData();
+```
+
+\
+\
+<a name="is-data-channel"></a>
+
+## `isDataChannel()`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `dataChannel` field indicating
+  whether the data channel should be created for this call.
+
+### Example
+
+```java
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().dataChannel(true).build();
+boolean dataChannel = applicationCallOptions.isDataChannel();
 ```
 
 \
@@ -177,6 +202,7 @@ Map<String, String> customData = options.getCustomData();
 - [`Builder audioOptions(AudioOptions audioOptions)`](#builder-audio-options)
 - [`Builder videoOptions(VideoOptions videoOptions)`](#builder-video-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
 - [`ApplicationCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -305,6 +331,31 @@ Setter for the `customData` field.
 ```java
 Map<String, String> customData = Map.of("username", "Alice");
 ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-data-channel"></a>
+
+## `dataChannel(dataChannel)`
+
+### Description
+
+Setter for the `dataChannel` field.
+
+### Arguments
+
+- `dataChannel`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the data channel
+  should be enabled. Disabled by default.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().dataChannel(true);
 ```
 
 \

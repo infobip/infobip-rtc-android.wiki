@@ -15,10 +15,8 @@ WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 webrtcCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
-        runOnUiThread(() -> {
-            NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
-            Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
-        });
+        NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+        Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
     }
 });
 ```

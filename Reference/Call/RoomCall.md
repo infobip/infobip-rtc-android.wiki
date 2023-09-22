@@ -29,6 +29,7 @@
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 - [`void lowDataMode(boolean enabled)`](#low-data-mode)
+- [`DataChannel dataChannel()`](#data-channel)
 - [`void leave()`](#leave)
 
 \
@@ -821,10 +822,8 @@ RoomCall roomCall = infobipRTC.getActiveRoomCall();
 roomCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
     @Override
     public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
-        runOnUiThread(() -> {
-            NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
-            Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
-        });
+        NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+        Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
     }
 });
 ```
@@ -913,6 +912,34 @@ roomCall.lowDataMode(true);
 
 \
 \
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Returns the instance of [`DataChannel`](./DataChannel) that should be used to send and receive data during the current
+call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel`](./DataChannel) - An instance of `DataChannel` specifically designed for handling actions on data
+  channel. `null` if data channel is not enabled in call options.
+
+### Example
+
+```java 
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+DataChannel dataChannel = roomCall.dataChannel();
+```
+
+\
+\
 <a name="leave"></a>
 
 ## `leave()`
@@ -939,4 +966,3 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 roomCall.leave();
 ```
-
