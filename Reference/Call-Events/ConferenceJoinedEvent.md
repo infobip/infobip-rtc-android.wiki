@@ -18,8 +18,8 @@ Returns the id of the joined conference.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the conference that was joined, for
-which this event has been received.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the conference that was
+  joined, for which this event has been received.
 
 \
 \
@@ -37,8 +37,8 @@ Returns the name of the conference that was joined.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name of the conference that has been
-joined, for which this event has been received.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name of the conference that has
+  been joined, for which this event has been received.
 
 \
 \
@@ -56,5 +56,5 @@ Returns the list of participants already inside of the conference
 
 ### Returns
 
-- [`List<Participant>`](./Participant) - Represents the list of participants already inside of the
-conference, for which this event has been received.
+- [`List<Participant>`](./Participant) - Represents the list of participants already inside of the conference, for which
+  this event has been received.

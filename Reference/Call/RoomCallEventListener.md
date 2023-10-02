@@ -19,6 +19,8 @@
 - [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
 - [`void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`](#on-participant-stopped-talking)
+- [`void onRoomRejoining(RoomRejoiningEvent roomRejoiningEvent)`](#on-room-rejoining)
+- [`void onRoomRejoined(RoomRejoinedEvent roomRejoinedEvent)`](#on-room-rejoined)
 
 \
 \
@@ -32,7 +34,8 @@ Method that is triggered when the user has joined the room
 
 ### Arguments
 
-- `roomJoinedEvent`: [`RoomJoinedEvent`](./RoomJoinedEvent) - Event instance which contains data about the room that has been joined. Contains data about the room id, name, and the participants already inside the room.
+- `roomJoinedEvent`: [`RoomJoinedEvent`](./RoomJoinedEvent) - Event instance which contains data about the room that has
+  been joined. Contains data about the room id, name, and the participants already inside the room.
 
 ### Returns
 
@@ -50,7 +53,8 @@ Method that is triggered when the user has left a room
 
 ### Arguments
 
-- `roomLeftEvent`: [`RoomLeftEvent`](./RoomLeftEvent) - Event instance which contains data about the manner in which the room has been left. Contains data about the error code that the room has been left with, be it no error or other.
+- `roomLeftEvent`: [`RoomLeftEvent`](./RoomLeftEvent) - Event instance which contains data about the manner in which the
+  room has been left. Contains data about the error code that the room has been left with, be it no error or other.
 
 ### Returns
 
@@ -68,8 +72,8 @@ Method that is triggered when a call has encountered an error which does not han
 
 ### Arguments
 
-- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
-   Contains data about the error code.
+- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error. Contains data
+  about the error code.
 
 ### Returns
 
@@ -87,7 +91,8 @@ Method that is triggered when camera video has been added locally on a call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local camera RTC video track.
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local
+  camera RTC video track.
 
 ### Returns
 
@@ -105,8 +110,8 @@ Method that is triggered when camera video has been updated (in any way changed)
 
 ### Arguments
 
-- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the updated local camera
-  RTC video track.
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the
+  updated local camera RTC video track.
 
 ### Returns
 
@@ -142,8 +147,8 @@ Method that is triggered when screen sharing has been started locally on a call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](.ScreenShareAddedEvent) - Event instance which contains the local screenshare
-  RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](.ScreenShareAddedEvent) - Event instance which contains the local
+  screenshare RTC video track.
 
 ### Returns
 
@@ -180,7 +185,8 @@ Method that is triggered when another participant is being added to the room.
 
 ### Arguments
 
-- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance which contains data about the participant that is currently trying to join the room.
+- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance which contains data
+  about the participant that is currently trying to join the room.
 
 ### Returns
 
@@ -198,7 +204,8 @@ Method that is triggered when another participant has been added to the room.
 
 ### Arguments
 
-- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance which contains data about the participant that has joined the room.
+- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance which contains data
+  about the participant that has joined the room.
 
 ### Returns
 
@@ -216,7 +223,8 @@ Method that is triggered when another participant has left the room.
 
 ### Arguments
 
-- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance which contains data about the participant that has left the room.
+- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance which contains data about
+  the participant that has left the room.
 
 ### Returns
 
@@ -234,8 +242,8 @@ Method that is triggered when another participant has added their camera video t
 
 ### Arguments
 
-- `participantCameraVideoAddedEvent`: [`ParticipantCameraVideoAddedEvent`](./ParticipantCameraVideoAddedEvent) -
-   Event instance which contains data about the added remote camera video and which specific participant added it.
+- `participantCameraVideoAddedEvent`: [`ParticipantCameraVideoAddedEvent`](./ParticipantCameraVideoAddedEvent) - Event
+  instance which contains data about the added remote camera video and which specific participant added it.
 
 ### Returns
 
@@ -254,7 +262,7 @@ Method that is triggered when another participant has removed their camera video
 ### Arguments
 
 - `participantCameraVideoRemovedEvent`: [`ParticipantCameraVideoRemovedEvent`](./ParticipantCameraVideoRemovedEvent) -
-   Event instance which contains data describing which participant removed their camera video.
+  Event instance which contains data describing which participant removed their camera video.
 
 ### Returns
 
@@ -272,14 +280,14 @@ Method that is triggered when another participant has shared their screen to the
 
 ### Arguments
 
-- `participantScreenShareAddedEvent`: [`ParticipantScreenShareAddedEvent`](./ParticipantScreenShareAddedEvent) -
-   Event instance which contains data about the added remote screenshare video and which specific participant added it.
+- `participantScreenShareAddedEvent`: [`ParticipantScreenShareAddedEvent`](./ParticipantScreenShareAddedEvent) - Event
+  instance which contains data about the added remote screenshare video and which specific participant added it.
 
 ### Returns
 
 - `N/A`
-\
-\
+  \
+  \
   <a name="on-participant-screen-share-removed"></a>
 
 ## `onParticipantScreenShareRemoved(participantScreenShareRemovedEvent)`
@@ -291,7 +299,7 @@ Method that is triggered when another participant has removed their shared scree
 ### Arguments
 
 - `participantScreenShareRemovedEvent`: [`ParticipantScreenShareRemovedEvent`](./ParticipantScreenShareRemovedEvent) -
-   Event instance which contains data describing which participant removed their screenshare video.
+  Event instance which contains data describing which participant removed their screenshare video.
 
 ### Returns
 
@@ -309,7 +317,8 @@ Method that is triggered when another participant has been muted in the room.
 
 ### Arguments
 
-- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance which contains data describing which participant has been muted.
+- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance which contains data
+  describing which participant has been muted.
 
 ### Returns
 
@@ -327,7 +336,8 @@ Method that is triggered when another participant has been unmuted in the room.
 
 ### Arguments
 
-- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance which contains data describing which participant has been unmuted.
+- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance which contains data
+  describing which participant has been unmuted.
 
 ### Returns
 
@@ -345,7 +355,8 @@ Method that is triggered when another participant has been deafened in the room.
 
 ### Arguments
 
-- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance which contains data describing which participant has been deafened.
+- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance which contains data
+  describing which participant has been deafened.
 
 ### Returns
 
@@ -363,7 +374,8 @@ Method that is triggered when another participant has been undeafened in the roo
 
 ### Arguments
 
-- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data describing which participant has been undeafened.
+- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data
+  describing which participant has been undeafened.
 
 ### Returns
 
@@ -381,7 +393,8 @@ Method that is triggered when another participant starts talking in the room.
 
 ### Arguments
 
-- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event instance which contains data which participant has started talking.
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event
+  instance which contains data which participant has started talking.
 
 ### Returns
 
@@ -399,7 +412,46 @@ Method that is triggered when another participant stops talking in the room.
 
 ### Arguments
 
-- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event instance which contains data which participant has stopped talking.
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event
+  instance which contains data which participant has stopped talking.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-room-rejoining"></a>
+
+## `onRoomRejoining(roomRejoiningEvent)`
+
+### Description
+
+Method that is triggered when the room call initiates rejoining process.
+
+### Arguments
+
+- `roomRejoiningEvent`: [`RoomRejoiningEvent`](./RoomRejoiningEvent) - Event instance which is used when the room call
+  initiates the rejoining process. Does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-room-rejoined"></a>
+
+## `onRoomRejoined(roomRejoinedEvent)`
+
+### Description
+
+Method that is triggered when the room call has been successfully rejoined.
+
+### Arguments
+
+- `roomRejoinedEvent`: [`RoomRejoinedEvent`](./RoomRejoinedEvent) - Event instance which contains data about the room
+  that has been rejoined. Contains data about the room id, name, and the participants already inside the room.
 
 ### Returns
 

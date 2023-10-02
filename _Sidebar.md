@@ -66,6 +66,7 @@
 - [DataChannelEventListener](DataChannelEventListener)
 - [SendTextListener](SendTextListener)
 
+- [CallEarlyMediaEvent](CallEarlyMediaEvent)
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)
 - [CallHangupEvent](CallHangupEvent)
@@ -75,6 +76,8 @@
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
+- [RoomRejoinedEvent](RoomRejoinedEvent)
+- [RoomRejoiningEvent](RoomRejoiningEvent)
 - [ParticipantJoiningEvent](ParticipantJoiningEvent)
 - [ParticipantJoinedEvent](ParticipantJoinedEvent)
 - [ParticipantLeftEvent](ParticipantLeftEvent)
@@ -125,6 +128,10 @@
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
+
+- [ReconnectHandler](ReconnectHandler)
+- [ReconnectedEvent](ReconnectedEvent)
+- [ReconnectingEvent](ReconnectingEvent)
 
 - [AudioDevice](AudioDevice)
 - [AudioDeviceType](AudioDeviceType)

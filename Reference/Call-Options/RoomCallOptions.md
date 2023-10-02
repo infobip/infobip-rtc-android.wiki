@@ -6,6 +6,7 @@
 - [`RecordingOptions getRecordingOptions()`](#get-recording-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
 - [`boolean isDataChannel()`](#is-data-channel)
+- [`boolean isAutoRejoin()`](#is-auto-rejoin)
 - [`static class Builder`](#builder-class)
 
 \
@@ -224,6 +225,32 @@ boolean dataChannel = roomCallOptions.isDataChannel();
 
 \
 \
+<a name="is-auto-rejoin"></a>
+
+## `isAutoRejoin()`
+
+### Description
+
+Getter for the `autoRejoin` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `autoRejoin` field indicating
+  whether the call should initiate rejoining process when the connection is lost.
+
+### Example
+
+```java
+RoomCallOptions roomCallOptions = RoomCallOptions.builder().autoRejoin(true).build();
+boolean autoRejoin = roomCallOptions.isAutoRejoin();
+```
+
+\
+\
 <a name="builder-class"></a>
 
 ## `Builder`
@@ -235,6 +262,7 @@ boolean dataChannel = roomCallOptions.isDataChannel();
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
+- [`Builder autoRejoin(boolean autoRejoin)`](#builder-auto-rejoin)
 - [`RoomCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -413,6 +441,31 @@ Setter for the `dataChannel` field.
 
 ```java
 RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().dataChannel(true);
+```
+
+\
+\
+<a name="builder-auto-rejoin"></a>
+
+## `autoRejoin(autoRejoin)`
+
+### Description
+
+Setter for the `autoRejoin` field.
+
+### Arguments
+
+- `autoRejoin`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the the room call
+  should initiate rejoining process when the connection is lost.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().autoRejoin(true);
 ```
 
 \

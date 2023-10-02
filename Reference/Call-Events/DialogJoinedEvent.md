@@ -17,8 +17,8 @@ Returns the id of the joined dialog.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the dialog that was joined, for
-  which this event has been received.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the dialog that was
+  joined, for which this event has been received.
 
 \
 \
@@ -36,4 +36,5 @@ Returns the remote participant of the dialog.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the remote participant of the dialog, for which this event has been received.
+- [`Participant`](./Participant) - Represents the remote participant of the dialog, for which this event has been
+  received.

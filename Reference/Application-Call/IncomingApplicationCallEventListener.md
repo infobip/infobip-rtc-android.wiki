@@ -12,7 +12,8 @@ Method executed once an incoming application call event is received.
 
 ### Arguments
 
-- `incomingApplicationCallEvent`: [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) - Instance of the `IncomingApplicationCallEvent`.
+- `incomingApplicationCallEvent`: [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) - Instance of
+  the `IncomingApplicationCallEvent`.
 
 ### Returns
 

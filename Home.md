@@ -80,6 +80,7 @@ Reference documentation is also available:
 - [DataChannelEventListener](DataChannelEventListener)
 - [SendTextListener](SendTextListener)
 
+- [CallEarlyMediaEvent](CallEarlyMediaEvent)
 - [CallRingingEvent](CallRingingEvent)
 - [CallEstablishedEvent](CallEstablishedEvent)
 - [CallHangupEvent](CallHangupEvent)
@@ -89,6 +90,8 @@ Reference documentation is also available:
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
+- [RoomRejoinedEvent](RoomRejoinedEvent)
+- [RoomRejoiningEvent](RoomRejoiningEvent)
 - [ParticipantJoiningEvent](ParticipantJoiningEvent)
 - [ParticipantJoinedEvent](ParticipantJoinedEvent)
 - [ParticipantLeftEvent](ParticipantLeftEvent)
@@ -139,6 +142,10 @@ Reference documentation is also available:
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
+
+- [ReconnectHandler](ReconnectHandler)
+- [ReconnectedEvent](ReconnectedEvent)
+- [ReconnectingEvent](ReconnectingEvent)
 
 - [AudioDevice](AudioDevice)
 - [AudioDeviceType](AudioDeviceType)

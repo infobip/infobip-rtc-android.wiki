@@ -32,6 +32,8 @@
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 - [`void lowDataMode(boolean enabled)`](#low-data-mode)
 - [`DataChannel dataChannel()`](#data-channel)
+- [`void setReconnectHandler(ReconnectHandler reconnectHandler)`](#set-reconnect-handler)
+- [`ReconnectHandler getReconnectHandler()`](#get-reconnect-handler)
 - [`void hangup()`](#hangup)
 
 \
@@ -102,7 +104,7 @@ Getter for the `customData` field
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` 
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData`.
 
 ### Example
 
@@ -312,7 +314,7 @@ Returns the list of participants currently connected with this application call.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-for (Participant participant : applicationCall.participants()) 
+for (Participant participant : applicationCall.participants()) {
     Log.d("WebRTC", String.format("Participant name: %s", participant.endpoint.displayIdentifier()));
 }
 ```
@@ -333,7 +335,8 @@ Returns a list of participant's camera videos and screen shares.
 
 ### Returns
 
-- [`Map<String, RemoteVideo>`](https://developer.android.com/reference/java/util/Map) - List of participant's camera videos and screen shares. Can be accessed by participant identifier.
+- [`Map<String, RemoteVideo>`](https://developer.android.com/reference/java/util/Map) - List of participant's camera
+  videos and screen shares. Can be accessed by participant identifier.
 
 \
 \
@@ -347,7 +350,8 @@ Toggles mute option.
 
 ### Arguments
 
-- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether call should be muted after action or not.
+- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Whether call should be muted
+  after action or not.
 
 ### Returns
 
@@ -389,7 +393,7 @@ Returns information whether audio is muted or not.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 String muted = applicationCall.muted() ? "muted" : "not muted";
-Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
+Toast.makeText(getApplicationContext(), "Audio is " + muted, Toast.LENGTH_LONG);
 ```
 
 \
@@ -528,8 +532,7 @@ Returns information whether the current application call has camera video or not
 ### Returns
 
 - [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Represents whether the application call has
-  camera video.
-  `true` if it does, otherwise `false`.
+  camera video. `true` if it does, otherwise `false`.
 
 ### Example
 
@@ -552,7 +555,7 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 
 ### Arguments
 
-- [`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
+- `screenCapturer`: [`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
 
 ### Returns
 
@@ -712,8 +715,8 @@ Configures event handler for application call events.
 
 ### Arguments
 
-- `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) -
-  Interface with event methods that should be implemented, method per application call event to be handled.
+- `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Interface with
+  event methods that should be implemented, method per application call event to be handled.
 
 ### Returns
 
@@ -729,17 +732,17 @@ applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
     public void onRinging(CallRingingEvent callRingingEvent) {
         Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
     }
-
+    
     @Override
     public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
         Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
     }
-
+    
     @Override
     public void onHangup(CallHangupEvent callHangupEvent) {
         Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
     }
-
+    
     @Override
     public void onError(ErrorEvent errorEvent) {
         Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
@@ -763,8 +766,8 @@ Returns event handler for application call events.
 
 ### Returns
 
-- [`ApplicationCallEventListener`](./ApplicationCallEventListener) -
-  Interface that should be implemented in order to handle application call events properly.
+- [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Interface that should be implemented in order to
+  handle application call events properly.
 
 ### Example
 
@@ -824,8 +827,7 @@ Get current camera orientation.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 String cameraOrientation = applicationCall.cameraOrientation().name();
-Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
-});
+Toast.makeText(getApplicationContext(),"Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
 ```
 
 \
@@ -883,6 +885,7 @@ applicationCall.resumeIncomingVideo();
 \
 \
 <a name="set-network-quality-event-listener"></a>
+
 ## `setNetworkQualityEventListener(networkQualityEventListener)`
 
 ### Description
@@ -891,7 +894,8 @@ Configures event handler for network quality events.
 
 ### Arguments
 
-- `networkQualityEventListener`: [`networkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to handle network quality events properly.
+- `networkQualityEventListener`: [`NetworkQualityEventListener`](./NetworkQualityEventListener) - Interface that should
+  be implemented in order to handle network quality events properly.
 
 ### Returns
 
@@ -974,12 +978,13 @@ AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
 ### Description
 
-Sets data consumption for audio calls based on the `enabled` argument.
-If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+Sets data consumption for audio calls based on the `enabled` argument. If `enabled` is set to `true`, audio quality will
+worsen, as data consumption will be lower.
 
 ### Arguments
 
-- [`enabled`](https://developer.android.com/reference/java/lang/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- [`enabled`](https://developer.android.com/reference/java/lang/Boolean) - boolean value which sets the data consumption
+  mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
 
 ### Returns
 
@@ -1019,6 +1024,72 @@ call.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 DataChannel dataChannel = applicationCall.dataChannel();
+```
+
+\
+\
+<a name="set-reconnect-handler"></a>
+
+## `setReconnectHandler(reconnectHandler)`
+
+### Description
+
+Setter for the `reconnectHandler` field. If you want to receive [`ReconnectingEvent`](./ReconnectingEvent) 
+and [`ReconnectedEvent`](./ReconnectedEvent), you **must** set the custom implementation of the 
+[`ReconnectHandler`](./ReconnectHandler).
+
+### Arguments
+
+- `reconnectHandler`: [`ReconnectHandler`](./ReconnectHandler) - Interface that should be implemented in order to enable
+  the reconnection of the call when the connection is lost.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setReconnectHandler(new ReconnectHandler() {
+    @Override
+    public ApplicationCallOptions prepareForReconnect(String reconnectingCallId, ApplicationCallOptions reconnectingCallOptions) {
+        Log.d("WebRTC", String.format("Preparing room call for reconnect, reconnecting call id is: %s", reconnectingCallId));
+
+        // Add any custom data that will help you handle the reconnect flow on your backend application
+        reconnectingCallOptions.getCustomData().put("reconnectingCallId", reconnectingCallId);
+        return reconnectingCallOptions;
+    }
+});
+```
+
+\
+\
+<a name="get-reconnect-handler"></a>
+
+## `getReconnectHandler()`
+
+### Description
+
+Returns the instance of [`ReconnectHandler`](./ReconnectHandler) that should be used to manage the reconnection of the
+current call when the connection is lost.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ReconnectHandler`](./ReconnectHandler) - An instance of `ReconnectHandler` specifically designed for handling the
+  process of reconnecting the call.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+ReconnectHandler reconnectHandler = applicationCall.getReconnectHandler();
 ```
 
 \

@@ -18,7 +18,8 @@ Returns the id of the joined room.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `id` field representing a unique room call identifier
+- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `id` field representing a unique
+  room call identifier
 
 \
 \
@@ -36,7 +37,8 @@ Returns the name of the room that was joined.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing a room name chosen by a room creator.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing a room
+  name chosen by a room creator.
 
 \
 \
@@ -46,7 +48,7 @@ Returns the name of the room that was joined.
 
 ### Description
 
-Returns the list of participants already inside of the room
+Returns the list of participants already present in the room call.
 
 ### Arguments
 
@@ -54,4 +56,5 @@ Returns the list of participants already inside of the room
 
 ### Returns
 
-- [`List<Participant>`](./Participant) - Value of the `participants` field representing a list of endpoints which joined the room.
+- [`List<Participant>`](./Participant) - Value of the `participants` field representing a list of participants
+  already present in the joined room call.
