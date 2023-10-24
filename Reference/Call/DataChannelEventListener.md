@@ -1,5 +1,6 @@
 - [`void onTextDelivered(TextDeliveredEvent textDeliveredEvent)`](#on-text-delivered-event)
 - [`void onTextReceived(TextReceivedEvent textReceivedEvent)`](#on-text-received-event)
+- [`void onBroadcastTextReceived(BroadcastTextReceivedEvent broadcastTextReceivedEvent)`](#on-broadcast-text-received-event)
 
 \
 \
@@ -65,6 +66,39 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
         } else {
             Log.d("WebRTC", String.format("Received text from %s: %s", textReceivedEvent.getFrom().identifier(), textReceivedEvent.getText()));
         }
+    }
+});
+```
+
+\
+\
+<a name="on-broadcast-text-received-event"></a>
+
+## `onBroadcastTextReceived(broadcastTextReceivedEvent)`
+
+### Description
+
+Method triggered when a broadcast has been received. A broadcast is a message that is
+sent to all conference or dialog participants with an open [`DataChannel`](./DataChannel) by invoking
+Calls API methods for [conferences](https://www.infobip.com/docs/voice-and-video/calls/conference-calls/conference-broadcast-webrtc-text)
+and [dialogs](https://www.infobip.com/docs/voice-and-video/calls/dialog-calls/dialog-broadcast-webrtc-text) respectively.
+
+### Arguments
+
+- `broadcastTextReceivedEvent`: [`BroadcastTextReceivedEvent`](./BroadcastTextReceivedEvent) - Event instance containing additional information
+  about the received broadcasted text.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventListener() {
+    @Override
+    public void onBroadcastTextReceived(BroadcastTextReceivedEvent broadcastTextReceivedEvent) {
+        Log.d("WebRTC", String.format("Received broadcasted text: %s", broadcastTextReceivedEvent.getText()));
     }
 });
 ```

@@ -112,6 +112,7 @@ Reference documentation is also available:
 - [DialogLeftEvent](DialogLeftEvent)
 - [TextDeliveredEvent](TextDeliveredEvent)
 - [TextReceivedEvent](TextReceivedEvent)
+- [BroadcastTextReceivedEvent](BroadcastTextReceivedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

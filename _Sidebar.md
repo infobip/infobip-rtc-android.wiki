@@ -98,6 +98,7 @@
 - [DialogLeftEvent](DialogLeftEvent)
 - [TextDeliveredEvent](TextDeliveredEvent)
 - [TextReceivedEvent](TextReceivedEvent)
+- [BroadcastTextReceivedEvent](BroadcastTextReceivedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
