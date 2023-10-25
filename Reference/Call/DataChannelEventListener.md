@@ -80,8 +80,8 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
 
 Method triggered when a broadcast has been received. A broadcast is a message that is
 sent to all conference or dialog participants with an open [`DataChannel`](./DataChannel) by invoking
-Calls API methods for [conferences](https://www.infobip.com/docs/voice-and-video/calls/conference-calls/conference-broadcast-webrtc-text)
-and [dialogs](https://www.infobip.com/docs/voice-and-video/calls/dialog-calls/dialog-broadcast-webrtc-text) respectively.
+Calls API methods for [conferences](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-broadcast-webrtc-text)
+and [dialogs](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-broadcast-webrtc-text) respectively.
 
 ### Arguments
 
