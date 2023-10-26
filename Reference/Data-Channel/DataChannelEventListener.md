@@ -14,8 +14,8 @@ Method that is triggered when the previously sent text has been (un)successfully
 
 ### Arguments
 
-- `textDeliveredEvent`: [`TextDeliveredEvent`](./TextDeliveredEvent) - Event instance containing
-  additional information about the delivered text.
+- `textDeliveredEvent`: [`TextDeliveredEvent`](./TextDeliveredEvent) - Event instance containing additional information
+  about the delivered text.
 
 ### Returns
 

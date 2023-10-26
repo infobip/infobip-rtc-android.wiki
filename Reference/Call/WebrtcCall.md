@@ -19,6 +19,8 @@
 - [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
 - [`void pauseIncomingVideo()`](#pause-incoming-video)
 - [`void resumeIncomingVideo()`](#resume-incoming-video)
+- [`void setRemoteNetworkQualityEventListener(RemoteNetworkQualityEventListener remoteNetworkQualityEventListener)`](set-remote-network-quality-event-listener)
+- [`RemoteNetworkQualityEventListener getRemoteNetworkQualityEventListener()`](get-remote-network-quality-event-listener)
 - [`void hangup()`](#hangup)
 - [`DataChannel dataChannel()`](#data-channel)
 
@@ -566,6 +568,66 @@ Resumes incoming video media.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 webrtcCall.resumeIncomingVideo();
+```
+
+\
+\
+<a name="set-remote-network-quality-event-listener"></a>
+
+## `setRemoteNetworkQualityEventListener(remoteNetworkQualityEventListener)`
+
+### Description
+
+Configures event handler for remote participant's network quality events.
+
+### Arguments
+
+- `remoteNetworkQualityEventListener`: [`RemoteNetworkQualityEventListener`](./RemoteNetworkQualityEventListener) -
+  Interface that should be implemented in order to handle remote participant's network quality events properly.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.setRemoteNetworkQualityEventListener(new RemoteNetworkQualityEventListener() {
+    @Override
+    public void onRemoteNetworkQualityChanged(RemoteNetworkQualityChangedEvent remoteNetworkQualityChangedEvent) {
+        NetworkQuality networkQuality = remoteNetworkQualityChangedEvent.getNetworkQuality();
+        Log.d("WebRTC",String.format("Remote participant's network quality changed to %s (value %s)", networkQuality, networkQuality.getScore()));
+    }
+});
+```
+
+\
+\
+<a name="get-remote-network-quality-event-listener"></a>
+
+## `getRemoteNetworkQualityEventListener()`
+
+### Description
+
+Returns event handler for remote participant's network quality events.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RemoteNetworkQualityEventListener`](./RemoteNetworkQualityEventListener) - An interface that should be implemented
+  in order to handle remote participant's network quality events properly.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+RemoteNetworkQualityEventListener remoteNetworkQualityEventListener = webrtcCall.getRemoteNetworkQualityEventListener();
 ```
 
 \

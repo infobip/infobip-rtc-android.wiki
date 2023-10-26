@@ -140,9 +140,13 @@ Reference documentation is also available:
 - [Status](Status)
 - [VideoRemovalReason](VideoRemovalReason)
 
-- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
 - [NetworkQuality](NetworkQuality)
+- [NetworkQualityChangedEvent](NetworkQualityChangedEvent)
+- [ParticipantNetworkQualityChangedEvent](ParticipantNetworkQualityChangedEvent)
+- [RemoteNetworkQualityChangedEvent](RemoteNetworkQualityChangedEvent)
 - [NetworkQualityEventListener](NetworkQualityEventListener)
+- [ParticipantNetworkQualityEventListener](ParticipantNetworkQualityEventListener)
+- [RemoteNetworkQualityEventListener](RemoteNetworkQualityEventListener)
 
 - [ReconnectHandler](ReconnectHandler)
 - [ReconnectedEvent](ReconnectedEvent)

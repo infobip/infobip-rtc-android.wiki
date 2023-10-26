@@ -29,6 +29,8 @@
 - [`void resumeIncomingVideo()`](#resume-incoming-video)
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
+- [`void setParticipantNetworkQualityEventListener(ParticipantNetworkQualityEventListener participantNetworkQualityEventListener)`](set-participant-network-quality-event-listener)
+- [`ParticipantNetworkQualityEventListener getParticipantNetworkQualityEventListener()`](get-participant-network-quality-event-listener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 - [`void lowDataMode(boolean enabled)`](#low-data-mode)
 - [`DataChannel dataChannel()`](#data-channel)
@@ -890,12 +892,12 @@ applicationCall.resumeIncomingVideo();
 
 ### Description
 
-Configures event handler for network quality events.
+Configures event handler for local network quality events.
 
 ### Arguments
 
 - `networkQualityEventListener`: [`NetworkQualityEventListener`](./NetworkQualityEventListener) - Interface that should
-  be implemented in order to handle network quality events properly.
+  be implemented in order to handle local network quality events properly.
 
 ### Returns
 
@@ -923,7 +925,7 @@ applicationCall.setNetworkQualityEventListener(new NetworkQualityEventListener()
 
 ### Description
 
-Returns event handler for network quality events.
+Returns event handler for local network quality events.
 
 ### Arguments
 
@@ -932,7 +934,7 @@ Returns event handler for network quality events.
 ### Returns
 
 - [`NetworkQualityEventListener`](./NetworkQualityEventListener) - An interface that should be implemented in order to
-  handle network quality events properly.
+  handle local network quality events properly.
 
 ### Example
 
@@ -940,6 +942,67 @@ Returns event handler for network quality events.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 NetworkQualityEventListner networkQualityEventListner = applicationCall.getNetworkQualityEventListener();
+```
+
+\
+\
+<a name="set-participant-network-quality-event-listener"></a>
+
+## `setParticipantNetworkQualityEventListener(participantNetworkQualityEventListener)`
+
+### Description
+
+Configures event handler for other participant's network quality events.
+
+### Arguments
+
+- `participantNetworkQualityEventListener`: [`ParticipantNetworkQualityEventListener`](./ParticipantNetworkQualityEventListener) -
+  Interface that should be implemented in order to handle other participant's network quality events properly.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setParticipantNetworkQualityEventListener(new ParticipantNetworkQualityEventListener() {
+    @Override
+    public void onParticipantNetworkQualityChanged(ParticipantNetworkQualityChangedEvent participantNetworkQualityChangedEvent) {
+        Participant participant = participantNetworkQualityChangedEvent.getParticipant();
+        NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
+        Log.d("WebRTC",String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
+    }
+});
+```
+
+\
+\
+<a name="get-participant-network-quality-event-listener"></a>
+
+## `getParticipantNetworkQualityEventListener()`
+
+### Description
+
+Returns event handler for other participant's network quality events.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ParticipantNetworkQualityEventListener`](./ParticipantNetworkQualityEventListener) - An interface that should be
+  implemented in order to handle other participant's network quality events properly.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = applicationCall.getParticipantNetworkQualityEventListener();
 ```
 
 \
