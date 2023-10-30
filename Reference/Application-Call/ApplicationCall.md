@@ -32,7 +32,7 @@
 - [`void setParticipantNetworkQualityEventListener(ParticipantNetworkQualityEventListener participantNetworkQualityEventListener)`](set-participant-network-quality-event-listener)
 - [`ParticipantNetworkQualityEventListener getParticipantNetworkQualityEventListener()`](get-participant-network-quality-event-listener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
-- [`void lowDataMode(boolean enabled)`](#low-data-mode)
+- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#audio-quality-mode)
 - [`DataChannel dataChannel()`](#data-channel)
 - [`void setReconnectHandler(ReconnectHandler reconnectHandler)`](#set-reconnect-handler)
 - [`ReconnectHandler getReconnectHandler()`](#get-reconnect-handler)
@@ -1035,19 +1035,18 @@ AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
 \
 \
-<a name="low-data-mode"></a>
+<a name="audio-quality-mode"></a>
 
-## `lowDataMode(enabled)`
+## `audioQualityMode(audioQualityMode)`
 
 ### Description
 
-Sets data consumption for audio calls based on the `enabled` argument. If `enabled` is set to `true`, audio quality will
-worsen, as data consumption will be lower.
+Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- [`enabled`](https://developer.android.com/reference/java/lang/Boolean) - boolean value which sets the data consumption
-  mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio 
+  quality mode.
 
 ### Returns
 
@@ -1058,7 +1057,7 @@ worsen, as data consumption will be lower.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.lowDataMode(true);
+applicationCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
 ```
 
 \

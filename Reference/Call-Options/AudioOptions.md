@@ -1,5 +1,5 @@
 - [`static AudioOptions.Builder builder()`](#builder)
-- [`boolean isLowDataMode()`](#is-low-data-mode)
+- [`AudioQualityMode getAudioQualityMode()`](#get-audio-quality-mode)
 - [`static class Builder`](#builder-class)
 
 \
@@ -28,13 +28,13 @@ AudioOptions.Builder builder = AudioOptions.builder();
 
 \
 \
-<a name="is-low-data-mode"></a>
+<a name="get-audio-quality-mode"></a>
 
-## `isLowDataMode()`
+## `getAudioQualityMode()`
 
 ### Description
 
-Getter for the `lowDataMode` field.
+Getter for the `audioQualityMode` field.
 
 ### Arguments
 
@@ -42,15 +42,14 @@ Getter for the `lowDataMode` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `lowDataMode` field indicating  
-  whether low data consumption mode for audio is enabled. When enabled, it results in lower audio quality due to reduced 
-  data consumption.
+- [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value of the `audioQualityMode` field representing how
+  data consumption affects audio quality
 
 ### Example
 
 ```java
-AudioOptions audioOptions = AudioOptions.builder().lowDataMode(true).build();
-boolean isLowDataModeEnabled = audioOptions.isLowDataMode();
+AudioOptions audioOptions = AudioOptions.builder().audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA).build();
+AudioOptions.AudioQualityMode audioQualityMode = audioOptions.getAudioQualityMode();
 ```
 
 \
@@ -59,25 +58,25 @@ boolean isLowDataModeEnabled = audioOptions.isLowDataMode();
 
 ## `Builder`
 
-- [`Builder lowDataMode(boolean lowDataMode)`](#builder-low-data-mode)
+- [`Builder audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#builder-audio-quality-mode)
 - [`AudioOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
 
 \
 \
-<a name="builder-low-data-mode"></a>
+<a name="builder-audio-quality-mode"></a>
 
-## `lowDataMode(lowDataMode)`
+## `audioQualityMode(audioQualityMode)`
 
 ### Description
 
-Setter for the `lowDataMode` field.
+Setter for the `audioQualityMode` field.
 
 ### Arguments
 
-- `lowDataMode`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if low data consumption 
-  mode is enabled. Disabled by default.
+- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Audio quality mode. 
+  [`AudioQualityMode.AUTO`](./AudioQualityMode#auto) by default.
 
 ### Returns
 
@@ -86,7 +85,7 @@ Setter for the `lowDataMode` field.
 ### Example
 
 ```java
-AudioOptions.Builder audioOptionsBuilder = AudioOptions.builder().lowDataMode(true);
+AudioOptions.Builder audioOptionsBuilder = AudioOptions.builder().audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
 ```
 
 \
