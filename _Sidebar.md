@@ -10,6 +10,7 @@
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
 - [Audio device manager](Audio-Device-Manager)
+- [Getting FCM details](Getting-FCM-Details)
 
 ## Migration guides
 
