@@ -146,5 +146,12 @@
 - [AvailableAudioDevicesChangedEvent](AvailableAudioDevicesChangedEvent)
 - [AudioDeviceEventListener](AudioDeviceEventListener)
 
-- [IllegalStatusException](IllegalStatusException)
 - [MissingPermissionsException](MissingPermissionsException)
+- [IllegalStatusException](IllegalStatusException)
+- [CallInProgressException](CallInProgressException)
+- [InvalidCustomDataException](InvalidCustomDataException)
+- [InvalidDestinationException](InvalidDestinationException)
+- [NoInternetConnectionException](NoInternetConnectionException)
+- [InvalidTokenException](InvalidTokenException)
+- [ExpiredTokenException](ExpiredTokenException)
+- [TokenNotProvidedException](TokenNotProvidedException)
