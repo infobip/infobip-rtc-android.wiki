@@ -154,4 +154,3 @@
 - [NoInternetConnectionException](NoInternetConnectionException)
 - [InvalidTokenException](InvalidTokenException)
 - [ExpiredTokenException](ExpiredTokenException)
-- [TokenNotProvidedException](TokenNotProvidedException)

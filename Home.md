@@ -168,4 +168,3 @@ Reference documentation is also available:
 - [NoInternetConnectionException](NoInternetConnectionException)
 - [InvalidTokenException](InvalidTokenException)
 - [ExpiredTokenException](ExpiredTokenException)
-- [TokenNotProvidedException](TokenNotProvidedException)

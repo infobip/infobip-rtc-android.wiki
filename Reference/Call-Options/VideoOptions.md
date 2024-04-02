@@ -1,6 +1,8 @@
 - [`static VideoOptions.Builder builder()`](#builder)
 - [`VideoOptions.CameraOrientation getCameraOrientation()`](#get-camera-orientation)
 - [`VideoOptions.VideoMode getVideoMode()`](#get-video-mode)
+- [`int getCameraVideoFrameRate()`](#get-camera-video-frame-rate)
+- [`int getScreenShareFrameRate()`](#get-screen-share-frame-rate)
 - [`static class Builder`](#builder-class)
 
 \
@@ -85,6 +87,62 @@ VideoOptions.VideoMode videoMode = videoOptions.getVideoMode();
 
 \
 \
+<a name="get-camera-video-frame-rate"></a>
+
+## `getCameraVideoFrameRate()`
+
+### Description
+
+Getter for the `cameraVideoFrameRate` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `cameraVideoFrameRate` field
+  representing frame rate of the camera video. The value ranges from 1 to 30 frames per second (fps).
+
+### Example
+
+```java
+VideoOptions videoOptions = VideoOptions.builder()
+        .cameraVideoFrameRate(15)
+        .build();
+int cameraVideoFrameRate = videoOptions.getCameraVideoFrameRate();
+```
+
+\
+\
+<a name="get-screen-share-frame-rate"></a>
+
+## `getScreenShareFrameRate()`
+
+### Description
+
+Getter for the `screenShareFrameRate` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `screenShareFrameRate` field
+  representing frame rate of the screen share video. The value ranges from 1 to 30 frames per second (fps).
+
+### Example
+
+```java
+VideoOptions videoOptions = VideoOptions.builder()
+        .screenShareFrameRate(10)
+        .build();
+int screenShareFrameRate = videoOptions.getScreenShareFrameRate();
+```
+
+\
+\
 <a name="builder-class"></a>
 
 ## `Builder`
@@ -143,6 +201,56 @@ Setter for the `videoMode` field.
 
 ```java
 VideoOptions.Builder videoOptionsBuilder = VideoOptions.builder().videoMode(VideoMode.PRESENTATION);
+```
+
+\
+\
+<a name="builder-camera-video-frame-rate"></a>
+
+## `cameraVideoFrameRate(cameraVideoFrameRate)`
+
+### Description
+
+Setter for the `cameraVideoFrameRate` field.
+
+### Arguments
+
+- `cameraVideoFrameRate`: [`int`](https://developer.android.com/reference/java/lang/Integer) - Frame rate of the camera
+  video. `24` frames per second (fps) by default.
+
+### Returns
+
+- [`VideoOptions.Builder`](./VideoOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+VideoOptions.Builder videoOptionsBuilder = VideoOptions.builder().cameraVideoFrameRate(15);
+```
+
+\
+\
+<a name="builder-screen-share-frame-rate"></a>
+
+## `screenShareFrameRate(screenShareFrameRate)`
+
+### Description
+
+Setter for the `screenShareFrameRate` field.
+
+### Arguments
+
+- `screenShareFrameRate`: [`int`](https://developer.android.com/reference/java/lang/Integer) - Frame rate of the screen
+  share video. `8` frames per second (fps) by default.
+
+### Returns
+
+- [`VideoOptions.Builder`](./VideoOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+VideoOptions.Builder videoOptionsBuilder = VideoOptions.builder().screenShareFrameRate(10);
 ```
 
 \
