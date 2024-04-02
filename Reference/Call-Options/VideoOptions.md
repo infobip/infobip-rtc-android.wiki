@@ -149,6 +149,8 @@ int screenShareFrameRate = videoOptions.getScreenShareFrameRate();
 
 - [`Builder cameraOrientation(CameraOrientation cameraOrientation)`](#builder-camera-orientation)
 - [`Builder videoMode(VideoMode videoMode)`](#builder-video-mode)
+- [`Builder cameraVideoFrameRate(int cameraVideoFrameRate)`](#builder-camera-video-frame-rate)
+- [`Builder screenShareFrameRate(int screenShareFrameRate)`](#builder-screen-share-frame-rate)
 - [`VideoOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
