@@ -21,8 +21,9 @@ Creates a new instance of `CallApplicationRequest`.
 - `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
    the `android.content.Context` class.
 - `applicationId`: [`String`](https://developer.android.com/reference/java/lang/String) -
-   Represents the application ID of your backend application that's set up earlier through the Calls API, or the applicationId
-   corresponding to the value of chosen [`InfobipApplication`](./InfobipApplication).
+  Represents either the [`Calls Configuration ID`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations)
+  configured for your backend application, or the application ID corresponding to the value of the selected 
+  [`InfobipApplication`](./InfobipApplication).
 - `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) -
    Interface with event methods that should be implemented, method per application call event to be handled.
 
