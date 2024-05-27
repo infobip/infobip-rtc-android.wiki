@@ -21,8 +21,11 @@
 - [`void resumeIncomingVideo()`](#resume-incoming-video)
 - [`void setRemoteNetworkQualityEventListener(RemoteNetworkQualityEventListener remoteNetworkQualityEventListener)`](set-remote-network-quality-event-listener)
 - [`RemoteNetworkQualityEventListener getRemoteNetworkQualityEventListener()`](get-remote-network-quality-event-listener)
-- [`void hangup()`](#hangup)
 - [`DataChannel dataChannel()`](#data-channel)
+- [`VideoFilter getVideoFilter()`](#get-video-filter)
+- [`void setVideoFilter(VideoFilter videoFilter)`](#set-video-filter)
+- [`void clearVideoFilter()`](#clear-video-filter)
+- [`void hangup()`](#hangup)
 
 \
 \
@@ -632,32 +635,6 @@ RemoteNetworkQualityEventListener remoteNetworkQualityEventListener = webrtcCall
 
 \
 \
-<a name="hangup"></a>
-
-## `hangup()`
-
-### Description
-
-Hangs up call.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- `N/A`
-
-### Example
-
-```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.hangup();
-```
-
-\
-\
 <a name="data-channel"></a>
 
 ## `dataChannel()`
@@ -682,4 +659,115 @@ call.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
 DataChannel dataChannel = webrtcCall.dataChannel();
+```
+
+\
+\
+<a name="get-video-filter"></a>
+
+## `getVideoFilter()`
+
+### Description
+
+This method returns the instance of [`VideoFilter`](./VideoFilter) currently in use.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Example
+
+```java
+// Retrieve the active webrtc call and get the video filter
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+VideoFilter videoFilter = webrtcCall.getVideoFilter();
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `setVideoFilter(videoFilter)`
+
+### Description
+
+This method sets the video filter to be used during the video call. Passing `null` will remove and release any already
+existing video filter.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+// Create a video filter
+VideoFilter videoFilter = createVideoFilter();
+
+// Set the video filter for the active webrtc call
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.setVideoFilter(videoFilter);
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+This convenience method removes the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+// Clear the video filter for the active webrtc call
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.clearVideoFilter();
+```
+
+\
+\
+<a name="hangup"></a>
+
+## `hangup()`
+
+### Description
+
+Hangs up call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+webrtcCall.hangup();
 ```

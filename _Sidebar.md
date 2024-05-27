@@ -2,11 +2,12 @@
 
 - Prerequisites
     - [First-time setup](Setup)
-    - [Getting SDK](Getting-SDK)
+    - [Getting the SDK](Getting-the-SDK)
     - [Authentication](Authentication)
     - [Permissions](Permissions)
     - [Getting-InfobipRTC-Client](Getting-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
+- [Local video filters](Local-video-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Network quality events](Network-Quality-Events)
 - [Audio device manager](Audio-Device-Manager)
@@ -55,9 +56,13 @@
 - [ApplicationCallEventListener](ApplicationCallEventListener)
 - [IncomingApplicationCallEventListener](IncomingApplicationCallEventListener)
 
-- [AudioOptions](AudioOptions)
 - [VideoOptions](VideoOptions)
+- [VideoFilter](VideoFilter)
+- [RTCVideoFilter](RTCVideoFilter)
+- [RTCCapturerObserver](RTCCapturerObserver)
 - [VideoMode](VideoMode)
+
+- [AudioOptions](AudioOptions)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)

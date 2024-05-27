@@ -111,7 +111,7 @@ Setter for the `recordingOptions` field.
 
 ### Example
 
-```javascript
+```java
 RecordingOptions recordingOptions = RecordingOptions.Builder.recordingType(RecordingType.AUDIO).build();
 ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().recordingOptions(recordingOptions);
 ```

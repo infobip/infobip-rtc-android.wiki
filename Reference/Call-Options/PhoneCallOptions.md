@@ -163,7 +163,7 @@ Setter for the `recordingOptions` field.
 
 ### Example
 
-```javascript
+```java
 RecordingOptions recordingOptions = RecordingOptions.Builder.recordingType(RecordingType.AUDIO).build();
 PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().recordingOptions(recordingOptions);
 ```

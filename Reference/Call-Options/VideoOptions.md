@@ -1,6 +1,7 @@
 - [`static VideoOptions.Builder builder()`](#builder)
 - [`VideoOptions.CameraOrientation getCameraOrientation()`](#get-camera-orientation)
 - [`VideoOptions.VideoMode getVideoMode()`](#get-video-mode)
+- [`VideoFilter getVideoFilter()`](#get-video-filter)
 - [`int getCameraVideoFrameRate()`](#get-camera-video-frame-rate)
 - [`int getScreenShareFrameRate()`](#get-screen-share-frame-rate)
 - [`static class Builder`](#builder-class)
@@ -87,6 +88,37 @@ VideoOptions.VideoMode videoMode = videoOptions.getVideoMode();
 
 \
 \
+<a name="get-video-filter"></a>
+
+## `getVideoFilter()`
+
+### Description
+
+Getter for the `videoFilter` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter`](./VideoFilter) - The value of the `videoFilter` field, which represents the video filter to be applied
+  on the camera video stream.
+
+### Example
+
+```java
+// Create a VideoOptions object with a video filter
+VideoOptions videoOptions = VideoOptions.builder()
+        .videoFilter(createVideoFilter())
+        .build();
+
+// Get the video filter from the VideoOptions object
+VideoFilter videoFilter = videoOptions.getVideoFilter();
+```
+
+\
+\
 <a name="get-camera-video-frame-rate"></a>
 
 ## `getCameraVideoFrameRate()`
@@ -149,6 +181,7 @@ int screenShareFrameRate = videoOptions.getScreenShareFrameRate();
 
 - [`Builder cameraOrientation(CameraOrientation cameraOrientation)`](#builder-camera-orientation)
 - [`Builder videoMode(VideoMode videoMode)`](#builder-video-mode)
+- [`Builder videoFilter(VideoFilter videoFilter)`](#builder-video-filter)
 - [`Builder cameraVideoFrameRate(int cameraVideoFrameRate)`](#builder-camera-video-frame-rate)
 - [`Builder screenShareFrameRate(int screenShareFrameRate)`](#builder-screen-share-frame-rate)
 - [`VideoOptions build()`](#builder-build)
@@ -203,6 +236,32 @@ Setter for the `videoMode` field.
 
 ```java
 VideoOptions.Builder videoOptionsBuilder = VideoOptions.builder().videoMode(VideoMode.PRESENTATION);
+```
+
+\
+\
+<a name="builder-video-filter"></a>
+
+## `videoFilter(videoFilter)`
+
+### Description
+
+Setter for the `videoFilter` field.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter`](./VideoFilter) - The object that represents the video filter to be applied on the
+  camera video stream. Default value is `null`.
+
+### Returns
+
+- [`VideoOptions.Builder`](./VideoOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+// Create a VideoOptions.Builder object and set the video filter
+VideoOptions.Builder videoOptionsBuilder = VideoOptions.builder().videoFilter(createVideoFilter());
 ```
 
 \

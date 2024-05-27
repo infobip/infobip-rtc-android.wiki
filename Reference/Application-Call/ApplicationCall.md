@@ -36,6 +36,9 @@
 - [`DataChannel dataChannel()`](#data-channel)
 - [`void setReconnectHandler(ReconnectHandler reconnectHandler)`](#set-reconnect-handler)
 - [`ReconnectHandler getReconnectHandler()`](#get-reconnect-handler)
+- [`VideoFilter getVideoFilter()`](#get-video-filter)
+- [`void setVideoFilter(VideoFilter videoFilter)`](#set-video-filter)
+- [`void clearVideoFilter()`](#clear-video-filter)
 - [`void hangup()`](#hangup)
 
 \
@@ -1152,6 +1155,91 @@ current call when the connection is lost.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 ReconnectHandler reconnectHandler = applicationCall.getReconnectHandler();
+```
+
+\
+\
+<a name="get-video-filter"></a>
+
+## `getVideoFilter()`
+
+### Description
+
+This method returns the instance of [`VideoFilter`](./VideoFilter) currently in use.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Example
+
+```java
+// Retrieve the active application call and get the video filter
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+VideoFilter videoFilter = applicationCall.getVideoFilter();
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `setVideoFilter(videoFilter)`
+
+### Description
+
+This method sets the video filter to be used during the video call. Passing `null` will remove and release any already
+existing video filter.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+// Create a video filter
+VideoFilter videoFilter = createVideoFilter();
+
+// Set the video filter for the active application call
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.setVideoFilter(videoFilter);
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+This convenience method removes the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+// Clear the video filter for the active application call
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+applicationCall.clearVideoFilter();
 ```
 
 \

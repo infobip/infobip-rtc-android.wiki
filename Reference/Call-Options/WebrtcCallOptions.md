@@ -245,7 +245,7 @@ Setter for the `recordingOptions` field.
 
 ### Example
 
-```javascript
+```java
 RecordingOptions recordingOptions = RecordingOptions.Builder.recordingType(RecordingType.AUDIO_AND_VIDEO).build();
 WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().recordingOptions(recordingOptions);
 ```

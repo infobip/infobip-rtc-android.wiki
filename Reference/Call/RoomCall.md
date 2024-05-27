@@ -32,6 +32,9 @@
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
 - [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#audio-quality-mode)
 - [`DataChannel dataChannel()`](#data-channel)
+- [`VideoFilter getVideoFilter()`](#get-video-filter)
+- [`void setVideoFilter(VideoFilter videoFilter)`](#set-video-filter)
+- [`void clearVideoFilter()`](#clear-video-filter)
 - [`void leave()`](#leave)
 
 \
@@ -1001,6 +1004,91 @@ call.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 DataChannel dataChannel = roomCall.dataChannel();
+```
+
+\
+\
+<a name="get-video-filter"></a>
+
+## `getVideoFilter()`
+
+### Description
+
+This method returns the instance of [`VideoFilter`](./VideoFilter) currently in use.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Example
+
+```java
+// Retrieve the active room call and get the video filter
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+VideoFilter videoFilter = roomCall.getVideoFilter();
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `setVideoFilter(videoFilter)`
+
+### Description
+
+This method sets the video filter to be used during the video call. Passing `null` will remove and release any already
+existing video filter.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter`](./VideoFilter) - An instance of `VideoFilter`.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+// Create a video filter
+VideoFilter videoFilter = createVideoFilter();
+
+// Set the video filter for the active room call
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+roomCall.setVideoFilter(videoFilter);
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+This convenience method removes the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```java
+// Clear the video filter for the active room call
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+RoomCall roomCall = infobipRTC.getActiveRoomCall();
+roomCall.clearVideoFilter();
 ```
 
 \
