@@ -119,8 +119,6 @@ Returns a reference to the video filter thread handler. Only valid while the vid
   corresponding video filter thread.
 
 
-- [`configureFramerate(int filterFps)`](#configure-framerate)
-
 \
 \
 <a name="configure-framerate"></a>
@@ -137,5 +135,4 @@ at 15 fps, every second frame will be skipped to avoid hiccups while still meeti
 
 ### Returns
 
-- [`Handler`](https://developer.android.com/reference/android/os/Handler) - A reference to the handler for the
-  corresponding video filter thread.
+- `N/A`
