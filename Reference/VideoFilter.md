@@ -29,7 +29,7 @@ asynchronously.
   the `android.content.Context` class.
 - `capturerHandler`: [`Handler`](https://developer.android.com/reference/android/os/Handler) - A handler object managing the video capturer thread.
   All observer invocations must be on the provided handler.
-- `cameraCaptureObserver`: [`CapturerObserver`](https://chromium.googlesource.com/external/webrtc/+/HEAD/sdk/android/api/org/webrtc/CapturerObserver.java) -
+- `cameraCaptureObserver`: [`RTCCapturerObserver`](./RTCCapturerObserver) -
   An observer object which should be notified for filtered frames.
 - `listener`: [`VideoFilter.EventListener`](./VideoFilter#event-listener-interface) - A listener instance which you can
   use to asynchronously notify the video filter about initialization errors.
@@ -73,7 +73,7 @@ processing.
 
 ### Returns
 
-- [`CapturerObserver`](./RTCCapturerObserver) -
+- [`RTCCapturerObserver`](./RTCCapturerObserver) -
   The capturer observer object that should be used by the video source to pass captured video frames.
 
 \
