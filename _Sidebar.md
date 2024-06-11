@@ -58,8 +58,7 @@
 
 - [VideoOptions](VideoOptions)
 - [VideoFilter](VideoFilter)
-- [RTCVideoFilter](RTCVideoFilter)
-- [RTCCapturerObserver](RTCCapturerObserver)
+- [VideoFilterManager](VideoFilterManager)
 - [VideoMode](VideoMode)
 
 - [AudioOptions](AudioOptions)

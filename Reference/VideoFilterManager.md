@@ -1,72 +1,27 @@
-# `implements` [`VideoFilter`](./VideoFilter)
+The video filter manager, handling all frame encoding and decoding and
+lifecycle management. Ensuring video filter implementations only need to
+provide the image transformation logic and emit filtered frames.
 
-An abstract implementation of video filtering, handling all frame encoding and decoding and
-lifecycle management. Subclasses only need to provide the image transformation logic and emit
-filtered frames.
-
-Abstract methods that need to be implemented by subclasses:
-- [`onStart(int width, int height, int sourceFps, Context context)`](#on-start)
-- [`onStop()`](#on-stop)
-- [`applyFilter(Bitmap frame, int rotation, long timestampNs)`](#apply-filter)
-
-Useful methods that are available to subclasses:
+- [`getVideoFilter()`](#get-video-filter)
 - [`notifyError(VideoFilterException error)`](#notify-error)
 - [`notifyFrameProcessed(Bitmap frame, int rotation, long timestampNs)`](#notify-frame-processed)
-- [`getFilterHandler()`](#get-filter-handler)
 - [`configureFramerate(int filterFps)`](#configure-framerate)
-
-Useful public methods:
+- [`getFilterHandler()`](#get-filter-handler)
 - [`getCurrentFramerate()`](#get-current-framerate)
 
 \
 \
-<a name="on-start"></a>
+<a name="get-video-filter"></a>
 
-## `onStart(width, height, sourceFps, context)`
-
-### Description
-
-Lifecycle method invoked when the filter has been started. You should allocate
-any resources needed for filtering here.
-
-### Returns
-
-- `N/A`
-
-
-\
-\
-<a name="on-stop"></a>
-
-## `onStop()`
+## `getVideoFilter()`
 
 ### Description
 
-Lifecycle method invoked when the filter has been stopped. You should deallocate
-any resources previously allocated here. Note that this method shouldn't leave the
-filter in an invalid state, as the filter can be started again at a later time.
+Returns the inner video filter performing the filtering logic.
 
 ### Returns
 
-- `N/A`
-
-
-\
-\
-<a name="apply-filter"></a>
-
-## `applyFilter(frame, rotation, timestampNs)`
-
-### Description
-
-Called once per frame. This should execute the filter logic and generate a new frame
-containing the filtered frame to use as video output.
-
-### Returns
-
-- `N/A`
-
-
+- [`VideoFilter`](./VideoFilter) - The currently contained video filter.
 
 \
 \
@@ -90,6 +45,11 @@ will be stopped and removed, falling back to the unfiltered video stream.
 <a name="notify-frame-processed"></a>
 
 ## `notifyFrameProcessed(frame, rotation, timestampNs)`
+
+- `frame`: [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) - The filtered frame that should be sent.
+- `rotation`: [`int`](https://developer.android.com/reference/java/lang/Integer) - The rotation of the frame. Useful if your
+  filtering logic needs to know whether the video isn't upright (e.g. device is upside down).
+- `timestampNs`: [`Long`](https://developer.android.com/reference/java/lang/Long) - Timestamp of the frame in nano seconds.
 
 ### Description
 
@@ -125,6 +85,8 @@ Returns a reference to the video filter thread handler. Only valid while the vid
 
 ## `configureFramerate(filterFps)`
 
+- `filterFps`: [`int`](https://developer.android.com/reference/java/lang/Integer) -The requested framerate.
+
 ### Description
 
 Configure what framerate the video filter should request filtered frames with. Doesn't affect 
@@ -136,3 +98,18 @@ at 15 fps, every second frame will be skipped to avoid hiccups while still meeti
 ### Returns
 
 - `N/A`
+
+\
+\
+<a name="get-current-framerate"></a>
+
+## `getCurrentFramerate()`
+
+### Description
+
+Returns the current effective framerate the currently active video filter produces frames.
+
+### Returns
+
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The current framerate.
+

@@ -2,16 +2,15 @@
 > For example implementations that fit common use cases, take a look at
 > our [`RTC extensions library`](https://github.com/infobip/infobip-rtc-extensions-android).
 
-- [`void start(int width, int height, int sourceFps, Context context, Handler capturerHandler, RTCCapturerObserver cameraCaptureObserver, VideoFilter.EventListener listener)`](#start)
+- [`void start(int width, int height, int sourceFps, Context context, VideoFilterManager videoFilterManager)`](#start)
 - [`void stop()`](#stop)
-- [`RTCCapturerObserver getCapturerObserver()`](#get-capturer-observer)
-- [`interface EventListener`](#event-listener-interface)
+- [`applyFilter(Bitmap frame, int rotation, long timestampNs)`](#apply-filter)
 
 \
 \
 <a name="start"></a>
 
-## `start(width, height, sourceFps, context, capturerHandler, cameraCaptureObserver, listener)`
+## `start(width, height, sourceFps, context, videoFilterManager)`
 
 ### Description
 
@@ -27,12 +26,8 @@ asynchronously.
   stream.
 - `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - An instance of
   the `android.content.Context` class.
-- `capturerHandler`: [`Handler`](https://developer.android.com/reference/android/os/Handler) - A handler object managing the video capturer thread.
-  All observer invocations must be on the provided handler.
-- `cameraCaptureObserver`: [`RTCCapturerObserver`](./RTCCapturerObserver) -
-  An observer object which should be notified for filtered frames.
-- `listener`: [`VideoFilter.EventListener`](./VideoFilter#event-listener-interface) - A listener instance which you can
-  use to asynchronously notify the video filter about initialization errors.
+- `videoFilterManager`: [`VideoFilterManager`](./VideoFilterManager) - The video filter manager currently using this
+  video filter.
 
 ### Returns
 
@@ -57,49 +52,22 @@ called exactly once after each invocation of `start`, including if the initializ
 
 \
 \
-<a name="get-capturer-observer"></a>
+<a name="apply-filter"></a>
 
-## `getCapturerObserver()`
+## `applyFilter(frame, rotation, timestampNs)`
 
-### Description
+- `frame`: [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) - The frame on which the filter logic should be performed on.
+</br>**NOTE**: The bitmap is guaranteed to be valid only until this method returns. If your filter logic is asynchronous, you **must** copy it.
+- `rotation`: [`int`](https://developer.android.com/reference/java/lang/Integer) - The rotation of the frame. Useful if your
+filtering logic needs to know whether the video isn't upright (e.g. device is upside down).
+- `timestampNs`: [`Long`](https://developer.android.com/reference/java/lang/Long) - Timestamp of the frame in nano seconds.
 
-This method returns the capturer observer object associated with the video filter. It will be invoked after
-initialization and returned observer will be used by the video source to provide captured video frames to the filter for
-processing.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`RTCCapturerObserver`](./RTCCapturerObserver) -
-  The capturer observer object that should be used by the video source to pass captured video frames.
-
-\
-\
-<a name="event-listener-interface"></a>
-
-## `EventListener`
-
-- [`void onError(VideoFilterException exception)`](#on-error)
-
-------------------------------------------------------------------------------------------------------------------------
-
-\
-\
-<a name="on-error"></a>
-
-## `onError(exception)`
 
 ### Description
 
-This method is invoked when the initialization of the video filter encounters an error. The provided exception describes
-the reason for the failure. The video filter is assumed to be unusable after this and will be stopped and discarded.
-
-### Arguments
-
-- `exception`: [`VideoFilterException`](./VideoFilterException) - An exception describing why initiation failed.
+Called once per frame. This should execute the filter logic and generate a new frame
+containing the filtered frame to use as video output. Once you have a filtered bitmap available, you should call `notifyFrameProcessed` on the 
+video filter manager (supplied through `start()`).
 
 ### Returns
 
