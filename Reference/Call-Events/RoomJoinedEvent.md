@@ -1,6 +1,7 @@
 - [`String getId()`](#get-id)
 - [`String getName()`](#get-name)
 - [`List<Participants> getParticipants()`](#get-participants)
+- [`RecordingType getRecordingType()`](#get-recording-type)
 
 \
 \
@@ -58,3 +59,21 @@ Returns the list of participants already present in the room call.
 
 - [`List<Participant>`](./Participant) - Value of the `participants` field representing a list of participants
   already present in the joined room call.
+
+\
+\
+<a name="get-recording-type"></a>
+
+## `getRecordingType()`
+
+### Description
+
+Returns the recording type with which the room was joined.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.

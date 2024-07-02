@@ -118,6 +118,13 @@ Reference documentation is also available:
 - [TextDeliveredEvent](TextDeliveredEvent)
 - [TextReceivedEvent](TextReceivedEvent)
 - [BroadcastTextReceivedEvent](BroadcastTextReceivedEvent)
+- [CallRecordingStartedEvent](CallRecordingStartedEvent)
+- [CallRecordingStoppedEvent](CallRecordingStoppedEvent)
+- [ConferenceRecordingStartedEvent](ConferenceRecordingStartedEvent)
+- [ConferenceRecordingStoppedEvent](ConferenceRecordingStoppedEvent)
+- [DialogRecordingStartedEvent](DialogRecordingStartedEvent)
+- [DialogRecordingStoppedEvent](DialogRecordingStoppedEvent)
+- [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
@@ -144,6 +151,7 @@ Reference documentation is also available:
 - [EventListener](EventListener)
 - [Status](Status)
 - [VideoRemovalReason](VideoRemovalReason)
+- [RecordingState](RecordingState)
 
 - [NetworkQuality](NetworkQuality)
 - [NetworkQualityChangedEvent](NetworkQualityChangedEvent)

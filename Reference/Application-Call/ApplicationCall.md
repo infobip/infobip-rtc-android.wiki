@@ -40,6 +40,7 @@
 - [`void setVideoFilter(VideoFilter videoFilter)`](#set-video-filter)
 - [`void clearVideoFilter()`](#clear-video-filter)
 - [`void hangup()`](#hangup)
+- [`RecordingState getRecordingState()`](#get-recording-state)
 
 \
 \
@@ -1266,4 +1267,30 @@ Hangs up call.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 applicationCall.hangup();
+```
+
+\
+\
+<a name="get-recording-state"></a>
+
+## `getRecordingState()`
+
+### Description
+
+Returns the instance of the current [`RecordingState`](./RecordingState).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingState`](./RecordingState) - An instance of [`RecordingState`](./RecordingState) representing the recording state of the currently active call/conference/dialog.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+RecordingState recordingState = applicationCall.getRecordingState().getCallRecording();
 ```

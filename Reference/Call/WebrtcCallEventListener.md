@@ -11,6 +11,7 @@
 - [`void onRemoteScreenShareRemoved()`](#on-screen-share-removed)
 - [`void onRemoteMuted()`](#on-remote-muted)
 - [`void onRemoteUnmuted()`](#on-remote-unmuted)
+- [`void onCallRecordingStarted(CallRecordingStartedEvent callRecordingStartedEvent)`](#on-call-recording-started)
 
 \
 \
@@ -206,6 +207,25 @@ Method that is triggered when the remote user has been unmuted in the call.
 ### Arguments
 
 - `none`
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-call-recording-started"></a>
+
+## `onCallRecordingStarted(callRecordingStartedEvent)`
+
+### Description
+
+Method that is triggered when the call recording has been started.
+
+### Arguments
+
+- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event instance which contains data about the current
+  recording type in the call when the call recording is started.
 
 ### Returns
 

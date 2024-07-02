@@ -1,6 +1,7 @@
 - [`String getId()`](#get-id)
 - [`String getName()`](#get-name)
 - [`List<Participant> getParticipants()`](#get-participants)
+- [`RecordingType getRecordingType()`](#get-recording-type)
 
 \
 \
@@ -58,3 +59,21 @@ Returns the list of participants already inside of the conference
 
 - [`List<Participant>`](./Participant) - Represents the list of participants already inside of the conference, for which
   this event has been received.
+
+\
+\
+<a name="get-recording-type"></a>
+
+## `getRecordingType()`
+
+### Description
+
+Returns the recording type with which the conference was joined.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
