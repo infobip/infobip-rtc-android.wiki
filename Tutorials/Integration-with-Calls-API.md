@@ -56,13 +56,12 @@ When utilizing the Calls API it is up to you to design your voice and video scen
 backend application. Your use cases can range from simple to complex, tailored to meet your specific requirements.
 
 > It's important to note that any Calls method you call through RTC SDK will trigger an event on your application's event
-webhook. Similarly, any HTTP request you send to the Calls platform from your application will trigger an event
-on your web application (through our SDK).
+> webhook. Similarly, any HTTP request you send to the Calls platform from your application will trigger an event
+> on your web application (through our SDK).
 
-To make a call towards your backend application, the application using our Android SDK should call the 
-[`callApplication`](./InfobipRTC#call-application) method with the correct `applicationId` specified in the
-[`CallApplicationRequest`](./CallApplicationRequest). This `applicationId` aligns with the previously
-referenced `callsConfigurationId`.
+To make a call towards your backend application, the application using our Android SDK should call the
+[`callApplication`](./InfobipRTC#call-application) method with the correct `callsConfigurationId` specified in the
+[`CallApplicationRequest`](./CallApplicationRequest).
 
 ```java
 String token = obtainToken();
@@ -111,16 +110,16 @@ String token = obtainToken();
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener()
+        token,
+        getApplicationContext(),
+        "45g2gql9ay4a2blu55uk1628",
+        new DefaultApplicationCallEventListener()
 );
 
 ApplicationCall applicationCall = infobipRTC.callApplication(callApplicationRequest);
 applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+    @Override 
+    public void onEstablished (CallEstablishedEvent callEstablishedEvent) {
         applicationCall.hangup();
     }
 });

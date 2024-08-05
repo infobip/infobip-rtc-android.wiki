@@ -6,7 +6,7 @@
 - [`Date startTime()`](#start-time)
 - [`Date establishTime()`](#establish-time)
 - [`Date endTime()`](#end-time)
-- [`String applicationId()`](#application-id)
+- [`String callsConfigurationId()`](#calls-configuration-id)
 - [`List<Participant> participants()`](#participants)
 - [`Map<String, RemoteVideo> remoteVideos()`](#remote-videos)
 - [`void mute(boolean shouldMute) throws ActionFailedException`](#mute)
@@ -273,13 +273,14 @@ applicationCall.hangup();
 
 \
 \
-<a name="application-id"></a>
+<a name="calls-configuration-id"></a>
 
-## `applicationId()`
+## `callsConfigurationId()`
 
 ### Description
 
-Returns a unique application identifier associated with your backend application.
+Returns a unique Calls Configuration identifier associated with your Calls Configuration logical entity created through
+our Calls API.
 
 ### Arguments
 
@@ -287,14 +288,16 @@ Returns a unique application identifier associated with your backend application
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Application ID.
+[`String`](https://developer.android.com/reference/java/lang/String) - Represents the `Calls Configuration ID` which is
+configured using
+the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations).
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Application ID: " + applicatioCall.applicationId(), Toast.LENGTH_LONG);
+Toast.makeText(getApplicationContext(), "Calls Configuration ID: " + applicatioCall.callsConfigurationId(), Toast.LENGTH_LONG);
 ```
 
 \

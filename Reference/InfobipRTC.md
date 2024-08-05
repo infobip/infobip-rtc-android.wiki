@@ -598,7 +598,7 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
        token, 
        getApplicationContext(),
-       InfobipApplication.CONVERSATIONS.getApplication(), 
+       InfobipCallsConfiguration.CONVERSATIONS.getCallsConfiguration(), 
        new DefaultApplicationCallEventListener()
 );
            

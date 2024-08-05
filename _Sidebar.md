@@ -55,6 +55,7 @@
 - [CallApplicationRequest](CallApplicationRequest)
 - [ApplicationCallEventListener](ApplicationCallEventListener)
 - [IncomingApplicationCallEventListener](IncomingApplicationCallEventListener)
+- [InfobipCallsConfiguration](InfobipCallsConfiguration)
 
 - [VideoOptions](VideoOptions)
 - [VideoFilter](VideoFilter)

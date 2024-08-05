@@ -69,6 +69,7 @@ Reference documentation is also available:
 - [ApplicationCallOptions](ApplicationCallOptions)
 - [ApplicationCallEventListener](ApplicationCallEventListener)
 - [IncomingApplicationCallEventListener](IncomingApplicationCallEventListener)
+- [InfobipCallsConfiguration](InfobipCallsConfiguration)
 
 - [VideoOptions](VideoOptions)
 - [VideoFilter](VideoFilter)
