@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the total audio stats of the corresponding call.
+Getter for the `totalAudioStats` field.
 
 ### Arguments
 
@@ -16,4 +16,5 @@ Returns the total audio stats of the corresponding call.
 
 ### Returns
 
-- [`AudioStats`](./AudioStats) - Value of the `totalAudioStats` field.
+- [`AudioStats`](./AudioStats) - The value of the `totalAudioStats` field, which represents the total audio statistics
+  of the corresponding call.

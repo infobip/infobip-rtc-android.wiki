@@ -18,7 +18,8 @@ Getter for the `callRecording` field.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `callRecording` field representing the current recording type of the active call.
+- [`RecordingType`](./RecordingType) - The value of the `callRecording` field representing the current recording type of
+  the active call.
 
 \
 \
@@ -36,7 +37,8 @@ Getter for the `dialogRecording` field.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `dialogRecording` field representing the current recording type of the active dialog.
+- [`RecordingType`](./RecordingType) - The value of the `dialogRecording` field representing the current recording type
+  of the active dialog.
 
 \
 \
@@ -54,4 +56,5 @@ Getter for the `conferenceRecording` field.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `conferenceRecording` field representing the current recording type of the active conference.
+- [`RecordingType`](./RecordingType) - The value of the `conferenceRecording` field representing the current recording
+  type of the active conference.

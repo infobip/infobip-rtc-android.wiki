@@ -6,6 +6,7 @@
 - [`Map<String, String> getCustomData()`](#get-custom-data)
 - [`boolean isDataChannel()`](#is-data-channel)
 - [`PlatformOptions getPlatformOptions()`](#get-platform-options)
+- [`boolean isAutoReconnect()`](#is-auto-reconnect)
 - [`static class Builder`](#builder-class)
 
 \
@@ -48,8 +49,8 @@ Getter for the `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `audio` field indicating whether
-  the call should include local audio.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `audio` field indicating
+  whether the call should include local audio.
 
 ### Example
 
@@ -74,8 +75,8 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
-  the audio.
+- [`AudioOptions`](./AudioOptions) - The value of the `audioOptions` field indicating what configuration should be used
+  for the audio.
 
 ### Example
 
@@ -102,8 +103,8 @@ Getter for the `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `video` field indicating whether
-  the call should include local video.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `video` field indicating
+  whether the call should include local video.
 
 ### Example
 
@@ -128,8 +129,8 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
-  the local video.
+- [`VideoOptions`](./VideoOptions) - The value of the `videoOptions` field indicating what configuration should be used
+  for the local video.
 
 ### Example
 
@@ -156,7 +157,7 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - The value of the `customData` field
   representing the additional custom information added to the call options.
 
 ### Example
@@ -182,8 +183,8 @@ Getter for the `dataChannel` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `dataChannel` field indicating
-  whether the data channel should be created for this call.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `dataChannel` field
+  indicating whether the data channel should be created for this call.
 
 ### Example
 
@@ -208,7 +209,7 @@ Getter for the `platformOptions` field.
 
 ### Returns
 
-- [`PlatformOptions`](./PlatformOptions) - Value of the `platformOptions` field. For more 
+- [`PlatformOptions`](./PlatformOptions) - The value of the `platformOptions` field. For more
   details, see [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
 
 ### Example
@@ -218,6 +219,32 @@ ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
         .platformOptions(PlatformOptions.builder().applicationId("my-application-id").entityId("my-entity-id").build())
         .build();
 PlatformOptions platformOptions = applicationCallOptions.getPlatformOptions();
+```
+
+\
+\
+<a name="is-auto-reconnect"></a>
+
+## `isAutoReconnect()`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `autoReconnect` field
+  indicating whether the call should automatically reconnect.
+
+### Example
+
+```java
+ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder().autoReconnect(true).build();
+boolean autoReconnectEnabled = applicationCallOptions.isAutoReconnect();
 ```
 
 \
@@ -233,6 +260,7 @@ PlatformOptions platformOptions = applicationCallOptions.getPlatformOptions();
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
 - [`Builder platformOptions(PlatformOptions platformOptions)`](#builder-platform-options)
+- [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
 - [`ApplicationCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -413,6 +441,31 @@ Setter for the `platformOptions` field.
 ```java
 ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder()
         .platformOptions(PlatformOptions.builder().applicationId("my-application-id").entityId("my-entity-id").build());
+```
+
+\
+\
+<a name="builder-auto-reconnect"></a>
+
+## `autoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the automatic call
+  reconnect should be enabled. Disabled by default.
+
+### Returns
+
+- [`ApplicationCallOptions.Builder`](./ApplicationCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder().autoReconnect(true);
 ```
 
 \

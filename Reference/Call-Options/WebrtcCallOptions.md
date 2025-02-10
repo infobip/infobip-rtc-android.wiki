@@ -46,8 +46,8 @@ Getter for the `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `video` field indicating whether
-  the call should include local video.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `video` field indicating
+  whether the call should include local video.
 
 ### Example
 
@@ -72,8 +72,8 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
-  the local video.
+- [`VideoOptions`](./VideoOptions) - The value of the `videoOptions` field indicating what configuration should be used
+  for the local video.
 
 ### Example
 
@@ -100,8 +100,8 @@ Getter for the `dataChannel` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `dataChannel` field indicating
-  whether the data channel should be created for this call.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `dataChannel` field
+  indicating whether the data channel should be created for this call.
 
 ### Example
 
@@ -123,6 +123,7 @@ boolean dataChannel = webrtcCallOptions.isDataChannel();
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
+- [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
 - [`WebrtcCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -144,7 +145,6 @@ Setter for the `audio` field.
 
 ### Returns
 
-
 - [`WebrtcCallOptions.Builder`](./WebrtcCallOptions#builder-class) - Instance of the builder.
 
 ### Example
@@ -158,6 +158,7 @@ WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder()
 <a name="builder-video"></a>
 
 ## `video(video)`
+
 Setter for the `video` field.
 
 ### Arguments
@@ -300,6 +301,31 @@ Setter for the `dataChannel` field.
 
 ```java
 WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().dataChannel(true);
+```
+
+\
+\
+<a name="builder-auto-reconnect"></a>
+
+## `autoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the automatic call
+  reconnect should be enabled. Disabled by default.
+
+### Returns
+
+- [`WebrtcCallOptions.Builder`](./WebrtcCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().autoReconnect(true);
 ```
 
 \

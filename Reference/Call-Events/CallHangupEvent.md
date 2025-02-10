@@ -9,7 +9,7 @@
 
 ### Description
 
-Returns the errorCode that the call was hung up with.
+Getter for the `errorCode` field.
 
 ### Arguments
 
@@ -17,8 +17,8 @@ Returns the errorCode that the call was hung up with.
 
 ### Returns
 
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field containing the information about the status after hanging 
-  up the call.
+- [`ErrorCode`](./ErrorCode) - The value of the `errorCode` field, which represents the status or reason why the call
+  was hung up.
 
 \
 \
@@ -28,7 +28,7 @@ Returns the errorCode that the call was hung up with.
 
 ### Description
 
-Returns the total media stats for the call that was hung up.
+Getter for the `totalMediaStats` field.
 
 ### Arguments
 
@@ -36,5 +36,5 @@ Returns the total media stats for the call that was hung up.
 
 ### Returns
 
-- [`TotalMediaStats`](./TotalMediaStats) - Value of the `totalMediaStats` field containing the summary of the 
-  media stats collected for the duration of the call.
+- [`TotalMediaStats`](./TotalMediaStats) - The value of the `totalMediaStats` field, which provides a summary of the
+  media statistics collected during the call.

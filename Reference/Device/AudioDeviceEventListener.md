@@ -9,12 +9,12 @@
 
 ### Description
 
-Method that is triggered when the currently active audio device has changed.
+This callback method is triggered when the currently active audio device has changed.
 
 ### Arguments
 
-- `activeAudioDeviceChangedEvent`: [`ActiveAudioDeviceChangedEvent`](./ActiveAudioDeviceChangedEvent) - An event
-  instance containing a newly active audio device.
+- `activeAudioDeviceChangedEvent`: [`ActiveAudioDeviceChangedEvent`](./ActiveAudioDeviceChangedEvent) - Event object
+  representing the newly active audio device, including details such as the device's name and type.
 
 ### Returns
 
@@ -27,9 +27,8 @@ AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventL
     @Override
     public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
         String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
-        Log.d("WebRTC", String.format("Active audio device changed, now using %s", name));
     }
-});
+};
 ```
 
 \
@@ -40,13 +39,14 @@ AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventL
 
 ### Description
 
-Method that is triggered when the currently available audio devices have changed i.e. when a new audio device is
-connected or previously connected audio device is disconnected.
+This callback method is triggered when the available audio devices have changed, such as when a new device is connected
+or a previously connected device is disconnected.
 
 ### Arguments
 
-- `availableAudioDevicesChangedEvent`: [`AvailableAudioDevicesChangedEvent`](./AvailableAudioDevicesChangedEvent) - An
-  event instance containing a set of newly available audio devices.
+- `availableAudioDevicesChangedEvent`: [`AvailableAudioDevicesChangedEvent`](./AvailableAudioDevicesChangedEvent) -
+  Event object containing the updated list of available audio devices, including any new devices added or previously
+  connected devices that have been removed.
 
 ### Returns
 
@@ -58,8 +58,7 @@ connected or previously connected audio device is disconnected.
 AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventListener() {
     @Override
     public void onAvailableAudioDevicesChanged(@NonNull AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent) {
-        Log.d("WebRTC", "Available audio devices have changed.");
         updateListOfAvailableAudioDevices(availableAudioDevicesChangedEvent.getAvailableAudioDevices());
     }
-});
+};
 ```

@@ -25,17 +25,16 @@
 - [`ApplicationCallEventListener getEventListener()`](#get-event-listener)
 - [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#set-camera-orientation)
 - [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
-- [`void pauseIncomingVideo()`](#pause-incoming-video)
-- [`void resumeIncomingVideo()`](#resume-incoming-video)
+- [`void pauseIncomingVideo() throws ActionFailedException`](#pause-incoming-video)
+- [`void resumeIncomingVideo() throws ActionFailedException`](#resume-incoming-video)
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void setParticipantNetworkQualityEventListener(ParticipantNetworkQualityEventListener participantNetworkQualityEventListener)`](set-participant-network-quality-event-listener)
 - [`ParticipantNetworkQualityEventListener getParticipantNetworkQualityEventListener()`](get-participant-network-quality-event-listener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
-- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#audio-quality-mode)
+- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#set-audio-quality-mode)
+- [`AudioOptions.AudioQualityMode audioQualityMode()`](#get-audio-quality-mode)
 - [`DataChannel dataChannel()`](#data-channel)
-- [`void setReconnectHandler(ReconnectHandler reconnectHandler)`](#set-reconnect-handler)
-- [`ReconnectHandler getReconnectHandler()`](#get-reconnect-handler)
 - [`VideoFilter getVideoFilter()`](#get-video-filter)
 - [`void setVideoFilter(VideoFilter videoFilter)`](#set-video-filter)
 - [`void clearVideoFilter()`](#clear-video-filter)
@@ -65,7 +64,7 @@ Returns a unique call identifier.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Call ID: " + applicationCall.id(), Toast.LENGTH_LONG);
+String id = applicationCall.id();
 ```
 
 \
@@ -91,7 +90,7 @@ Returns call options used to construct an application call.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Call options: " + applicationCall.options(), Toast.LENGTH_LONG);
+ApplicationCallOptions applicationCallOptions = applicationCall.options();
 ```
 
 \
@@ -102,7 +101,7 @@ Toast.makeText(getApplicationContext(), "Call options: " + applicationCall.optio
 
 ### Description
 
-Getter for the `customData` field
+Getter for the `customData` field.
 
 ### Arguments
 
@@ -110,14 +109,14 @@ Getter for the `customData` field
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData`.
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - The value of the `customData`.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Custom data: " + applicationCall.customData(), Toast.LENGTH_LONG);
+Map<String, String> customData = applicationCall.customData();
 ```
 
 \
@@ -143,7 +142,7 @@ Returns current call status.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Call status: " + applicationCal.status(), Toast.LENGTH_LONG);
+CallStatus callStatus = applicationCall.status();
 ```
 
 \
@@ -169,17 +168,7 @@ Returns call duration in seconds calculated from the time call was established. 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onHangup(CallHangupEvent callHangupEvent) {
-        int durationInSeconds = applicationCall.duration();
-        int seconds = durationInSeconds % 60;
-        long minutes = durationInSeconds / 60 % 60;
-        long hours = durationInSeconds / 3600;
-        String duration = String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds);
-        Toast.makeText(getApplicationContext(), "Duration: " + duration, Toast.LENGTH_LONG);
-    }
-});
+int callDuration = applicationCall.duration();
 ```
 
 \
@@ -198,14 +187,14 @@ Returns the time when the call started (but was not yet established).
 
 ### Returns
 
-- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was initiated
+- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was initiated.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Start time: " + applicationCal.startTime(), Toast.LENGTH_LONG).show();
+Date startTime = applicationCall.startTime();
 ```
 
 \
@@ -224,19 +213,14 @@ Returns the time when the call was established. Initially, establishTime is `nul
 
 ### Returns
 
-- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was established
+- [`Date`](https://developer.android.com/reference/java/util/Date) - Time when the call was established.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        Toast.makeText(getApplicationContext(), "Establish time: " + applicationCall.establishTime(), Toast.LENGTH_LONG);
-    }
-});
+Date establishTime = applicationCall.establishTime();
 ```
 
 \
@@ -262,13 +246,7 @@ Returns the time when the call finished. Initially, endTime is `null`.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onHangup(CallHangupEvent callHangupEvent) {
-        Toast.makeText(getApplicationContext(), "End time: " + applicationCall.endTime(), Toast.LENGTH_LONG);
-    }
-});
-applicationCall.hangup();
+Date endTime = applicationCall.endTime();
 ```
 
 \
@@ -297,7 +275,7 @@ the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Toast.makeText(getApplicationContext(), "Calls Configuration ID: " + applicatioCall.callsConfigurationId(), Toast.LENGTH_LONG);
+String callsConfigurationId = applicationCall.callsConfigurationId();
 ```
 
 \
@@ -323,9 +301,7 @@ Returns the list of participants currently connected with this application call.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-for (Participant participant : applicationCall.participants()) {
-    Log.d("WebRTC", String.format("Participant name: %s", participant.endpoint.displayIdentifier()));
-}
+List<Participant> participants = applicationCall.participants();
 ```
 
 \
@@ -346,6 +322,14 @@ Returns a list of participant's camera videos and screen shares.
 
 - [`Map<String, RemoteVideo>`](https://developer.android.com/reference/java/util/Map) - List of participant's camera
   videos and screen shares. Can be accessed by participant identifier.
+
+### Example
+
+```java
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+Map<String, RemoteVideo> remoteVideos = applicationCall.remoteVideos();
+```
 
 \
 \
@@ -373,9 +357,15 @@ Toggles mute option.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.mute(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    try {
+        applicationCall.mute(true);
+    } catch (ActionFailedException e) {
+        Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -394,15 +384,14 @@ Returns information whether audio is muted or not.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is audio muted
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Is audio muted.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-String muted = applicationCall.muted() ? "muted" : "not muted";
-Toast.makeText(getApplicationContext(), "Audio is " + muted, Toast.LENGTH_LONG);
+boolean muted = applicationCall.muted();
 ```
 
 \
@@ -428,9 +417,11 @@ played through the next available audio device based on the priority order.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.speakerphone(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.speakerphone(true);
+}
 ```
 
 \
@@ -456,8 +447,7 @@ Returns information whether speakerphone is enabled or not.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-String speakerphoneOn = applicationCall.speakerphone() ? "on" : "off";
-Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
+boolean speakerphone = applicationCall.speakerphone();
 ```
 
 \
@@ -488,9 +478,15 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.sendDTMF("1");
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    try {
+        applicationCall.sendDTMF("1");
+    } catch (ActionFailedException e) {
+        Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -519,9 +515,15 @@ Toggles whether camera video should be enabled or not. For video calls it is ena
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.cameraVideo(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    try {
+        applicationCall.cameraVideo(true);
+    } catch (ActionFailedException e) {
+        Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -548,8 +550,7 @@ Returns information whether the current application call has camera video or not
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-String hasCameraVideo = applicationCall.hasCameraVideo() ? "has" : "doesn't have";
-Toast.makeText(getApplicationContext(), "Call " + hasCameraVideo + " camera video", Toast.LENGTH_LONG);
+boolean hasCameraVideo = applicationCall.hasCameraVideo();
 ```
 
 \
@@ -578,6 +579,11 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 
 ```java
 public class Foo extends AppCompatActivity {
+    private void example() {
+        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
+    }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -588,12 +594,11 @@ public class Foo extends AppCompatActivity {
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
         InfobipRTC infobipRTC = InfobipRTC.getInstance();
         ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-        applicationCall.startScreenShare(screenCapturer);
-    }
-
-    public void startScreenShare() {
-        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
+        try {
+            applicationCall.startScreenShare(screenCapturer);
+        } catch (ActionFailedException e) {
+            Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+        }
     }
 }
 ```
@@ -623,9 +628,15 @@ Stops sharing screen with the remote peer.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.stopScreenShare();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    try {
+        applicationCall.stopScreenShare();
+    } catch (ActionFailedException e) {
+        Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -651,7 +662,7 @@ Returns `true` if screen is being shared, otherwise else `false`.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-Log.d("WebRTC", String.format("Application call %s is sharing screen: %s", applicationCall.id(), applicationCall.hasScreenShare()));
+boolean hasScreenShare = applicationCall.hasScreenShare();
 ```
 
 \
@@ -675,11 +686,14 @@ Returns video track for local camera video.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-RTCVideoTrack localCamera = applicationCall.localCameraTrack();
-if (localCamera != null) {
-    localCamera.addSink(localVideoRenderer);
+private void example() {
+    VideoRenderer localCameraVideoRenderer = findViewById(R.id.local_camera_video);
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    RTCVideoTrack localCamera = applicationCall.localCameraTrack();
+    if (localCamera != null) {
+        localCamera.addSink(localCameraVideoRenderer);
+    }
 }
 ```
 
@@ -699,16 +713,19 @@ Returns video track for local screen share.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Represents participant's camera video track.
+- [`RTCVideoTrack`](./RTCVideoTrack) - Represents participant's screen share video track.
 
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-RTCVideoTrack localScreenShare = applicationCall.localScreenShareTrack();
-if (localScreenShare != null) {
-    localScreenShare.addSink(localVideoRenderer);
+private void example() {
+    VideoRenderer localScreenShareVideoRenderer = findViewById(R.id.local_screen_share_video);
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    RTCVideoTrack localScreenShare = applicationCall.localScreenShareTrack();
+    if (localScreenShare != null) {
+        localScreenShare.addSink(localScreenShareVideoRenderer);
+    }
 }
 ```
 
@@ -734,29 +751,31 @@ Configures event handler for application call events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
-    @Override
-    public void onRinging(CallRingingEvent callRingingEvent) {
-        Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-    }
-    
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-    }
-    
-    @Override
-    public void onHangup(CallHangupEvent callHangupEvent) {
-        Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-    }
-    
-    @Override
-    public void onError(ErrorEvent errorEvent) {
-        Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-    }
-});
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.setEventListener(new DefaultApplicationCallEventListener() {
+        @Override
+        public void onRinging(CallRingingEvent callRingingEvent) {
+            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+        }
+
+        @Override
+        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        }
+
+        @Override
+        public void onHangup(CallHangupEvent callHangupEvent) {
+            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+        }
+
+        @Override
+        public void onError(ErrorEvent errorEvent) {
+            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+        }
+    });
+}
 ```
 
 \
@@ -807,9 +826,11 @@ Change local camera orientation.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
+}
 ```
 
 \
@@ -835,8 +856,7 @@ Get current camera orientation.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-String cameraOrientation = applicationCall.cameraOrientation().name();
-Toast.makeText(getApplicationContext(),"Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
+VideoOptions.CameraOrientation cameraOrientation = applicationCall.cameraOrientation();
 ```
 
 \
@@ -857,12 +877,23 @@ Pauses incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ActionFailedException`](./ActionFailedException) - if a method is called while the call is in the process of
+  reconnecting
+
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.pauseIncomingVideo();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    try {
+        applicationCall.pauseIncomingVideo();
+    } catch (ActionFailedException e) {
+        Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -883,12 +914,23 @@ Resumes incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ActionFailedException`](./ActionFailedException) - if a method is called while the call is in the process of
+  reconnecting
+
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.resumeIncomingVideo();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    try {
+        applicationCall.resumeIncomingVideo();
+    } catch (ActionFailedException e) {
+        Log.w("App", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -913,15 +955,14 @@ Configures event handler for local network quality events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
-    @Override
-    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.setNetworkQualityEventListener(networkQualityChangedEvent -> {
         NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
-        Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
-    }
-});
+        Log.i("App", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
+    });
+}
 ```
 
 \
@@ -973,16 +1014,15 @@ Configures event handler for other participant's network quality events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setParticipantNetworkQualityEventListener(new ParticipantNetworkQualityEventListener() {
-    @Override
-    public void onParticipantNetworkQualityChanged(ParticipantNetworkQualityChangedEvent participantNetworkQualityChangedEvent) {
+    private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.setParticipantNetworkQualityEventListener(participantNetworkQualityChangedEvent -> {
         Participant participant = participantNetworkQualityChangedEvent.getParticipant();
         NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
-        Log.d("WebRTC",String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
-    }
-});
+        Log.i("App", String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
+    });
+}
 ```
 
 \
@@ -1042,7 +1082,7 @@ AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
 ## `audioQualityMode(audioQualityMode)`
 
@@ -1052,7 +1092,7 @@ Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio 
+- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio
   quality mode.
 
 ### Returns
@@ -1062,9 +1102,39 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
+}
+```
+
+\
+\
+<a name="get-audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```java
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    AudioOptions.AudioQualityMode audioQualityMode = applicationCall.audioQualityMode();
+}
 ```
 
 \
@@ -1097,72 +1167,6 @@ DataChannel dataChannel = applicationCall.dataChannel();
 
 \
 \
-<a name="set-reconnect-handler"></a>
-
-## `setReconnectHandler(reconnectHandler)`
-
-### Description
-
-Setter for the `reconnectHandler` field. If you want to receive [`ReconnectingEvent`](./ReconnectingEvent) 
-and [`ReconnectedEvent`](./ReconnectedEvent), you **must** set the custom implementation of the 
-[`ReconnectHandler`](./ReconnectHandler).
-
-### Arguments
-
-- `reconnectHandler`: [`ReconnectHandler`](./ReconnectHandler) - Interface that should be implemented in order to enable
-  the reconnection of the call when the connection is lost.
-
-### Returns
-
-- `N/A`
-
-### Example
-
-```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setReconnectHandler(new ReconnectHandler() {
-    @Override
-    public ApplicationCallOptions prepareForReconnect(String reconnectingCallId, ApplicationCallOptions reconnectingCallOptions) {
-        Log.d("WebRTC", String.format("Preparing room call for reconnect, reconnecting call id is: %s", reconnectingCallId));
-
-        // Add any custom data that will help you handle the reconnect flow on your backend application
-        reconnectingCallOptions.getCustomData().put("reconnectingCallId", reconnectingCallId);
-        return reconnectingCallOptions;
-    }
-});
-```
-
-\
-\
-<a name="get-reconnect-handler"></a>
-
-## `getReconnectHandler()`
-
-### Description
-
-Returns the instance of [`ReconnectHandler`](./ReconnectHandler) that should be used to manage the reconnection of the
-current call when the connection is lost.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`ReconnectHandler`](./ReconnectHandler) - An instance of `ReconnectHandler` specifically designed for handling the
-  process of reconnecting the call.
-
-### Example
-
-```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-ReconnectHandler reconnectHandler = applicationCall.getReconnectHandler();
-```
-
-\
-\
 <a name="get-video-filter"></a>
 
 ## `getVideoFilter()`
@@ -1182,7 +1186,6 @@ This method returns the instance of [`VideoFilter`](./VideoFilter) currently in 
 ### Example
 
 ```java
-// Retrieve the active application call and get the video filter
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 VideoFilter videoFilter = applicationCall.getVideoFilter();
@@ -1210,13 +1213,12 @@ existing video filter.
 ### Example
 
 ```java
-// Create a video filter
-VideoFilter videoFilter = createVideoFilter();
-
-// Set the video filter for the active application call
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.setVideoFilter(videoFilter);
+private void example() {
+    VideoFilter videoFilter = createVideoFilter();
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.setVideoFilter(videoFilter);
+}
 ```
 
 \
@@ -1240,10 +1242,11 @@ This convenience method removes the video filter if it is present.
 ### Example
 
 ```java
-// Clear the video filter for the active application call
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.clearVideoFilter();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.clearVideoFilter();
+}
 ```
 
 \
@@ -1267,9 +1270,11 @@ Hangs up call.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-applicationCall.hangup();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    applicationCall.hangup();
+}
 ```
 
 \
@@ -1288,12 +1293,13 @@ Returns the instance of the current [`RecordingState`](./RecordingState).
 
 ### Returns
 
-- [`RecordingState`](./RecordingState) - An instance of [`RecordingState`](./RecordingState) representing the recording state of the currently active call/conference/dialog.
+- [`RecordingState`](./RecordingState) - An instance of [`RecordingState`](./RecordingState) representing the recording
+  state of the currently active call/conference/dialog.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-RecordingState recordingState = applicationCall.getRecordingState().getCallRecording();
+RecordingState recordingState = applicationCall.getRecordingState();
 ```

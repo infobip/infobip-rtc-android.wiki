@@ -14,7 +14,8 @@ Notify if the capturer has been started successfully or not.
 
 ### Arguments
 
-- `success`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Flag indicating whether the operation has been successful.
+- `success`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Flag indicating whether the
+  operation has been successful.
 
 ### Returns
 
@@ -46,7 +47,8 @@ Delivers a captured frame.
 
 ### Arguments
 
-- `frame`: [`VideoFrame`](https://chromium.googlesource.com/external/webrtc/+/HEAD/sdk/android/api/org/webrtc/VideoFrame.java) - The video frame to send downstream.
+- `frame`: [`VideoFrame`](https://chromium.googlesource.com/external/webrtc/+/HEAD/sdk/android/api/org/webrtc/VideoFrame.java) -
+  The video frame to send downstream.
 
 ### Returns
 

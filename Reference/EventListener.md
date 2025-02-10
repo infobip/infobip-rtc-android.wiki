@@ -1,17 +1,18 @@
 - [`void onEvent(T event)`](#on-event)
+
 \
 \
 <a name="on-event"></a>
 
-## `onEvent(T event)`
+## `onEvent(event)`
 
 ### Description
 
-Method executed when new specific event is received.
+This callback method is triggered when a new specific event is received.
 
 ### Arguments
 
-- `event`: `T` - Event instance with all relevant data.
+- `event`: `T` - Event object containing all relevant data associated with the specific event.
 
 ### Returns
 

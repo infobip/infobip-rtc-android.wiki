@@ -9,7 +9,7 @@
 
 ### Description
 
-Returns the participant that turned on their camera video.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -17,7 +17,8 @@ Returns the participant that turned on their camera video.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that turned on their camera video.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that turned on
+  their camera video.
 
 \
 \
@@ -27,7 +28,7 @@ Returns the participant that turned on their camera video.
 
 ### Description
 
-Returns the participant's camera video track that was added.
+Getter for the `track` field.
 
 ### Arguments
 
@@ -35,4 +36,5 @@ Returns the participant's camera video track that was added.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Represents the participant's camera video track that was added.
+- [`RTCVideoTrack`](./RTCVideoTrack) - The value of the `track` field, which represents the participant's camera video
+  track that was added.

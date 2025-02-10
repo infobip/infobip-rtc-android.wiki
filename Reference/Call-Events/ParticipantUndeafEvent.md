@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the participant that has been undeafened.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -16,4 +16,16 @@ Returns the participant that has been undeafened.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that has been undeafened.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that has been
+  undeafened.
+
+### Example
+
+```java
+RoomCallEventListener roomCallEventListener = new DefaultRoomCallEventListener() {
+    @Override
+    public void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent) {
+        Participant participant = participantUndeafEvent.getParticipant();
+    }
+};
+```

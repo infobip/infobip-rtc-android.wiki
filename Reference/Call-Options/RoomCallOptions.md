@@ -6,7 +6,7 @@
 - [`RecordingOptions getRecordingOptions()`](#get-recording-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
 - [`boolean isDataChannel()`](#is-data-channel)
-- [`boolean isAutoRejoin()`](#is-auto-rejoin)
+- [`boolean isAutoReconnect()`](#is-auto-reconnect)
 - [`static class Builder`](#builder-class)
 
 \
@@ -49,8 +49,8 @@ Getter for the `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `audio` field indicating whether
-  the call should include local audio.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `audio` field indicating
+  whether the call should include local audio.
 
 ### Example
 
@@ -75,8 +75,8 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
-  the audio.
+- [`AudioOptions`](./AudioOptions) - The value of the `audioOptions` field indicating what configuration should be used
+  for the audio.
 
 ### Example
 
@@ -103,8 +103,8 @@ Getter for the `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `video` field indicating whether
-  the call should include local video.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `video` field indicating
+  whether the call should include local video.
 
 ### Example
 
@@ -129,8 +129,8 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
-  the local video.
+- [`VideoOptions`](./VideoOptions) - The value of the `videoOptions` field indicating what configuration should be used
+  for the local video.
 
 ### Example
 
@@ -157,7 +157,7 @@ Getter for the `recordingOptions` field.
 
 ### Returns
 
-- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field representing the recording
+- [`RecordingOptions`](./RecordingOptions) - The value of the `recordingOptions` field representing the recording
   configuration to be used for the call.
 
 ### Example
@@ -177,7 +177,7 @@ RecordingOptions recordingOptions = roomCallOptions.getRecordingOptions();
 
 ### Description
 
-Getter for `customData` field.
+Getter for the `customData` field.
 
 ### Arguments
 
@@ -185,7 +185,7 @@ Getter for `customData` field.
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - The value of the `customData` field
   representing the additional custom information added to the call options.
 
 ### Example
@@ -213,8 +213,8 @@ Getter for the `dataChannel` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `dataChannel` field indicating
-  whether the data channel should be created for this call.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `dataChannel` field
+  indicating whether the data channel should be created for this call.
 
 ### Example
 
@@ -225,13 +225,13 @@ boolean dataChannel = roomCallOptions.isDataChannel();
 
 \
 \
-<a name="is-auto-rejoin"></a>
+<a name="is-auto-reconnect"></a>
 
-## `isAutoRejoin()`
+## `isAutoReconnect()`
 
 ### Description
 
-Getter for the `autoRejoin` field.
+Getter for the `autoReconnect` field.
 
 ### Arguments
 
@@ -239,14 +239,14 @@ Getter for the `autoRejoin` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `autoRejoin` field indicating
-  whether the call should initiate rejoining process when the connection is lost.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `autoReconnect` field
+  indicating whether the call should initiate reconnecting process when the connection is lost.
 
 ### Example
 
 ```java
-RoomCallOptions roomCallOptions = RoomCallOptions.builder().autoRejoin(true).build();
-boolean autoRejoin = roomCallOptions.isAutoRejoin();
+RoomCallOptions roomCallOptions = RoomCallOptions.builder().autoReconnect(true).build();
+boolean autoReconnect = roomCallOptions.isAutoReconnect();
 ```
 
 \
@@ -262,7 +262,7 @@ boolean autoRejoin = roomCallOptions.isAutoRejoin();
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
-- [`Builder autoRejoin(boolean autoRejoin)`](#builder-auto-rejoin)
+- [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
 - [`RoomCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -445,18 +445,18 @@ RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().dataC
 
 \
 \
-<a name="builder-auto-rejoin"></a>
+<a name="builder-auto-reconnect"></a>
 
-## `autoRejoin(autoRejoin)`
+## `autoReconnect(autoReconnect)`
 
 ### Description
 
-Setter for the `autoRejoin` field.
+Setter for the `autoReconnect` field.
 
 ### Arguments
 
-- `autoRejoin`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the the room call
-  should initiate rejoining process when the connection is lost.
+- `autoReconnect`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the room call
+  should initiate reconnecting process when the connection is lost.
 
 ### Returns
 
@@ -465,7 +465,7 @@ Setter for the `autoRejoin` field.
 ### Example
 
 ```java
-RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().autoRejoin(true);
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().autoReconnect(true);
 ```
 
 \

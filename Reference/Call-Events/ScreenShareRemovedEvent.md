@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the enum value for the screenshare removal reason.
+Getter for the `reason` field.
 
 ### Arguments
 
@@ -16,4 +16,16 @@ Returns the enum value for the screenshare removal reason.
 
 ### Returns
 
-- [`VideoRemovalReason`](./VideoRemovalReason) - Represents the reason for screenshare removal.
+- [`VideoRemovalReason`](./VideoRemovalReason) - The value of the `reason` field, which represents the reason for
+  screenshare removal.
+
+### Example
+
+```java
+WebrtcCallEventListener webrtcCallEventListener = new DefaultWebrtcCallEventListener() {
+    @Override
+    public void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent) {
+        VideoRemovalReason reason = screenShareRemovedEvent.getReason();
+    }
+};
+```

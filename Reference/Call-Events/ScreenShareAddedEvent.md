@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the local screenshare video track.
+Getter for the `track` field.
 
 ### Arguments
 
@@ -16,4 +16,16 @@ Returns the local screenshare video track.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Represents the local screenshare video track.
+- [`RTCVideoTrack`](./RTCVideoTrack) - The value of the `track` field, which represents the local screenshare video
+  track.
+
+### Example
+
+```java
+WebrtcCallEventListener webrtcCallEventListener = new DefaultWebrtcCallEventListener() {
+    @Override
+    public void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent) {
+        RTCVideoTrack localScreenShareTrack = screenShareAddedEvent.getTrack();
+    }
+};
+```

@@ -11,7 +11,7 @@
 
 ### Description
 
-Returns the id of the joined conference.
+Getter for the `id` field.
 
 ### Arguments
 
@@ -19,8 +19,8 @@ Returns the id of the joined conference.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the conference that was
-  joined, for which this event has been received.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `id` field, which represents
+  the id of the conference that was joined.
 
 \
 \
@@ -30,7 +30,7 @@ Returns the id of the joined conference.
 
 ### Description
 
-Returns the name of the conference that was joined.
+Getter for the `name` field.
 
 ### Arguments
 
@@ -38,8 +38,8 @@ Returns the name of the conference that was joined.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the name of the conference that has
-  been joined, for which this event has been received.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `name` field, which represents
+  the name of the conference that has been joined.
 
 \
 \
@@ -49,7 +49,7 @@ Returns the name of the conference that was joined.
 
 ### Description
 
-Returns the list of participants already inside of the conference
+Getter for the `participants` field.
 
 ### Arguments
 
@@ -57,8 +57,8 @@ Returns the list of participants already inside of the conference
 
 ### Returns
 
-- [`List<Participant>`](./Participant) - Represents the list of participants already inside of the conference, for which
-  this event has been received.
+- [`List<Participant>`](./Participant) - The value of the `participants` field, which represents the list of
+  participants already joined to the conference.
 
 \
 \
@@ -68,7 +68,7 @@ Returns the list of participants already inside of the conference
 
 ### Description
 
-Returns the recording type with which the conference was joined.
+Getter for the `recordingType` field.
 
 ### Arguments
 
@@ -76,4 +76,5 @@ Returns the recording type with which the conference was joined.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
+- [`RecordingType`](./RecordingType) - The value of the `recordingType` field, which represents the recording type
+  preference for the conference.

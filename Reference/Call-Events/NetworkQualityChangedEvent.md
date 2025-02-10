@@ -17,17 +17,15 @@ Getter for the `networkQuality` field.
 
 ### Returns
 
-[`NetworkQuality`](./NetworkQuality) - Value of the `networkQuality` field representing the quality of local network.
+- [`NetworkQuality`](./NetworkQuality) - The value of the `networkQuality` field, which represents the quality of the
+  local network.
 
 ### Example
 
 ```java
-NetworkQualityEventListener networkQualityEventListener = new NetworkQualityEventListener() {
-    @Override
-    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
-        NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
-    }
-}
+NetworkQualityEventListener networkQualityEventListener = networkQualityChangedEvent -> {
+    NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
+};
 ```
 
 \
@@ -46,16 +44,13 @@ Getter for the `currentMediaStats` field.
 
 ### Returns
 
-- [`CurrentMediaStats`](./TotalMediaStats) - Value of the `currentMediaStats` field containing the summary of the
-  current media stats for the active call.
+- [`CurrentMediaStats`](./CurrentMediaStats) - The value of the `currentMediaStats` field, which contains the summary of
+  the current media stats for the active call.
 
 ### Example
 
 ```java
-NetworkQualityEventListener networkQualityEventListener = new NetworkQualityEventListener() {
-    @Override
-    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
-        CurrentMediaStats currentMediaStats = networkQualityChangedEvent.getCurrentMediaStats();
-    }
-}
+NetworkQualityEventListener networkQualityEventListener = networkQualityChangedEvent -> {
+    CurrentMediaStats currentMediaStats = networkQualityChangedEvent.getCurrentMediaStats();
+};
 ```

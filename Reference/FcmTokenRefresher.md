@@ -6,6 +6,7 @@ By declaring `FcmTokenRefresher` in your `AndroidManifest.xml`, you make Android
 and should be used for handling FCM token updates.
 
 ```xml
+
 <application>
     <service
             android:name="com.infobip.webrtc.sdk.impl.push.FcmTokenRefresher"

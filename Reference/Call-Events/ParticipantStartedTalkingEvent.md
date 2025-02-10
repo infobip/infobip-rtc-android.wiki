@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the participant that started talking.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -16,4 +16,5 @@ Returns the participant that started talking.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that started talking.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that started
+  talking.

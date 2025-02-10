@@ -1,5 +1,5 @@
 - [`IncomingWebrtcCall getIncomingWebrtcCall()`](#get-incoming-webrtc-call)
-- [`Map<String, String> getCustomData()`](#custom-data)
+- [`Map<String, String> getCustomData()`](#get-custom-data)
 
 \
 \
@@ -17,8 +17,16 @@ Getter for the `incomingWebrtcCall` field.
 
 ### Returns
 
-- [`IncomingWebrtcCall`](./IncomingWebrtcCall) - Value of the `incomingWebrtcCall` field representing the incoming
-  WebRTC call.
+- [`IncomingWebrtcCall`](./IncomingWebrtcCall) - The value of the `incomingWebrtcCall` field, which represents the
+  incoming WebRTC call.
+
+### Example
+
+```java
+IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent -> {
+    IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
+};
+```
 
 \
 \
@@ -36,6 +44,14 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field,
-  defined as an object of key-value string pairs, containing custom additional information received with the incoming
-  WebRTC call.
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - The value of the `customData` field,
+  which is defined as an object of key-value string pairs containing custom additional information received with the
+  incoming WebRTC call.
+
+### Example
+
+```java
+IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent -> {
+    Map<String, String> customData = incomingWebrtcCallEvent.getCustomData();
+};
+```

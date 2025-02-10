@@ -10,12 +10,12 @@
 
 ### Description
 
-Method that is triggered when the previously sent text has been (un)successfully delivered.
+This callback method is triggered when the previously sent text has been (un)successfully delivered.
 
 ### Arguments
 
-- `textDeliveredEvent`: [`TextDeliveredEvent`](./TextDeliveredEvent) - Event instance containing additional information
-  about the delivered text.
+- `textDeliveredEvent`: [`TextDeliveredEvent`](./TextDeliveredEvent) - Event object representing the delivered text,
+  containing information about the delivery status.
 
 ### Returns
 
@@ -44,12 +44,12 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
 
 ### Description
 
-Method that is triggered when the new text has been received.
+This callback method is triggered when new text is received.
 
 ### Arguments
 
-- `textReceivedEvent`: [`TextReceivedEvent`](./TextReceivedEvent) - Event instance containing additional information
-  about the received text.
+- `textReceivedEvent`: [`TextReceivedEvent`](./TextReceivedEvent) - Event object containing details about the received
+  text.
 
 ### Returns
 
@@ -78,15 +78,15 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
 
 ### Description
 
-Method triggered when a broadcast has been received. A broadcast is a message that is
-sent to all conference or dialog participants with an open [`DataChannel`](./DataChannel) by invoking
-Calls API methods for [conferences](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-broadcast-webrtc-text)
-and [dialogs](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-broadcast-webrtc-text) respectively.
+This callback method is triggered when a broadcasted text message is received. A broadcast is a message sent to all
+conference or dialog participants with an open [`DataChannel`](./DataChannel) using API methods
+for [conferences](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-broadcast-webrtc-text)
+and [dialogs](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-broadcast-webrtc-text).
 
 ### Arguments
 
-- `broadcastTextReceivedEvent`: [`BroadcastTextReceivedEvent`](./BroadcastTextReceivedEvent) - Event instance containing additional information
-  about the received broadcasted text.
+- `broadcastTextReceivedEvent`: [`BroadcastTextReceivedEvent`](./BroadcastTextReceivedEvent) - Event object containing
+  details about the broadcasted text message.
 
 ### Returns
 

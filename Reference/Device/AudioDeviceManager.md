@@ -7,6 +7,7 @@
 \
 \
 <a name="set-audio-device-event-listener"></a>
+
 ## `setAudioDeviceEventListener(audioDeviceEventListener)`
 
 ### Description
@@ -25,37 +26,40 @@ Configures event handler to handle audio device changes events.
 ### Example
 
 ```java
-// Obtain the token and initialize the InfobipRTC instance
-String token = obtainToken();
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
+private void example() {
+    // Obtain the token and initialize the InfobipRTC instance
+    String token = obtainToken();
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
 
-// Get the active application call
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    // Get the active application call
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 
-// Get the audio device manager from the application call
-AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
+    // Get the audio device manager from the application call
+    AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
-// Set the audio device event listener
-audioDeviceManager.setAudioDeviceEventListener(new AudioDeviceEventListener() {
-    @Override
-    public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
-        // Handle the active audio device change event
-        String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
-        Log.d("WebRTC", String.format("Active audio device changed, now using %s", name));
-    }
+    // Set the audio device event listener
+    audioDeviceManager.setAudioDeviceEventListener(new AudioDeviceEventListener() {
+        @Override
+        public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
+            // Handle the active audio device change event
+            String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
+            Log.d("WebRTC", String.format("Active audio device changed, now using %s", name));
+        }
 
-    @Override
-    public void onAvailableAudioDevicesChanged(@NonNull AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent) {
-        // Handle the available audio devices change event
-        Log.d("WebRTC", "Available audio devices list updated.");
-        updateListOfAvailableAudioDevices(availableAudioDevicesChangedEvent.getAvailableAudioDevices());
-    }
-});
+        @Override
+        public void onAvailableAudioDevicesChanged(@NonNull AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent) {
+            // Handle the available audio devices change event
+            Log.d("WebRTC", "Available audio devices list updated.");
+            updateListOfAvailableAudioDevices(availableAudioDevicesChangedEvent.getAvailableAudioDevices());
+        }
+    });
+}
 ```
 
 \
 \
 <a name="get-audio-device-event-listener"></a>
+
 ## `getAudioDeviceEventListener()`
 
 ### Description
@@ -91,6 +95,7 @@ AudioDeviceEventListener audioDeviceEventListener = audioDeviceManager.getAudioD
 \
 \
 <a name="get-active-device"></a>
+
 ## `getActiveDevice()`
 
 ### Description
@@ -128,6 +133,7 @@ AudioDevice activeDevice = audioDeviceManager.getActiveDevice();
 \
 \
 <a name="get-available-devices"></a>
+
 ## `getAvailableAudioDevices()`
 
 ### Description
@@ -166,6 +172,7 @@ Set<AudioDevice> availableAudioDevices = audioDeviceManager.getAvailableAudioDev
 \
 \
 <a name="select-audio-device"></a>
+
 ## `selectAudioDevice(audioDevice)`
 
 ## Description
@@ -198,24 +205,26 @@ triggered to notify you about the new active device.
 ## Example
 
 ```java
-// Obtain the token and initialize the InfobipRTC instance
-String token = obtainToken();
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
+private void example() {
+    // Obtain the token and initialize the InfobipRTC instance
+    String token = obtainToken();
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
 
-// Get the active application call
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    // Get the active application call
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 
-// Get the audio device manager from the application call
-AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
+    // Get the audio device manager from the application call
+    AudioDeviceManager audioDeviceManager = applicationCall.audioDeviceManager();
 
-// Get the list of available audio devices
-List<AudioDevice> availableAudioDevices = new ArrayList<>(audioDeviceManager.getAvailableAudioDevices());
+    // Get the list of available audio devices
+    List<AudioDevice> availableAudioDevices = new ArrayList<>(audioDeviceManager.getAvailableAudioDevices());
 
-try {
-    // Select the first available audio device
-    AudioDevice audioDevice = availableAudioDevices.get(0);
-    audioDeviceManager.selectAudioDevice(audioDevice);
-} catch (MissingPermissionsException e) {
-    Log.e("WebRTC", String.format("Error setting active device: %s", e.getMessage()));
+    try {
+        // Select the first available audio device
+        AudioDevice audioDevice = availableAudioDevices.get(0);
+        audioDeviceManager.selectAudioDevice(audioDevice);
+    } catch (MissingPermissionsException e) {
+        Log.e("WebRTC", String.format("Error setting active device: %s", e.getMessage()));
+    }
 }
 ```

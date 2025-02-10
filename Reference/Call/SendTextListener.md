@@ -9,11 +9,11 @@
 
 ### Description
 
-Method that is triggered when sending text was successful.
+This callback method is triggered when sending text was successful.
 
 ### Arguments
 
-- `id`: [`String`](https://developer.android.com/reference/java/lang/String) - Value representing a unique text
+- `id`: [`String`](https://developer.android.com/reference/java/lang/String) - The value representing a unique text
   identifier.
 
 ### Returns
@@ -43,7 +43,7 @@ SendTextListener sendTextListener = new SendTextListener() {
 
 ### Description
 
-Method that is triggered when sending text failed with an error.
+This callback method is triggered when sending text failed with an error.
 
 ### Arguments
 

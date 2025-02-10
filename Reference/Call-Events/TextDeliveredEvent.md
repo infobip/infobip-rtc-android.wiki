@@ -18,8 +18,8 @@ Getter for the `id` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `id` field representing a unique
-  text identifier.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `id` field, which represents a
+  unique text identifier.
 
 ### Example
 
@@ -29,7 +29,7 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
     public void onTextDelivered(TextDeliveredEvent textDeliveredEvent) {
         String id = textDeliveredEvent.getId();
     }
-});
+};
 ```
 
 \
@@ -48,8 +48,8 @@ Getter for the `date` field.
 
 ### Returns
 
-- [`Date`](https://developer.android.com/reference/java/util/Date) - Value of the `date` field representing the time
-  which the text has been delivered at.
+- [`Date`](https://developer.android.com/reference/java/util/Date) - The value of the `date` field, which represents the
+  time when the text was delivered.
 
 ### Example
 
@@ -59,7 +59,7 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
     public void onTextDelivered(TextDeliveredEvent textDeliveredEvent) {
         Date date = textDeliveredEvent.getDate();
     }
-});
+};
 ```
 
 \
@@ -78,8 +78,8 @@ Getter for the `delivered` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `delivered` field representing
-  the delivery status of the text. If `true`, the text has been delivered successfully.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `delivered` field, which
+  represents the delivery status of the text. If `true`, the text has been delivered successfully.
 
 ### Example
 
@@ -89,5 +89,5 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
     public void onTextDelivered(TextDeliveredEvent textDeliveredEvent) {
         boolean isDelivered = textDeliveredEvent.isDelivered();
     }
-});
+};
 ```

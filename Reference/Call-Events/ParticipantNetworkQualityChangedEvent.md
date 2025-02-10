@@ -17,18 +17,15 @@ Getter for the `participant` field.
 
 ### Returns
 
-[`Participant`](./Participant) - Value of the `participant` field representing the participant whose network quality has
-changed.
+[`Participant`](./Participant) - The value of the `participant` field, which represents the participant whose network
+quality has changed.
 
 ### Example
 
 ```java
-ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = new ParticipantNetworkQualityEventListener() {
-    @Override
-    public void onParticipantNetworkQualityChanged(ParticipantNetworkQualityChangedEvent participantNetworkQualityChangedEvent) {
-        Participant participant = participantNetworkQualityChangedEvent.getParticipant();
-    }
-}
+ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = participantNetworkQualityChangedEvent -> {
+    Participant participant = participantNetworkQualityChangedEvent.getParticipant();
+};
 ```
 
 \
@@ -47,16 +44,13 @@ Getter for the `networkQuality` field.
 
 ### Returns
 
-[`NetworkQuality`](./NetworkQuality) - Value of the `networkQuality` field representing the quality of the participant's
-network.
+[`NetworkQuality`](./NetworkQuality) - The value of the `networkQuality` field, which represents the quality of the
+participant's network.
 
 ### Example
 
 ```java
-ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = new ParticipantNetworkQualityEventListener() {
-    @Override
-    public void onParticipantNetworkQualityChanged(ParticipantNetworkQualityChangedEvent participantNetworkQualityChangedEvent) {
-        NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
-    }
-}
+ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = participantNetworkQualityChangedEvent -> {
+    NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
+};
 ```

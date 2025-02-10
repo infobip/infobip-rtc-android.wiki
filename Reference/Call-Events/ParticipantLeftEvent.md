@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the participant that left the conference.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -16,4 +16,16 @@ Returns the participant that left the conference.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that left the conference.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that has left
+  the conference.
+
+### Example
+
+```java
+RoomCallEventListener roomCallEventListener = new DefaultRoomCallEventListener() {
+    @Override
+    public void onParticipantLeft(ParticipantLeftEvent participantLeftEvent) {
+        Participant participant = participantLeftEvent.getParticipant();
+    }
+};
+```

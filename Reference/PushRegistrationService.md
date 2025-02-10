@@ -12,8 +12,9 @@ Update device token used for receiving push notifications from Infobip's SDK.
 
 ### Arguments
 
-- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - An instance of
-  the `android.content.Context` class.
+- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - An instance of the
+  `android.content.Context` class, which provides access to system services, resources, and application-specific data in
+  an Android application.
 - `newToken`: [`String`](https://developer.android.com/reference/java/lang/String) - The new FCM token for the device.
 
 ### Returns

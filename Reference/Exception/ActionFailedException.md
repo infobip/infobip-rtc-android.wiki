@@ -18,4 +18,4 @@ Getter for the `errorCode` field.
 
 ### Returns
 
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field that contains the reason why some action failed.
+- [`ErrorCode`](./ErrorCode) - The value of the `errorCode` field, which contains the reason why some action failed.

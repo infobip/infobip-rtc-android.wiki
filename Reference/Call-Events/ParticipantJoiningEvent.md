@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the participant that is trying to join the conference.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -16,4 +16,16 @@ Returns the participant that is trying to join the conference.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that is trying to join the conference.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that is trying
+  to join the conference.
+
+### Example
+
+```java
+RoomCallEventListener roomCallEventListener = new DefaultRoomCallEventListener() {
+    @Override
+    public void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent) {
+        Participant participant = participantJoiningEvent.getParticipant();
+    }
+};
+```

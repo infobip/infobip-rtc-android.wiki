@@ -27,9 +27,11 @@
 - [`void onDialogLeft(DialogLeftEvent dialogLeftEvent)`](#on-dialog-left)
 - [`void onReconnecting(ReconnectingEvent reconnectingEvent)`](#on-reconnecting)
 - [`void onReconnected(ReconnectedEvent reconnectedEvent)`](#on-reconnected)
+- [`void onParticipantDisconnected(ParticipantDisconnectedEvent participantDisconnectedEvent)`](#on-participant-disconnected)
+- [`void onParticipantReconnected(ParticipantReconnectedEvent participantReconnectedEvent)`](#on-participant-reconnected)
 - [`void onCallRecordingStarted(CallRecordingStartedEvent callRecordingStartedEvent)`](#on-call-recording-started)
 - [`void onCallRecordingStopped(CallRecordingStoppedEvent callRecordingStoppedEvent)`](#on-call-recording-stopped)
-- [`void onConferneceRecordingStarted(ConferenceRecordingStartedEvent conferenceRecordingStartedEvent)`](#on-conference-recording-started)
+- [`void onConferenceRecordingStarted(ConferenceRecordingStartedEvent conferenceRecordingStartedEvent)`](#on-conference-recording-started)
 - [`void onConferenceRecordingStopped(ConferenceRecordingStoppedEvent conferenceRecordingStoppedEvent)`](#on-conference-recording-stopped)
 - [`void onDialogRecordingStarted(DialogRecordingStartedEvent dialogRecordingStartedEvent)`](#on-dialog-recording-started)
 - [`void onDialogRecordingStopped(DialogRecordingStoppedEvent dialogRecordingStoppedEvent)`](#on-dialog-recording-stopped)
@@ -42,12 +44,12 @@
 
 ### Description
 
-Method that is triggered when a call is ringing
+This callback method is triggered when the call transitions to the ringing state.
 
 ### Arguments
 
-- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance which is used when a call is ringing.
-  Does not contain any additional data.
+- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event object representing the ringing state. This event
+  does not include any additional data.
 
 ### Returns
 
@@ -61,12 +63,12 @@ Method that is triggered when a call is ringing
 
 ### Description
 
-Method that is triggered when there is media to be played before establishing a call.
+This callback method is triggered when early media playback becomes available prior to the call being established.
 
 ### Arguments
 
-- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance which is used when there is
-  media to be played before establishing a call. Does not contain any additional data.
+- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event object representing early media
+  playback. This event does not include any additional data.
 
 ### Returns
 
@@ -80,12 +82,12 @@ Method that is triggered when there is media to be played before establishing a 
 
 ### Description
 
-Method that is triggered when a call is established.
+This callback method is triggered when the call is successfully connected.
 
 ### Arguments
 
-- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance relevant for establishing a
-  call. Does not contain any additional data.
+- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event object representing the established
+  call state. This event does not include any additional data.
 
 ### Returns
 
@@ -99,14 +101,12 @@ Method that is triggered when a call is established.
 
 ### Description
 
-Method that is triggered when a call has been hung up. This covers both normal hang up and when a call has been hung up
-because of an error.
+This callback method is triggered when the call terminates, either successfully or due to an error.
 
 ### Arguments
 
-- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance which contains data relevant to the hangup.
-  Contains data about the hangup error code, which informs if the call ended without an error or with a certain error (
-  depending on the code).
+- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event object containing details about the call
+  termination, including error codes.
 
 ### Returns
 
@@ -120,12 +120,11 @@ because of an error.
 
 ### Description
 
-Method that is triggered when a call has encountered an error which does not hang up the call.
+This callback method is triggered when a non-terminating error occurs during the call.
 
 ### Arguments
 
-- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error. Contains data
-  about the error code.
+- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event object containing details about the error, including error codes.
 
 ### Returns
 
@@ -139,11 +138,11 @@ Method that is triggered when a call has encountered an error which does not han
 
 ### Description
 
-Method that is triggered when camera video has been added locally on a call.
+This callback method is triggered when a local camera video stream is added to the call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event object representing the local
   camera RTC video track.
 
 ### Returns
@@ -158,12 +157,12 @@ Method that is triggered when camera video has been added locally on a call.
 
 ### Description
 
-Method that is triggered when camera video has been updated (in any way changed) locally on a call.
+This callback method is triggered when the local camera video stream is updated during the call.
 
 ### Arguments
 
-- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the
-  updated local camera RTC video track.
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event object representing the
+  updated local camera video RTC track.
 
 ### Returns
 
@@ -177,7 +176,7 @@ Method that is triggered when camera video has been updated (in any way changed)
 
 ### Description
 
-Method that is triggered when camera video has been removed locally on a call.
+This callback method is triggered when the local camera video stream is removed during the call.
 
 ### Arguments
 
@@ -195,12 +194,12 @@ Method that is triggered when camera video has been removed locally on a call.
 
 ### Description
 
-Method that is triggered when screen sharing has been started locally on a call.
+This callback method is triggered when screen sharing is started locally on the call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains the local
-  screenshare RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event object representing the screen
+  share track added to the call.
 
 ### Returns
 
@@ -214,12 +213,12 @@ Method that is triggered when screen sharing has been started locally on a call.
 
 ### Description
 
-Method that is triggered when screen sharing has been stopped locally on a call.
+This callback method is triggered when screen sharing is stopped locally on the call.
 
 ### Arguments
 
-- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
-  reason for the screenshare removal.
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event object representing the
+  reason for the removal of the screen share.
 
 ### Returns
 
@@ -233,13 +232,12 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Description
 
-Method that is triggered when the call has been added into a conference.
+This callback method is triggered when the call is added to the conference.
 
 ### Arguments
 
-- `conferenceJoinedEvent`: [`ConferenceJoinedEvent`](./ConferenceJoinedEvent) - Event instance which contains data about
-  the conference that has been joined. Contains data about the conference id, name, and the participants already inside
-  the conference.
+- `conferenceJoinedEvent`: [`ConferenceJoinedEvent`](./ConferenceJoinedEvent) - Event object representing the
+  conference, including the conference ID, name, participants, and the recording type.
 
 ### Returns
 
@@ -253,13 +251,12 @@ Method that is triggered when the call has been added into a conference.
 
 ### Description
 
-Method that is triggered when the call has been removed from a conference.
+This callback method is triggered when the call is removed from the conference.
 
 ### Arguments
 
-- `conferenceLeftEvent`: [`ConferenceLeftEvent`](./ConferenceLeftEvent) - Event instance which contains data about the
-  manner in which the conference has been left. Contains data about the error code that the conference has been left
-  with, be it no error or other.
+- `conferenceLeftEvent`: [`ConferenceLeftEvent`](./ConferenceLeftEvent) - Event object containing details about how
+  the conference was left, including any error codes.
 
 ### Returns
 
@@ -273,12 +270,12 @@ Method that is triggered when the call has been removed from a conference.
 
 ### Description
 
-Method that is triggered when another participant is being added to the conference.
+This callback method is triggered when a participant attempts to join the conference.
 
 ### Arguments
 
-- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance which contains data
-  about the participant that is currently trying to join the conference.
+- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event object representing the
+  participant attempting to join the conference, including participant details.
 
 ### Returns
 
@@ -292,12 +289,12 @@ Method that is triggered when another participant is being added to the conferen
 
 ### Description
 
-Method that is triggered when another participant has been added to the conference.
+This callback method is triggered when a participant successfully joins the conference.
 
 ### Arguments
 
-- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance which contains data
-  about the participant that has joined the conference.
+- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event object representing the
+  participant who joined the conference, including participant details.
 
 ### Returns
 
@@ -311,12 +308,12 @@ Method that is triggered when another participant has been added to the conferen
 
 ### Description
 
-Method that is triggered when another participant has left the conference.
+This callback method is triggered when a participant leaves the conference.
 
 ### Arguments
 
-- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance which contains data about
-  the participant that has left the conference.
+- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event object representing the
+  participant who left the conference, including participant details.
 
 ### Returns
 
@@ -330,12 +327,12 @@ Method that is triggered when another participant has left the conference.
 
 ### Description
 
-Method that is triggered when another participant has added their camera video to the conference.
+This callback method is triggered when a participant's camera video is added to the conference or dialog.
 
 ### Arguments
 
 - `participantCameraVideoAddedEvent`: [`ParticipantCameraVideoAddedEvent`](./ParticipantCameraVideoAddedEvent) - Event
-  instance which contains data about the added remote camera video and which specific participant added it.
+  object representing the participant who added camera video track, along with said track.
 
 ### Returns
 
@@ -349,12 +346,12 @@ Method that is triggered when another participant has added their camera video t
 
 ### Description
 
-Method that is triggered when another participant has removed their camera video from the conference.
+This callback method is triggered when a participant's camera video is removed from the conference or dialog.
 
 ### Arguments
 
 - `participantCameraVideoRemovedEvent`: [`ParticipantCameraVideoRemovedEvent`](./ParticipantCameraVideoRemovedEvent) -
-  Event instance which contains data describing which participant removed their camera video.
+  Event object representing the participant who removed their camera video track.
 
 ### Returns
 
@@ -368,12 +365,12 @@ Method that is triggered when another participant has removed their camera video
 
 ### Description
 
-Method that is triggered when another participant has shared their screen to the conference.
+This callback method is triggered when a participant starts sharing their screen during the conference or dialog.
 
 ### Arguments
 
 - `participantScreenShareAddedEvent`: [`ParticipantScreenShareAddedEvent`](./ParticipantScreenShareAddedEvent) - Event
-  instance which contains data about the added remote screenshare video and which specific participant added it.
+  object representing the participant who added screen share track, along with said track.
 
 ### Returns
 
@@ -387,12 +384,12 @@ Method that is triggered when another participant has shared their screen to the
 
 ### Description
 
-Method that is triggered when another participant has removed their shared screen from the conference.
+This callback method is triggered when a participant stops sharing their screen during the conference or dialog.
 
 ### Arguments
 
 - `participantScreenShareRemovedEvent`: [`ParticipantScreenShareRemovedEvent`](./ParticipantScreenShareRemovedEvent) -
-  Event instance which contains data describing which participant removed their screenshare video.
+  Event object representing the participant who removed their screen share track.
 
 ### Returns
 
@@ -406,12 +403,12 @@ Method that is triggered when another participant has removed their shared scree
 
 ### Description
 
-Method that is triggered when another participant has been muted in the conference.
+This callback method is triggered when a participant mutes themselves during the conference or dialog.
 
 ### Arguments
 
-- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance which contains data
-  describing which participant has been muted.
+- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event object representing the
+  participant who muted themselves.
 
 ### Returns
 
@@ -425,12 +422,12 @@ Method that is triggered when another participant has been muted in the conferen
 
 ### Description
 
-Method that is triggered when another participant has been unmuted in the conference.
+This callback method is triggered when a participant unmutes themselves during the conference or dialog.
 
 ### Arguments
 
-- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance which contains data
-  describing which participant has been unmuted.
+- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event object representing the
+  participant who unmuted themselves.
 
 ### Returns
 
@@ -444,12 +441,12 @@ Method that is triggered when another participant has been unmuted in the confer
 
 ### Description
 
-Method that is triggered when another participant has been deafened in the conference.
+This callback method is triggered when a participant has been deafened in the conference.
 
 ### Arguments
 
-- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance which contains data
-  describing which participant has been deafened.
+- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event object representing the
+  participant who was deafened.
 
 ### Returns
 
@@ -463,12 +460,12 @@ Method that is triggered when another participant has been deafened in the confe
 
 ### Description
 
-Method that is triggered when another participant has been undeafened in the conference.
+This callback method is triggered when a participant has been undeafened in the conference.
 
 ### Arguments
 
-- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data
-  describing which participant has been undeafened.
+- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event object representing the
+  participant who was undeafened.
 
 ### Returns
 
@@ -482,12 +479,12 @@ Method that is triggered when another participant has been undeafened in the con
 
 ### Description
 
-Method that is triggered when another participant starts talking in the conference.
+This callback method is triggered when a participant starts talking during the conference.
 
 ### Arguments
 
-- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event
-  instance which contains data which participant has started talking.
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event object
+  representing the participant who started talking.
 
 ### Returns
 
@@ -501,12 +498,12 @@ Method that is triggered when another participant starts talking in the conferen
 
 ### Description
 
-Method that is triggered when another participant stops talking in the conference.
+This callback method is triggered when a participant stops talking during the conference.
 
 ### Arguments
 
-- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event
-  instance which contains data which participant has stopped talking.
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event object
+  representing the participant who stopped talking.
 
 ### Returns
 
@@ -520,12 +517,12 @@ Method that is triggered when another participant stops talking in the conferenc
 
 ### Description
 
-Method that is triggered when the call joins a dialog.
+This callback method is triggered when the call is added to the dialog.
 
 ### Arguments
 
-- `dialogJoinedEvent`: [`DialogJoinedEvent`](./DialogJoinedEvent) - Event instance which contains data about the joined
-  dialog, including the dialog id and the remote participant.
+- `dialogJoinedEvent`: [`DialogJoinedEvent`](./DialogJoinedEvent) - Event object representing the dialog, including the
+  dialog ID, remote participant, and the recording type.
 
 ### Returns
 
@@ -539,12 +536,12 @@ Method that is triggered when the call joins a dialog.
 
 ### Description
 
-Method that is triggered when the call leaves the dialog.
+This callback method is triggered when the call is removed from the dialog.
 
 ### Arguments
 
-- `dialogLeftEvent`: [`DialogLeftEvent`](./DialogLeftEvent) - Event instance which contains data about the manner in
-  which the dialog has been left, including the error code that the dialog has been left with, be it no error or other.
+- `dialogLeftEvent`: [`DialogLeftEvent`](./DialogLeftEvent) - Event object containing details about how the dialog was
+  left, including any error codes.
 
 ### Returns
 
@@ -558,12 +555,12 @@ Method that is triggered when the call leaves the dialog.
 
 ### Description
 
-Method that is triggered when the call initiates reconnecting process.
+This callback method is triggered when the call initiates the reconnecting process.
 
 ### Arguments
 
-- `reconnectingEvent`: [`ReconnectingEvent`](./ReconnectingEvent) - Event instance which is used when the call initiates
-  the reconnecting process. Does not contain any additional data.
+- `reconnectingEvent`: [`ReconnectingEvent`](./ReconnectingEvent) - Event object representing the initiation of the
+  call's reconnecting process. This event does not contain any additional data.
 
 ### Returns
 
@@ -577,12 +574,50 @@ Method that is triggered when the call initiates reconnecting process.
 
 ### Description
 
-Method that is triggered when the call has been successfully reconnected.
+This callback method is triggered when the call successfully reconnects.
 
 ### Arguments
 
-- `reconnectedEvent`: [`ReconnectedEvent`](./ReconnectedEvent) - Event instance which is used when the call has been
-  reconnected. Does not contain any additional data.
+- `reconnectedEvent`: [`ReconnectedEvent`](./ReconnectedEvent) - Event object representing the successful reconnection
+  of the call. This event does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-disconnected"></a>
+
+## `onParticipantDisconnected(participantDisconnectedEvent)`
+
+### Description
+
+This callback method is triggered when a participant is disconnected from the conference or dialog.
+
+### Arguments
+
+- `participantDisconnectedEvent`: [`ParticipantDisconnectedEvent`](./ParticipantDisconnectedEvent) - Event object
+  representing the participant who was disconnected from the conference or dialog.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-reconnected"></a>
+
+## `onParticipantReconnected(participantReconnectedEvent)`
+
+### Description
+
+This callback method is triggered when a participant is reconnected to the conference or dialog.
+
+### Arguments
+
+- `participantReconnectedEvent`: [`ParticipantReconnectedEvent`](./ParticipantReconnectedEvent) - Event object
+  representing the participant who has been reconnected to the conference or dialog.
 
 ### Returns
 
@@ -596,12 +631,12 @@ Method that is triggered when the call has been successfully reconnected.
 
 ### Description
 
-Method that is triggered when the call recording has been started.
+This callback method is triggered when the call recording starts.
 
 ### Arguments
 
-- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event instance which contains data about the current
-  recording type in the call when the call recording is started.
+- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event object containing
+  details about the recording type when call recording is started.
 
 ### Returns
 
@@ -615,12 +650,12 @@ Method that is triggered when the call recording has been started.
 
 ### Description
 
-Method that is triggered when the call recording has been stopped.
+This callback method is triggered when the call recording stops.
 
 ### Arguments
 
-- `callRecordingStoppedEvent`: [`CallRecordingStoppedEvent`](./CallRecordingStoppedEvent) - Event instance which is used when a call
-  recording has been stopped. Does not contain any additional data.
+- `callRecordingStoppedEvent`: [`CallRecordingStoppedEvent`](./CallRecordingStoppedEvent) - Event object indicating that
+  the call recording has stopped. This event does not contain any additional data.
 
 ### Returns
 
@@ -634,12 +669,12 @@ Method that is triggered when the call recording has been stopped.
 
 ### Description
 
-Method that is triggered when the conference recording has been started.
+This callback method is triggered when the conference recording starts.
 
 ### Arguments
 
-- `conferenceRecordingStartedEvent`: [`ConferenceRecordingStartedEvent`](./ConferenceRecordingStartedEvent) - Event instance which contains data about the current
-  recording type in the conference when the conference recording is started.
+- `conferenceRecordingStartedEvent`: [`ConferenceRecordingStartedEvent`](./ConferenceRecordingStartedEvent) - Event
+  object containing details about the recording type when conference recording is started.
 
 ### Returns
 
@@ -653,12 +688,12 @@ Method that is triggered when the conference recording has been started.
 
 ### Description
 
-Method that is triggered when the conference recording has been stopped.
+This callback method is triggered when the conference recording stops.
 
 ### Arguments
 
-- `conferenceRecordingStoppedEvent`: [`ConferenceRecordingStoppedEvent`](./ConferenceRecordingStoppedEvent) - Event instance which is used when a conference
-  recording has been stopped. Does not contain any additional data.
+- `conferenceRecordingStoppedEvent`: [`ConferenceRecordingStoppedEvent`](./ConferenceRecordingStoppedEvent) - Event
+  object indicating that the conference recording has stopped. This event does not contain any additional data.
 
 ### Returns
 
@@ -672,12 +707,12 @@ Method that is triggered when the conference recording has been stopped.
 
 ### Description
 
-Method that is triggered when the dialog recording has been started.
+This callback method is triggered when the dialog recording starts.
 
 ### Arguments
 
-- `dialogRecordingStartedEvent`: [`DialogRecordingStartedEvent`](./DialogRecordingStartedEvent) - Event instance which contains data about the current
-  recording type in the dialog when the dialog recording is started.
+- `dialogRecordingStartedEvent`: [`DialogRecordingStartedEvent`](./DialogRecordingStartedEvent) - Event object
+  containing details about the recording type when dialog recording is started.
 
 ### Returns
 
@@ -691,12 +726,12 @@ Method that is triggered when the dialog recording has been started.
 
 ### Description
 
-Method that is triggered when the dialog recording has been stopped.
+This callback method is triggered when the dialog recording stops.
 
 ### Arguments
 
-- `dialogRecordingStoppedEvent`: [`DialogRecordingStoppedEvent`](./DialogRecordingStoppedEvent) - Event instance which is used when a dialog
-  recording has been stopped. Does not contain any additional data.
+- `dialogRecordingStoppedEvent`: [`DialogRecordingStoppedEvent`](./DialogRecordingStoppedEvent) - Event object
+  indicating that the dialog recording has stopped. This event does not contain any additional data.
 
 ### Returns
 

@@ -10,7 +10,8 @@
 
 ### Description
 
-Accepts an incoming call, which ends up in both parties receiving [`CallEstablishedEvent`](./CallEstablishedEvent), after accept is processed by Infobip WebRTC platform.
+Accepts an incoming call, which ends up in both parties receiving [`CallEstablishedEvent`](./CallEstablishedEvent),
+after accept is processed by Infobip WebRTC platform.
 
 ### Arguments
 
@@ -23,14 +24,10 @@ Accepts an incoming call, which ends up in both parties receiving [`CallEstablis
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingWebrtcCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
-        Log.d("WebRTC", "Received incoming WebRTC call from:  " + incomingWebrtcCall.source().identifier());
-        incomingWebrtcCall.setEventListener(new DefaultWebrtcCallEventListener());
-        incomingWebrtcCall.accept();
-    }
+IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent -> {
+    IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
+    incomingWebrtcCall.setEventListener(new DefaultWebrtcCallEventListener());
+    incomingWebrtcCall.accept();
 };
 ```
 
@@ -42,7 +39,8 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Declines the incoming call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after decline is processed by Infobip WebRTC platform.
+Declines the incoming call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after
+decline is processed by Infobip WebRTC platform.
 
 ### Arguments
 
@@ -55,14 +53,10 @@ Declines the incoming call, which ends up in both parties receiving the [`CallHa
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingWebrtcCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
-        Log.d("WebRTC", "Received incoming WebRTC call from:  " + incomingWebrtcCall.source().identifier());
-        incomingWebrtcCall.setEventListener(new DefaultWebrtcCallEventListener());
-        incomingWebrtcCall.decline();
-    }
+IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent -> {
+    IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
+    incomingWebrtcCall.setEventListener(new DefaultWebrtcCallEventListener());
+    incomingWebrtcCall.decline();
 };
 ```
 
@@ -74,12 +68,14 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Declines the incoming call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after decline is processed by Infobip WebRTC platform.
-[`DeclineOptions`](./DeclineOptions) give control over declining the call on all devices.
+Declines the incoming call, which ends up in both parties receiving the [`CallHangupEvent`](./CallHangupEvent), after
+decline is processed by Infobip WebRTC platform. [`DeclineOptions`](./DeclineOptions) give control over declining the
+call on all devices.
 
 ### Arguments
 
-- `declineOptions`: [`DeclineOptions`](./DeclineOptions) - Additional option to decline an incoming call on all devices.
+- `declineOptions`: [`DeclineOptions`](./DeclineOptions) - An optional setting that allows you to decline an incoming
+  call on all devices.
 
 ### Returns
 
@@ -88,13 +84,13 @@ Declines the incoming call, which ends up in both parties receiving the [`CallHa
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingWebrtcCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
-        Log.d("WebRTC", "Received incoming WebRTC call from:  " + incomingWebrtcCall.source().identifier());
-        incomingWebrtcCall.setEventListener(new DefaultWebrtcCallEventListener());
-        incomingWebrtcCall.decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
-    }
+IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent -> {
+    IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
+    incomingWebrtcCall.setEventListener(new DefaultWebrtcCallEventListener());
+    DeclineOptions declineOptions = DeclineOptions.builder()
+            .setDeclineOnAllDevices(true)
+            .build();
+    incomingWebrtcCall.decline(declineOptions);
 };
+
 ```

@@ -18,8 +18,8 @@ Getter for the `id` field.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `id` field representing the error
-  code ID.
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `id` field representing the
+  error code ID.
 
 \
 \
@@ -37,7 +37,7 @@ Getter for the `name` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing the
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `name` field representing the
   error code name.
 
 \
@@ -56,8 +56,8 @@ Getter for the `description` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `description` field representing
-  the error code description.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `description` field
+  representing the error code description.
 
 ## Possible Values
 

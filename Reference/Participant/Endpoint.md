@@ -9,7 +9,7 @@
 
 ### Description
 
-Returns the value of the participant's identifier on this endpoint as a [`String`](https://developer.android.com/reference/java/lang/String).
+Returns the value of the participant's identifier on this endpoint.
 
 ### Arguments
 
@@ -22,6 +22,7 @@ Returns the value of the participant's identifier on this endpoint as a [`String
 ### Example
 
 ```java
+
 @Override
 public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
     Participant participant = participantJoinedEvent.getParticipant();
@@ -38,7 +39,8 @@ public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
 
 ### Description
 
-Returns the value of the participant's display identifier on this endpoint as a [`String`](https://developer.android.com/reference/java/lang/String).
+Returns the value of the participant's display identifier on this endpoint as
+a [`String`](https://developer.android.com/reference/java/lang/String).
 
 ### Arguments
 
@@ -46,11 +48,13 @@ Returns the value of the participant's display identifier on this endpoint as a 
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Display identifier of the participant on this endpoint.
+- [`String`](https://developer.android.com/reference/java/lang/String) - Display identifier of the participant on this
+  endpoint.
 
 ### Example
 
 ```java
+
 @Override
 public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
     Participant participant = participantJoinedEvent.getParticipant();

@@ -12,7 +12,8 @@
 
 ### Description
 
-Creates a new instance of `CallApplicationRequest`.
+Creates an instance of `CallApplicationRequest` required for making an outgoing application call
+via [`callApplication`](./InfobipRTC#callApplication) method.
 
 ### Arguments
 
@@ -20,47 +21,47 @@ Creates a new instance of `CallApplicationRequest`.
   client's app via Infobip's
   [HTTP /webrtc/1/token](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/generate-webrtc-token)
   endpoint.
-- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - Instance of
-  the `android.content.Context` class.
-- `callsConfigurationId`: [`String`](https://developer.android.com/reference/java/lang/String) - Represents the
-  `Calls Configuration ID` which is configured using
+- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - An instance of the
+  `android.content.Context` class, which provides access to system services, resources, and application-specific data in
+  an Android application.
+- `callsConfigurationId`: [`String`](https://developer.android.com/reference/java/lang/String) - Represents a
+  unique `Calls Configuration ID` which is configured using
   the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations).
-- `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Interface with
-  event methods that should be implemented, method per application call event to be handled.
+- `applicationCallEventListener`: [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Interface
+  containing event methods that must be implemented, one for each application call event to be handled.
 
 ### Returns
 
-- `N/A`
+- [`CallApplicationRequest`](./CallApplicationRequest) - Instance of the `CallApplicationRequest`.
 
 ### Example
 
 ```java
-String token = obtainToken();
 CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+        obtainToken(),
+        getApplicationContext(),
+        "45g2gql9ay4a2blu55uk1628",
+        new DefaultApplicationCallEventListener() {
+            @Override
+            public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
+                Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
+            }
+
+            @Override
+            public void onHangup(CallHangupEvent callHangupEvent) {
+                Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
+            }
+
+            @Override
+            public void onError(ErrorEvent errorEvent) {
+                Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
+            }
+
+            @Override
+            public void onRinging(CallRingingEvent callRingingEvent) {
+                Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
+            }
         }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(ErrorEvent errorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
 );
 ```
 
@@ -72,7 +73,7 @@ CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
 
 ### Description
 
-Getter for `token` field.
+Getter for the `token` field.
 
 ### Arguments
 
@@ -80,41 +81,15 @@ Getter for `token` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of `token` field.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `token` field, which
+  represents the authentication token provided in the request.
 
 ### Example
 
 ```java
-String token = obtainToken();
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(ErrorEvent errorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
-);
-
-Log.d("WebRTC", "Token: " + callApplicationRequest.getToken());
+String token = callApplicationRequest.getToken();
 ```
+
 \
 \
 <a name="get-context"></a>
@@ -123,7 +98,7 @@ Log.d("WebRTC", "Token: " + callApplicationRequest.getToken());
 
 ### Description
 
-Getter for `context` field.
+Getter for the `context` field.
 
 ### Arguments
 
@@ -131,41 +106,15 @@ Getter for `context` field.
 
 ### Returns
 
-- [`Context`](https://developer.android.com/reference/android/content/Context) - Value of `context` field.
+- [`Context`](https://developer.android.com/reference/android/content/Context) - The value of the `context` field, which
+  represents the Android context provided in the request.
 
 ### Example
 
 ```java
-String token = obtainToken();
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(ErrorEvent errorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
-);
-
-Log.d("WebRTC", "Context: " + callApplicationRequest.getContext());
+Context context = callApplicationRequest.getContext();
 ```
+
 \
 \
 <a name="get-calls-configuration-id"></a>
@@ -174,7 +123,7 @@ Log.d("WebRTC", "Context: " + callApplicationRequest.getContext());
 
 ### Description
 
-Getter for `callsConfigurationId` field.
+Getter for the `callsConfigurationId` field.
 
 ### Arguments
 
@@ -182,40 +131,13 @@ Getter for `callsConfigurationId` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of `callsConfigurationId` field.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `callsConfigurationId` field,
+  which represents a unique Calls Configuration identifier provided in the request.
 
 ### Example
 
 ```java
-String token = obtainToken();
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(ErrorEvent errorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
-);
-
-Log.d("WebRTC", "Destination: " + callApplicationRequest.getCallsConfigurationId());
+String callsConfigurationId = callApplicationRequest.getCallsConfigurationId();
 ```
 
 \
@@ -226,7 +148,7 @@ Log.d("WebRTC", "Destination: " + callApplicationRequest.getCallsConfigurationId
 
 ### Description
 
-Getter for `applicationCallEventListener` field.
+Getter for the `applicationCallEventListener` field.
 
 ### Arguments
 
@@ -234,38 +156,11 @@ Getter for `applicationCallEventListener` field.
 
 ### Returns
 
-- [`ApplicationCallEventListener`](./ApplicationCallEventListener) - Value of `applicationCallEventListener` field.
+- [`ApplicationCallEventListener`](./ApplicationCallEventListener) - The value of the `applicationCallEventListener`
+  field, which represents interface to be implemented, provided in the request.
 
 ### Example
 
 ```java
-String token = obtainToken();
-CallApplicationRequest callApplicationRequest = new CallApplicationRequest(
-    token,
-    getApplicationContext(),
-    "45g2gql9ay4a2blu55uk1628",
-    new DefaultApplicationCallEventListener() {
-        @Override
-        public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-            Toast.makeText(getApplicationContext(), "Established!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onHangup(CallHangupEvent callHangupEvent) {
-            Toast.makeText(getApplicationContext(), "Hangup!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onError(ErrorEvent errorEvent) {
-            Toast.makeText(getApplicationContext(), "Error!", Toast.LENGTH_LONG);
-        }
-    
-        @Override
-        public void onRinging(CallRingingEvent callRingingEvent) {
-            Toast.makeText(getApplicationContext(), "Ringing!", Toast.LENGTH_LONG);
-        }
-    }
-);
-
-ApplicationCallEventListener applicationCallEvenListener = callApplicationRequest.getApplicationCallEventListener();
+ApplicationCallEventListener applicationCallEventListener = callApplicationRequest.getApplicationCallEventListener();
 ```

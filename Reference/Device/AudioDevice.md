@@ -18,15 +18,16 @@ Getter for the `audioDeviceType` field.
 
 ### Returns
 
-- [`AudioDeviceType`](./AudioDeviceType) - An enum value representing the audio device type.
+- [`AudioDeviceType`](./AudioDeviceType) - The value of the `audioDeviceType` field, which represents an enum value of
+  the audio device type.
 
 ### Example
 
 ```java
+
 @Override
 public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
     AudioDeviceType audioDeviceType = activeAudioDeviceChangedEvent.getActiveAudioDevice().getAudioDeviceType();
-    Log.d("WebRTC", "Active audio device type is: " + audioDeviceType);
 }
 ```
 
@@ -46,16 +47,16 @@ Getter for the `name` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - A human-readable name describing the audio
-  device. If device has no name (such as speaker and earpiece), default name for that audio device type is used.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `name` field, which represents
+  a human-readable name describing the audio device.
 
 ### Example
 
 ```java
+
 @Override
 public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
     String name = activeAudioDeviceChangedEvent.getActiveAudioDevice().getName();
-    Log.d("WebRTC", "Name of active audio device is " + name);
 }
 ```
 
@@ -75,15 +76,16 @@ Getter for the `priorityLevel` field.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - The priority level of the audio device. The value
-  ranges from 1 to 4, where 1 represents the lowest priority and 4 represents the highest priority level.
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `priorityLevel` field, which
+  represents the priority level of the audio device. The value ranges from 1 to 4, where 1 represents the lowest
+  priority and 4 represents the highest priority level.
 
 ### Example
 
 ```java
+
 @Override
 public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
     int priorityLevel = activeAudioDeviceChangedEvent.getActiveAudioDevice().getPriorityLevel();
-    Log.d("WebRTC", "Active audio device has prioriy level " + priorityLevel);
 }
 ```

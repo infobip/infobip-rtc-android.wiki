@@ -64,7 +64,7 @@ Getter for the `name` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing a
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `name` field representing a
   human-readable name describing the audio device type.
 
 ### Example
@@ -89,7 +89,8 @@ Getter for the `priorityLevel` field.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `priorityLevel` field representing
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `priorityLevel` field
+  representing
   the priority level of the audio device type. The value ranges from 1 to 4, where 1 represents the lowest priority
   and 4 represents the highest priority level.
 

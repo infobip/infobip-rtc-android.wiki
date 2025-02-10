@@ -34,7 +34,7 @@ DeclineOptions.DeclineOptionsBuilder declineOptionsBuilder = DeclineOptions.buil
 
 ### Description
 
-Getter for the `declineOnAllDevices` field. 
+Getter for the `declineOnAllDevices` field.
 
 ### Arguments
 
@@ -42,14 +42,14 @@ Getter for the `declineOnAllDevices` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `declineOnAllDevices` field 
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `declineOnAllDevices` field
   indicating whether an incoming call should be declined on all devices.
 
 ### Example
 
 ```java
 DeclineOptions declineOptions = DeclineOptions.builder().setDeclineOnAllDevices(true).build();
-Log.d("WebRTC", String.format("Incoming call will be declined on all devices: %s", declineOptions.isDeclineOnAllDevices()));
+boolean isDeclineOnAllDevicesEnabled = declineOptions.isDeclineOnAllDevices();
 ```
 
 \
@@ -75,7 +75,7 @@ Setter for the `declineOnAllDevices` field.
 
 ### Arguments
 
-- `declineOnAllDevices`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if an incoming 
+- `declineOnAllDevices`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if an incoming
   call should be declined on all devices. Disabled by default.
 
 ### Returns

@@ -42,7 +42,7 @@ Getter for the `recordingType` field.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
+- [`RecordingType`](./RecordingType) - The value of the `recordingType` field representing recording type preference.
 
 ### Example
 

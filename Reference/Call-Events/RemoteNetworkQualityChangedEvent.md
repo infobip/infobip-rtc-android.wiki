@@ -16,16 +16,13 @@ Getter for the `networkQuality` field.
 
 ### Returns
 
-[`NetworkQuality`](./NetworkQuality) - Value of the `networkQuality` field representing the quality of the remote
-participant's network.
+- [`NetworkQuality`](./NetworkQuality) - The value of the `networkQuality` field, which represents the quality of the
+  remote participant's network.
 
 ### Example
 
 ```java
-RemoteNetworkQualityEventListener remoteNetworkQualityEventListener = new RemoteNetworkQualityEventListener() {
-    @Override
-    public void onRemoteNetworkQualityChanged(RemoteNetworkQualityChangedEvent remoteNetworkQualityChangedEvent) {
-        NetworkQuality networkQuality = remoteNetworkQualityChangedEvent.getNetworkQuality();
-    }
-}
+RemoteNetworkQualityEventListener remoteNetworkQualityEventListener = remoteNetworkQualityChangedEvent -> {
+    NetworkQuality networkQuality = remoteNetworkQualityChangedEvent.getNetworkQuality();
+};
 ```

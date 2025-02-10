@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the value of the participant's audio information as an [`Audio`](./Audio) object.
+Getter for the `audio` field.
 
 ### Arguments
 
@@ -16,12 +16,12 @@ Returns the value of the participant's audio information as an [`Audio`](./Audio
 
 ### Returns
 
-- [`Audio`](./Audio) -
-Represents audio information about the participant.
+- [`Audio`](./Audio) - The value of the `audio` field, which represents the participant's audio information.
 
 ### Example
 
 ```java
+
 @Override
 public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
     Participant participant = participantJoinedEvent.getParticipant();

@@ -10,7 +10,7 @@
 
 ### Description
 
-Returns the id of the joined dialog.
+Getter for the `id` field.
 
 ### Arguments
 
@@ -18,8 +18,8 @@ Returns the id of the joined dialog.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Represents the id of the dialog that was
-  joined, for which this event has been received.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `id` field, which represents
+  the id of the dialog that was joined.
 
 \
 \
@@ -29,7 +29,7 @@ Returns the id of the joined dialog.
 
 ### Description
 
-Returns the remote participant of the dialog.
+Getter for the `remote` field.
 
 ### Arguments
 
@@ -37,8 +37,8 @@ Returns the remote participant of the dialog.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the remote participant of the dialog, for which this event has been
-  received.
+- [`Participant`](./Participant) - The value of the `remote` field, which represents the remote participant of the
+  dialog.
 
 \
 \
@@ -48,7 +48,7 @@ Returns the remote participant of the dialog.
 
 ### Description
 
-Returns the recording type with which the dialog was joined.
+Getter for the `recordingType` field.
 
 ### Arguments
 
@@ -56,4 +56,5 @@ Returns the recording type with which the dialog was joined.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
+- [`RecordingType`](./RecordingType) - The value of the `recordingType` field, which represents the recording type
+  preference for the dialog.

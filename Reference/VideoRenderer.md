@@ -14,8 +14,9 @@ Creates new instance of `VideoRenderer`.
 
 ### Arguments
 
-- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) -
-Interface to global information about an application environment.
+- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - An instance of the
+  `android.content.Context` class, which provides access to system services, resources, and application-specific data in
+  an Android application.
 
 ### Returns
 
@@ -33,9 +34,11 @@ Creates a new instance of `VideoRenderer`.
 
 ### Arguments
 
-- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) -
-Interface to global information about an application environment.
-- `attributeSet`: [`AttributeSet`](https://developer.android.com/reference/android/util/AttributeSet) - A collection of attributes.
+- `context`: [`Context`](https://developer.android.com/reference/android/content/Context) - An instance of the
+  `android.content.Context` class, which provides access to system services, resources, and application-specific data in
+  an Android application.
+- `attributeSet`: [`AttributeSet`](https://developer.android.com/reference/android/util/AttributeSet) - A collection of
+  attributes.
 
 ### Returns
 

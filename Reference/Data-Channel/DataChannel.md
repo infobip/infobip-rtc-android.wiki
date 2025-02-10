@@ -26,20 +26,22 @@ Sends data through the data channel to all other call participants who also have
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-DataChannel dataChannel = applicationCall.dataChannel();
-dataChannel.send("Hello World!", new SendTextListener() {
-    @Override
-    public void onSendSuccess(String id) {
-        Log.d("WebRTC", String.format("Successfully sent text with id: %s", id));
-    }
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    DataChannel dataChannel = applicationCall.dataChannel();
+    dataChannel.send("Hello World!", new SendTextListener() {
+        @Override
+        public void onSendSuccess(String id) {
+            Log.d("WebRTC", String.format("Successfully sent text with id: %s", id));
+        }
 
-    @Override
-    public void onSendFailure(ErrorCode errorCode) {
-        Log.e("WebRTC", String.format("Error occurred when sending text: %s.", errorCode.getDescription()));
-    }
-});
+        @Override
+        public void onSendFailure(ErrorCode errorCode) {
+            Log.e("WebRTC", String.format("Error occurred when sending text: %s.", errorCode.getDescription()));
+        }
+    });
+}
 ```
 
 \
@@ -67,20 +69,22 @@ the text is only sent to the chosen recipient and therefore is not received by a
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-DataChannel dataChannel = webrtcCall.dataChannel();
-dataChannel.send("Hello World!", webrtcCall.counterpart(), new SendTextListener() {
-    @Override
-    public void onSendSuccess(String id) {
-        Log.d("WebRTC", String.format("Successfully sent text with id: %s", id));
-    }
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    DataChannel dataChannel = webrtcCall.dataChannel();
+    dataChannel.send("Hello World!", webrtcCall.counterpart(), new SendTextListener() {
+        @Override
+        public void onSendSuccess(String id) {
+            Log.d("WebRTC", String.format("Successfully sent text with id: %s", id));
+        }
 
-    @Override
-    public void onSendFailure(ErrorCode errorCode) {
-        Log.e("WebRTC", String.format("Error occurred when sending text: %s.", errorCode.getDescription()));
-    }
-});
+        @Override
+        public void onSendFailure(ErrorCode errorCode) {
+            Log.e("WebRTC", String.format("Error occurred when sending text: %s.", errorCode.getDescription()));
+        }
+    });
+}
 ```
 
 \
@@ -105,28 +109,35 @@ Configures event handler for data channel events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
-DataChannel dataChannel = applicationCall.dataChannel();
-dataChannel.setEventListener(new DataChannelEventListener() {
-    @Override
-    public void onTextDelivered(TextDeliveredEvent textDeliveredEvent) {
-        if (textDeliveredEvent.isDelivered()) {
-            Toast.makeText(getApplicationContext(), String.format("Successfully delivered text with id: %s", textDeliveredEvent.getId()), Toast.LENGTH_LONG);
-        } else {
-            Toast.makeText(getApplicationContext(), String.format("Failed to deliver text with id: %s", textDeliveredEvent.getId()), Toast.LENGTH_LONG);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+    DataChannel dataChannel = applicationCall.dataChannel();
+    dataChannel.setEventListener(new DataChannelEventListener() {
+        @Override
+        public void onTextDelivered(TextDeliveredEvent textDeliveredEvent) {
+            if (textDeliveredEvent.isDelivered()) {
+                Toast.makeText(getApplicationContext(), String.format("Successfully delivered text with id: %s", textDeliveredEvent.getId()), Toast.LENGTH_LONG);
+            } else {
+                Toast.makeText(getApplicationContext(), String.format("Failed to deliver text with id: %s", textDeliveredEvent.getId()), Toast.LENGTH_LONG);
+            }
         }
-    }
-    
-    @Override
-    public void onTextReceived(TextReceivedEvent textReceivedEvent) {
-        if (textReceivedEvent.isDirect()) {
-            Toast.makeText(getApplicationContext(), String.format("Received direct text from %s: %s", textReceivedEvent.getFrom().identifier(), textReceivedEvent.getText()), Toast.LENGTH_LONG);
-        } else {
-            Toast.makeText(getApplicationContext(), String.format("Received text from %s: %s", textReceivedEvent.getFrom().identifier(), textReceivedEvent.getText()), Toast.LENGTH_LONG);
+
+        @Override
+        public void onTextReceived(TextReceivedEvent textReceivedEvent) {
+            if (textReceivedEvent.isDirect()) {
+                Toast.makeText(getApplicationContext(), String.format("Received direct text from %s: %s", textReceivedEvent.getFrom().identifier(), textReceivedEvent.getText()), Toast.LENGTH_LONG);
+            } else {
+                Toast.makeText(getApplicationContext(), String.format("Received text from %s: %s", textReceivedEvent.getFrom().identifier(), textReceivedEvent.getText()), Toast.LENGTH_LONG);
+            }
         }
-    }
-});
+
+        @Override
+        public void onBroadcastTextReceived(BroadcastTextReceivedEvent broadcastTextReceivedEvent) {
+            Toast.makeText(getApplicationContext(), String.format("Received broadcast text: %s", broadcastTextReceivedEvent.getText()), Toast.LENGTH_LONG);
+        }
+    });
+}
 ```
 
 \
@@ -154,6 +165,5 @@ Returns event handler for data channel events.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
 DataChannel dataChannel = applicationCall.dataChannel();
-DataChannelEventListener dataChannelEventListener = applicationCall.getEventListener();
+DataChannelEventListener dataChannelEventListener = dataChannel.getEventListener();
 ```
-

@@ -8,11 +8,12 @@
 
 ### Description
 
-Method executed once an incoming WebRTC call event has been received
+This callback method is triggered once an incoming WebRTC call event has been received.
 
 ### Arguments
 
-- `incomingWebrtcCallEvent`: [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) - Event instance which contains incoming WebRTC call and the additional custom data received with the call.
+- `incomingWebrtcCallEvent`: [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) - Event object containing the
+  received incoming WebRTC call, along with any associated custom data.
 
 ### Returns
 
@@ -21,12 +22,8 @@ Method executed once an incoming WebRTC call event has been received
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingWebrtcCall(IncomingWebrtcCallEvent incomingWebrtcCallEvent) {
-        IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
-        Log.d("WebRTC", "Received an incoming webrtc call from:  " + incomingWebrtcCall.source().identifier());
-        incomingWebrtcCall.accept();
-    }
-}
+IncomingCallEventListener incomingCallEventListener = incomingWebrtcCallEvent -> {
+    IncomingWebrtcCall incomingWebrtcCall = incomingWebrtcCallEvent.getIncomingWebrtcCall();
+    Map<String, String> customData = incomingWebrtcCallEvent.getCustomData();
+};
 ```

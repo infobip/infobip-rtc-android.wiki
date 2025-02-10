@@ -15,7 +15,7 @@
 
 ### Description
 
-Returns the identifier of the caller that made the call.
+Returns the identifier of the caller who initiated the call.
 
 ### Arguments
 
@@ -23,18 +23,15 @@ Returns the identifier of the caller that made the call.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) -
-Represents the identifier of the caller.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The identifier of the caller.
 
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-        Log.d("WebRTC", "Incoming application call from: " + incomingApplicationCall.from());
-    }
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    String from = incomingApplicationCall.from();
+    Log.i("InfobipRTC", String.format("Received an incoming application call from: %s", from));
 };
 ```
 
@@ -46,7 +43,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Returns the display identifier of the caller that made the call.
+Returns the display name of the caller that made the call.
 
 ### Arguments
 
@@ -54,18 +51,16 @@ Returns the display identifier of the caller that made the call.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) -
-Represents the display identifier of the caller.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The display name of the caller in a
+  human-readable format.
 
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-        Log.d("WebRTC", "Incoming application call from display name: " + incomingApplicationCall.fromDisplayName());
-    }
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    String displayName = incomingApplicationCall.fromDisplayName();
+    Log.i("InfobipRTC", String.format("Received an incoming application call from: %s", displayName));
 };
 ```
 
@@ -77,7 +72,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Accepts incoming application call, which ends up in the call being connected to your application.
+Accepts an incoming application call, resulting in the call being connected to your application.
 
 ### Arguments
 
@@ -90,14 +85,10 @@ Accepts incoming application call, which ends up in the call being connected to 
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received incoming application call from:  " + incomingApplicationCall.from());
-        incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
-        incomingApplicationCall.accept();
-    }
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+    incomingApplicationCall.accept();
 };
 ```
 
@@ -109,12 +100,13 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Accepts incoming application call, which ends up in the call being connected to your application.
-This method overrides call options and lets you accept call with different ones.
+Accepts an incoming application call, resulting in the call being connected to your application. This method overrides
+the default call options, enabling you to accept the call with a different configuration.
 
 ### Arguments
 
-- `applicationCallOptions`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Call options.
+- `applicationCallOptions`: [`ApplicationCallOptions`](./ApplicationCallOptions) - The options used to configure the
+  call, including parameters such as audio, video, and other settings for the call.
 
 ### Returns
 
@@ -123,24 +115,18 @@ This method overrides call options and lets you accept call with different ones.
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingCall();
-        Log.d("WebRTC", "Received incoming application call from: " + incomingApplicationCall.from());
-        incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
-
-        VideoOptions videoOptions = VideoOptions.builder()
-                                    .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
-                                    .build();
-        
-        ApplicationCallOptions options = ApplicationCallOptions.builder()
-                                                        .video(true)
-                                                        .videoOptions(videoOptions)
-                                                        .build();
-
-        incomingApplicationCall.accept(options);
-    }
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+    VideoOptions videoOptions = VideoOptions.builder()
+            .cameraOrientation(VideoOptions.CameraOrientation.FRONT)
+            .build();
+    ApplicationCallOptions options = ApplicationCallOptions.builder()
+            .audio(false)
+            .video(true)
+            .videoOptions(videoOptions)
+            .build();
+    incomingApplicationCall.accept(options);
 };
 ```
 
@@ -152,7 +138,7 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Declines incoming call.
+Declines an incoming application call.
 
 ### Arguments
 
@@ -165,14 +151,10 @@ Declines incoming call.
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-        Log.d("WebRTC", "Received incoming application call from: " + incomingApplicationCall.from());
-        incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
-        incomingApplicationCall.decline();
-    }
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+    incomingApplicationCall.decline();
 };
 ```
 
@@ -184,11 +166,12 @@ IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListe
 
 ### Description
 
-Declines an incoming call, with an option to decline it on all devices.
+Declines an incoming call, with the option to decline it on all devices.
 
 ### Arguments
 
-- `declineOptions`: `DeclineOptions` - Optional additional option to decline an incoming call on all devices.
+- `declineOptions`: [`DeclineOptions`](./DeclineOptions) - An optional setting that allows you to decline an incoming
+  call on all devices.
 
 ### Returns
 
@@ -197,14 +180,12 @@ Declines an incoming call, with an option to decline it on all devices.
 ### Example
 
 ```java
-IncomingCallEventListener incomingCallEventListener = new IncomingCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-        Log.d("WebRTC", "Received incoming application call from: " + incomingApplicationCall.from());
-        incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
-        incomingApplicationCall.decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
-    }
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    incomingApplicationCall.setEventListener(new DefaultApplicationCallEventListener());
+    DeclineOptions declineOptions = DeclineOptions.builder()
+            .setDeclineOnAllDevices(true)
+            .build();
+    incomingApplicationCall.decline(declineOptions);
 };
 ```
-

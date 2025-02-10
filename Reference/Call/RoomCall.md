@@ -23,14 +23,15 @@
 - [`RoomCallEventListener getEventListener()`](#get-event-listener)
 - [`void cameraOrientation(VideoOptions.CameraOrientation cameraOrientation`](#set-camera-orientation)
 - [`VideoOptions.CameraOrientation cameraOrientation()`](#get-camera-orientation)
-- [`void pauseIncomingVideo()`](#pause-incoming-video)
-- [`void resumeIncomingVideo()`](#resume-incoming-video)
+- [`void pauseIncomingVideo() throws ActionFailedException`](#pause-incoming-video)
+- [`void resumeIncomingVideo() throws ActionFailedException`](#resume-incoming-video)
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`void setParticipantNetworkQualityEventListener(ParticipantNetworkQualityEventListener participantNetworkQualityEventListener)`](set-participant-network-quality-event-listener)
 - [`ParticipantNetworkQualityEventListener getParticipantNetworkQualityEventListener()`](get-participant-network-quality-event-listener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
-- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#audio-quality-mode)
+- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#set-audio-quality-mode)
+- [`AudioOptions.AudioQualityMode audioQualityMode()`](#get-audio-quality-mode)
 - [`DataChannel dataChannel()`](#data-channel)
 - [`VideoFilter getVideoFilter()`](#get-video-filter)
 - [`void setVideoFilter(VideoFilter videoFilter)`](#set-video-filter)
@@ -60,7 +61,7 @@ Returns a unique call identifier.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-Toast.makeText(getApplicationContext(), "Call ID: " + roomCall.id(), Toast.LENGTH_LONG);
+String id = roomCall.id();
 ```
 
 \
@@ -79,7 +80,8 @@ Getter for the `options` field.
 
 ### Returns
 
-- [`RoomCallOptions`](./RoomCallOptions) - Value of the `options` field representing the call options which the room is joined with.
+- [`RoomCallOptions`](./RoomCallOptions) - The value of the `options` field representing the call options which the room
+  is joined with.
 
 ### Example
 
@@ -87,7 +89,6 @@ Getter for the `options` field.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 RoomCallOptions roomCallOptions = roomCall.options();
-Toast.makeText(getApplicationContext(), "Call options: " + roomCallOptions, Toast.LENGTH_LONG);
 ```
 
 \
@@ -106,7 +107,7 @@ Returns current call status.
 
 ### Returns
 
-- [`CallStatus`](./CallStatus) - Value of the `status` field representing the status of the call.
+- [`CallStatus`](./CallStatus) - The value of the `status` field representing the status of the call.
 
 ### Example
 
@@ -114,7 +115,6 @@ Returns current call status.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 CallStatus status = roomCall.status();
-Toast.makeText(getApplicationContext(), "Call status: " + status, Toast.LENGTH_LONG);
 ```
 
 \
@@ -133,7 +133,8 @@ Returns a room name.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing a room name chosen by a room creator.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `name` field representing a
+  room name chosen by a room creator.
 
 ### Example
 
@@ -141,7 +142,6 @@ Returns a room name.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 String name = roomCall.name();
-Toast.makeText(getApplicationContext(), "Room name: " + name, Toast.LENGTH_LONG);
 ```
 
 \
@@ -167,8 +167,7 @@ Returns call duration in seconds calculated from the time of joining a room. Ini
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-int duration = roomCall.duration();
-Toast.makeText(getApplicationContext(), "Call duration: " + duration, Toast.LENGTH_LONG);
+int callDuration = roomCall.duration();
 ```
 
 \
@@ -195,7 +194,6 @@ Returns time when the user joined the room. Initially, joinTime is `null`.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 Date joinTime = roomCall.joinTime();
-Toast.makeText(getApplicationContext(), "Call duration: " + joinTime, Toast.LENGTH_LONG);
 ```
 
 \
@@ -222,7 +220,6 @@ Returns time when the user left the room. Initially, joinTime is `null`.
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 Date leaveTime = roomCall.leaveTime();
-Toast.makeText(getApplicationContext(), "Call duration: " + leaveTime, Toast.LENGTH_LONG);
 ```
 
 \
@@ -267,7 +264,8 @@ Returns a map of other participants' videos who currently have their video(s) en
 
 ### Returns
 
-- [`Map<String, RemoteVideo>`](https://developer.android.com/reference/java/util/Map) - Map that contains remote videos as values and participants' identifiers as keys.
+- [`Map<String, RemoteVideo>`](https://developer.android.com/reference/java/util/Map) - Map that contains remote videos
+  as values and participants' identifiers as keys.
 
 ### Example
 
@@ -289,7 +287,8 @@ Controls whether the user's audio in the room call should be muted after this ac
 
 ### Arguments
 
-- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be muted, otherwise `false`.
+- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be
+  muted, otherwise `false`.
 
 ### Returns
 
@@ -302,9 +301,15 @@ Controls whether the user's audio in the room call should be muted after this ac
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.mute(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    try {
+        roomCall.mute(true);
+    } catch (ActionFailedException e) {
+        Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -323,15 +328,15 @@ Returns information whether the user's audio in the room is muted.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true` if the audio is muted, otherwise `false`.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - true` if the audio is muted, otherwise `
+  false`.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-String muted = roomCall.muted() ? "muted" : "not muted";
-Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
+boolean muted = roomCall.muted();
 ```
 
 \
@@ -347,7 +352,9 @@ played through the next available audio device based on the priority order.
 
 ### Arguments
 
-- `enabled`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be played on speakerphone, otherwise `false`.
+- `enabled`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be
+  played on speakerphone, otherwise `false`.
+
 ### Returns
 
 - `N/A`
@@ -355,9 +362,11 @@ played through the next available audio device based on the priority order.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.speakerphone(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.speakerphone(true);
+}
 ```
 
 \
@@ -376,15 +385,16 @@ Returns information whether speakerphone is enabled or not.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the speakerphone is enabled, otherwise `false`.
-- 
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the speakerphone is enabled,
+  otherwise `false`.
+-
+
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-String speakerphoneOn = roomCall.speakerphone() ? "on" : "off"; 
-Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
+boolean speakerphone = roomCall.speakerphone();
 ```
 
 \
@@ -415,9 +425,15 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.sendDTMF("7");
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    try {
+        roomCall.sendDTMF("7");
+    } catch (ActionFailedException e) {
+        Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -441,14 +457,21 @@ Controls whether the local camera video should be enabled.
 
 ### Throws
 
-- [`ActionFailedException`](./ActionFailedException) - `true` if local camera video should be enabled, otherwise `false`.
+- [`ActionFailedException`](./ActionFailedException) - `true` if local camera video should be enabled,
+  otherwise `false`.
 
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.cameraVideo(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    try {
+        roomCall.cameraVideo(true);
+    } catch (ActionFailedException e) {
+        Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -467,7 +490,8 @@ Returns information whether the user has local camera video enabled.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the user has local camera video enabled, otherwise`false`.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the user has local camera video
+  enabled, otherwise`false`.
 
 ### Example
 
@@ -489,7 +513,7 @@ Starts sharing screen with the active room call. Needs to be called after RoomJo
 
 ### Arguments
 
-- [`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
+- `screenCapturer`: [`ScreenCapturer`](./ScreenCapturer) - Screen capturer used for sharing.
 
 ### Returns
 
@@ -503,6 +527,11 @@ Starts sharing screen with the active room call. Needs to be called after RoomJo
 
 ```java
 public class Foo extends AppCompatActivity {
+    private void example() {
+        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
+    }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -513,7 +542,11 @@ public class Foo extends AppCompatActivity {
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
         InfobipRTC infobipRTC = InfobipRTC.getInstance();
         RoomCall roomCall = infobipRTC.getActiveRoomCall();
-        roomCall.startScreenShare(screenCapturer);
+        try {
+            roomCall.startScreenShare(screenCapturer);
+        } catch (ActionFailedException e) {
+            Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+        }
     }
 }
 ```
@@ -543,9 +576,15 @@ Stops sharing screen with the room.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.stopScreenShare();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    try {
+        roomCall.stopScreenShare();
+    } catch (ActionFailedException e) {
+        Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -564,14 +603,15 @@ Returns information whether the user has local screen share video enabled.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the user has local screen share video enabled, otherwise`false`.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the user has local screen share
+  video enabled, otherwise`false`.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-Log.d("WebRTC", String.format("Has screen share: %s", roomCall.hasScreenShare()));
+boolean hasScreenShare = roomCall.hasScreenShare();
 ```
 
 \
@@ -590,16 +630,20 @@ Returns video track for local camera video.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Video track representing local camera stream. `null` if there is no local camera video.
+- [`RTCVideoTrack`](./RTCVideoTrack) - Video track representing local camera stream. `null` if there is no local camera
+  video.
 
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-RTCVideoTrack localCamera = roomCall.localCameraTrack();
-if (localCamera != null) {
-    localCamera.addSink(localVideoRenderer);
+private void example() {
+    VideoRenderer localCameraVideoRenderer = findViewById(R.id.local_camera_video);
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    RTCVideoTrack localCamera = roomCall.localCameraTrack();
+    if (localCamera != null) {
+        localCamera.addSink(localCameraVideoRenderer);
+    }
 }
 ```
 
@@ -619,16 +663,20 @@ Returns video track for local screen share.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Video track representing local screen share stream. `null` if there is no local screen share.
+- [`RTCVideoTrack`](./RTCVideoTrack) - Video track representing local screen share stream. `null` if there is no local
+  screen share.
 
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-RTCVideoTrack localScreenShare = roomCall.localScreenShareTrack();
-if (localScreenShare != null) {
-    localScreenShare.addSink(localVideoRenderer);
+private void example() {
+    VideoRenderer localScreenShareVideoRenderer = findViewById(R.id.local_screen_share_video);
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    RTCVideoTrack localScreenShare = roomCall.localScreenShareTrack();
+    if (localScreenShare != null) {
+        localScreenShare.addSink(localScreenShareVideoRenderer);
+    }
 }
 ```
 
@@ -644,7 +692,8 @@ Configures event handler for room call events.
 
 ### Arguments
 
-- `roomCallEventListener`: [`RoomCallEventListener`](./RoomCallEventListener) - Interface with event methods that should be implemented, method per room call event to be handled.
+- `roomCallEventListener`: [`RoomCallEventListener`](./RoomCallEventListener) - Interface with event methods that should
+  be implemented, method per room call event to be handled.
 
 ### Returns
 
@@ -653,24 +702,31 @@ Configures event handler for room call events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.setEventListener(new DefaultRoomCallEventListener() {
-    @Override
-    public void onRoomJoined(RoomJoinedEvent roomJoinedEvent) {
-        Toast.makeText(getApplicationContext(), "Room joined!", Toast.LENGTH_LONG);
-    }
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.setEventListener(new DefaultRoomCallEventListener() {
+        @Override
+        public void onRoomJoined(RoomJoinedEvent roomJoinedEvent) {
+            Toast.makeText(getApplicationContext(), "Room joined!", Toast.LENGTH_LONG);
+        }
 
-    @Override
-    public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
-        Toast.makeText(getApplicationContext(), "Participant joined!", Toast.LENGTH_LONG);
-    }
+        @Override
+        public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
+            Toast.makeText(getApplicationContext(), "Participant joined!", Toast.LENGTH_LONG);
+        }
 
-    @Override
-    public void onParticipantLeft(ParticipantLeftEvent participantLeftEvent) {
-        Toast.makeText(getApplicationContext(), "Participant left!", Toast.LENGTH_LONG);
-    }
-});
+        @Override
+        public void onParticipantLeft(ParticipantLeftEvent participantLeftEvent) {
+            Toast.makeText(getApplicationContext(), "Participant left!", Toast.LENGTH_LONG);
+        }
+
+        @Override
+        public void onRoomLeft(RoomLeftEvent roomLeftEvent) {
+            Toast.makeText(getApplicationContext(), "Room left!", Toast.LENGTH_LONG);
+        }
+    });
+}
 ```
 
 \
@@ -689,7 +745,8 @@ Returns event handler for room call events.
 
 ### Returns
 
-- [`RoomCallEventListener`](./RoomCallEventListener) - Interface that should be implemented in order to handle room call events properly.
+- [`RoomCallEventListener`](./RoomCallEventListener) - Interface that should be implemented in order to handle room call
+  events properly.
 
 ### Example
 
@@ -721,9 +778,11 @@ requested one. Default value is [`FRONT`](./CameraOrientation#front).
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.cameraOrientation(VideoOptions.CameraOrientation.BACK);
+}
 ```
 
 \
@@ -749,8 +808,7 @@ Returns the current camera facing mode.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
-String cameraOrientation = roomCall.cameraOrientation().name();
-Toast.makeText(getApplicationContext(), "Camera orientation is " + cameraOrientation, Toast.LENGTH_LONG);
+VideoOptions.CameraOrientation cameraOrientation = roomCall.cameraOrientation();
 ```
 
 \
@@ -771,12 +829,23 @@ Pauses incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ActionFailedException`](./ActionFailedException) - if a method is called while the call is in the process of
+  reconnecting.
+
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.pauseIncomingVideo();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    try {
+        roomCall.pauseIncomingVideo();
+    } catch (ActionFailedException e) {
+        Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -797,20 +866,33 @@ Resumes incoming video media.
 
 - `N/A`
 
+### Throws
+
+- [`ActionFailedException`](./ActionFailedException) - if a method is called while the call is in the process of
+  reconnecting.
+
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.resumeIncomingVideo();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    try {
+        roomCall.resumeIncomingVideo();
+    } catch (ActionFailedException e) {
+        Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
 \
 <a name="set-network-quality-event-listener"></a>
+
 ## `setNetworkQualityEventListener(networkQualityEventListener)`
 
 ### Description
+
 Configures event handler for local network quality events.
 
 ### Arguments
@@ -819,20 +901,21 @@ Configures event handler for local network quality events.
   be implemented in order to handle local network quality events properly.
 
 ### Returns
+
 - `N/A`
 
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
-    @Override
-    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.setNetworkQualityEventListener(networkQualityChangedEvent -> {
         NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
-        Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
-    }
-});
+        Log.i("Room", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
+    });
+}
+
 ```
 
 \
@@ -851,8 +934,8 @@ Returns event handler for local network quality events.
 
 ### Returns
 
-- [`NetworkQualityEventListener`](./NetworkQualityEventListener) -
-  Interface that should be implemented in order to handle local network quality events properly.
+- [`NetworkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to
+  handle local network quality events properly.
 
 ### Example
 
@@ -884,16 +967,15 @@ Configures event handler for other participant's network quality events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.setParticipantNetworkQualityEventListener(new ParticipantNetworkQualityEventListener() {
-    @Override
-    public void onParticipantNetworkQualityChanged(ParticipantNetworkQualityChangedEvent participantNetworkQualityChangedEvent) {
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.setParticipantNetworkQualityEventListener(participantNetworkQualityChangedEvent -> {
         Participant participant = participantNetworkQualityChangedEvent.getParticipant();
         NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
-        Log.d("WebRTC",String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
-    }
-});
+        Log.i("Room", String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
+    });
+}
 ```
 
 \
@@ -953,7 +1035,7 @@ AudioDeviceManager audioDeviceManager = roomCall.audioDeviceManager();
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
 ## `audioQualityMode(audioQualityMode)`
 
@@ -963,7 +1045,7 @@ Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio 
+- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio
   quality mode.
 
 ### Returns
@@ -973,9 +1055,39 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
+}
+```
+
+\
+\
+<a name="get-audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```java
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    AudioOptions.AudioQualityMode audioQualityMode = roomCall.audioQualityMode();
+}
 ```
 
 \
@@ -1027,7 +1139,6 @@ This method returns the instance of [`VideoFilter`](./VideoFilter) currently in 
 ### Example
 
 ```java
-// Retrieve the active room call and get the video filter
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 RoomCall roomCall = infobipRTC.getActiveRoomCall();
 VideoFilter videoFilter = roomCall.getVideoFilter();
@@ -1055,13 +1166,12 @@ existing video filter.
 ### Example
 
 ```java
-// Create a video filter
-VideoFilter videoFilter = createVideoFilter();
-
-// Set the video filter for the active room call
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.setVideoFilter(videoFilter);
+private void example() {
+    VideoFilter videoFilter = createVideoFilter();
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.setVideoFilter(videoFilter);
+}
 ```
 
 \
@@ -1085,10 +1195,11 @@ This convenience method removes the video filter if it is present.
 ### Example
 
 ```java
-// Clear the video filter for the active room call
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.clearVideoFilter();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.clearVideoFilter();
+}
 ```
 
 \
@@ -1102,7 +1213,8 @@ roomCall.clearVideoFilter();
 Leaves the room, which results in the following events:
 
 - user who left the room receives the [`RoomLeftEvent`](./RoomLeftEvent)
-- all the other participants who remained in the room receive the [`ParticipantLeftEvent`](./ParticipantLeftEvent) referencing the participant who left the room
+- all the other participants who remained in the room receive the [`ParticipantLeftEvent`](./ParticipantLeftEvent)
+  referencing the participant who left the room
 
 ### Arguments
 
@@ -1115,7 +1227,9 @@ Leaves the room, which results in the following events:
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-RoomCall roomCall = infobipRTC.getActiveRoomCall();
-roomCall.leave();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    RoomCall roomCall = infobipRTC.getActiveRoomCall();
+    roomCall.leave();
+}
 ```

@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the error code that the dialog was left with.
+Getter for the `errorCode` field.
 
 ### Arguments
 
@@ -16,5 +16,5 @@ Returns the error code that the dialog was left with.
 
 ### Returns
 
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field containing the information about the status after leaving
-  the dialog.
+- [`ErrorCode`](./ErrorCode) - The value of the `errorCode` field, which contains the information about the status after
+  leaving the dialog.

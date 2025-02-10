@@ -17,8 +17,16 @@ Getter for the `incomingApplicationCall` field.
 
 ### Returns
 
-- [`IncomingApplicationCall`](./IncomingApplicationCall) -
-Value of the `incomingApplicationCall` field representing the incoming application call.
+- [`IncomingApplicationCall`](./IncomingApplicationCall) - The value of the `incomingApplicationCall` field representing
+  the incoming application call.
+
+### Example
+
+```java
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+};
+```
 
 \
 \
@@ -36,5 +44,13 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
-  representing the additional custom information received with the incoming application call.
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - The value of the `customData` field
+  representing additional custom information received with the incoming application call.
+
+### Example
+
+```java
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    Map<String, String> customData = incomingApplicationCallEvent.getCustomData();
+};
+```

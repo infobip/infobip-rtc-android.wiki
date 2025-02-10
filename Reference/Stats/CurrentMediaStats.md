@@ -9,7 +9,7 @@
 
 ### Description
 
-Returns the current audio stats of the active call.
+Getter for the `currentAudioStats` field.
 
 ### Arguments
 
@@ -17,7 +17,8 @@ Returns the current audio stats of the active call.
 
 ### Returns
 
-- [`AudioStats`](./AudioStats) - Value of the `currentAudioStats` field.
+- [`AudioStats`](./AudioStats) - The value of the `currentAudioStats` field, which represents the current audio
+  statistics of the active call.
 
 \
 \
@@ -27,7 +28,7 @@ Returns the current audio stats of the active call.
 
 ### Description
 
-Returns the current MOS score of the active call where MOS stands for Mean Opinion Score.
+Getter for the `mos` field.
 
 ### Arguments
 
@@ -35,4 +36,5 @@ Returns the current MOS score of the active call where MOS stands for Mean Opini
 
 ### Returns
 
-- [`Double`](https://developer.android.com/reference/java/lang/Double) - Value of the `mos` field.
+- [`Double`](https://developer.android.com/reference/java/lang/Double) - The value of the `mos` field, which represents
+  the current Mean Opinion Score (MOS) of the active call.

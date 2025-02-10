@@ -13,7 +13,7 @@ Getter for the `status` field.
 
 ### Returns
 
-- [`Status`](./Status) - Value of the `status` field received after executing a method.
+- [`Status`](./Status) - The value of the `status` field, which represents the status received after executing a method.
 
 \
 \
@@ -27,5 +27,5 @@ Getter for the `description` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `description` field representing an
-error description or success message received after executing a method.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `description` field, which
+  represents an error description or success message received after executing a method.

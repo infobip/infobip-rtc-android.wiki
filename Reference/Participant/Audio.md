@@ -10,7 +10,7 @@
 
 ### Description
 
-Returns the status of the participant being muted.
+Getter for the `muted` field.
 
 ### Arguments
 
@@ -18,12 +18,13 @@ Returns the status of the participant being muted.
 
 ### Returns
 
-- [`Boolean`](https://developer.android.com/reference/java/lang/Boolean) - Represents if the participant is muted.
-  `true` if participant is muted, otherwise `false`.
+- [`Boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `muted` field, which
+  represents whether the participant is muted. The value is `true` if the participant is muted, otherwise `false`.
 
 ### Example
 
 ```java
+
 @Override
 public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
     Participant participant = participantJoinedEvent.getParticipant();
@@ -40,7 +41,7 @@ public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
 
 ### Description
 
-Returns the status of the participant being deafened.
+Getter for the `deaf` field.
 
 ### Arguments
 
@@ -48,12 +49,13 @@ Returns the status of the participant being deafened.
 
 ### Returns
 
-- [`Boolean`](https://developer.android.com/reference/java/lang/Boolean) - Represents if the participant is deafened.
-  `true` if participant is deafened, otherwise `false`.
+- [`Boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `deaf` field, which
+  represents whether the participant is deafened. The value is `true` if the participant is deafened, otherwise `false`.
 
 ### Example
 
 ```java
+
 @Override
 public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
     Participant participant = participantJoinedEvent.getParticipant();
@@ -70,7 +72,7 @@ public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
 
 ### Description
 
-Returns the status of the participant talking.
+Getter for the `talking` field.
 
 ### Arguments
 
@@ -78,12 +80,13 @@ Returns the status of the participant talking.
 
 ### Returns
 
-- [`Boolean`](https://developer.android.com/reference/java/lang/Boolean) - Represents if the participant is talking. 
-  `true` if participant is talking, otherwise `false`.
+- [`Boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `talking` field, which
+  represents whether the participant is talking. The value is `true` if the participant is talking, otherwise `false`.
 
 ### Example
 
 ```java
+
 @Override
 public void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent) {
     Participant participant = participantJoinedEvent.getParticipant();

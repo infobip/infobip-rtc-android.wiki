@@ -16,7 +16,7 @@ Getter for the `errorCode` field.
 
 ### Returns
 
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field that contains the reason why some action during the
+- [`ErrorCode`](./ErrorCode) - The value of the `errorCode` field, which contains the reason why some action during the
   conference call failed with an error.
 
 ### Example
@@ -25,7 +25,7 @@ Getter for the `errorCode` field.
 DefaultRoomCallEventListener roomCallEventListener = new DefaultRoomCallEventListener() {
     @Override
     public void onError(ErrorEvent errorEvent) {
-        Log.e("WebRTC", String.format("Error: %s.", errorEvent.getErrorCode().getDescription()));
+        Log.e("Room", String.format("Error: %s.", errorEvent.getErrorCode().getDescription()));
     }
 };
 ```

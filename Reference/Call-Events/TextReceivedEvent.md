@@ -19,18 +19,18 @@ Getter for the `text` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `text` field representing the
-  received text.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `text` field, which represents
+  the received text.
 
 ### Example
 
 ```java
 DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventListener() {
     @Override
-    public void onTextReceived(TextReceivedEvent textReceivedEvent) {   
+    public void onTextReceived(TextReceivedEvent textReceivedEvent) {
         String text = textReceivedEvent.getText();
     }
-});
+};
 ```
 
 \
@@ -49,17 +49,18 @@ Getter for the `from` field.
 
 ### Returns
 
-- [`Endpoint`](./Endpoint) - Value of the `from` field representing the endpoint which the received text was sent from.
+- [`Endpoint`](./Endpoint) - The value of the `from` field, which represents the endpoint from which the received text
+  was sent.
 
 ### Example
 
 ```java
 DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventListener() {
     @Override
-    public void onTextReceived(TextReceivedEvent textReceivedEvent) {   
+    public void onTextReceived(TextReceivedEvent textReceivedEvent) {
         Endpoint from = textReceivedEvent.getFrom();
     }
-});
+};
 ```
 
 \
@@ -78,8 +79,8 @@ Getter for the `date` field.
 
 ### Returns
 
-- [`Date`](https://developer.android.com/reference/java/util/Date) - Value of the `date` field representing the time
-  which the text has been received at.
+- [`Date`](https://developer.android.com/reference/java/util/Date) - The value of the `date` field, which represents the
+  time when the text was received.
 
 ### Example
 
@@ -89,7 +90,7 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
     public void onTextReceived(TextReceivedEvent textReceivedEvent) {
         Date date = textReceivedEvent.getDate();
     }
-});
+};
 ```
 
 \
@@ -108,9 +109,9 @@ Getter for the `direct` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `direct` field indicating
-  whether the received text has been sent directly to its recipient or it has been sent to all participants. If `true`,
-  the text has been sent directly, otherwise it has been sent to everyone in the call.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `direct` field, indicating
+  whether the received text was sent directly to its recipient or to all participants. If `true`, the text was sent
+  directly, otherwise it was sent to everyone in the call.
 
 ### Example
 
@@ -120,5 +121,5 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
     public void onTextReceived(TextReceivedEvent textReceivedEvent) {
         boolean isDirect = textReceivedEvent.isDirect();
     }
-});
+};
 ```

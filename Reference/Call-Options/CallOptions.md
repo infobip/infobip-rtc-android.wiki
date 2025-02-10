@@ -2,6 +2,7 @@
 - [`AudioOptions getAudioOptions()`](#get-audio-options)
 - [`RecordingOptions getRecordingOptions()`](#get-recording-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
+- [`boolean isAutoReconnect()`](#is-auto-reconnect)
 
 \
 \
@@ -19,8 +20,8 @@ Getter for the `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - Value of the `audio` field indicating whether
-  the call should include local audio.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `audio` field indicating
+  whether the call should include local audio.
 
 ### Example
 
@@ -45,8 +46,8 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
-  the audio.
+- [`AudioOptions`](./AudioOptions) - The value of the `audioOptions` field indicating what configuration should be used
+  for the audio.
 
 ### Example
 
@@ -73,7 +74,7 @@ Getter for the `recordingOptions` field.
 
 ### Returns
 
-- [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field representing the recording
+- [`RecordingOptions`](./RecordingOptions) - The value of the `recordingOptions` field representing the recording
   configuration to be used for the call.
 
 ### Example
@@ -93,7 +94,7 @@ RecordingOptions recordingOptions = phoneCallOptions.getRecordingOptions();
 
 ### Description
 
-Getter for `customData` field.
+Getter for the `customData` field.
 
 ### Arguments
 
@@ -101,12 +102,42 @@ Getter for `customData` field.
 
 ### Returns
 
-- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - Value of the `customData` field
+- [`Map<String, String>`](https://developer.android.com/reference/java/util/Map) - The value of the `customData` field
   representing the additional custom information added to the call options.
 
 ### Example
 
 ```java
-CallOptions callOptions = CallOptions.builder().customData(Map.of("username", "Alice")).build();
-Map<String, String> customData = callOptions.getCustomData();
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
+        .customData(Map.of("username", "Alice"))
+        .build();
+Map<String, String> customData = phoneCallOptions.getCustomData();
+```
+
+\
+\
+<a name="is-auto-reconnect"></a>
+
+## `isAutoReconnect()`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - The value of the `autoReconnect` field
+  indicating whether the call should automatically reconnect.
+
+### Example
+
+```java
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
+        .autoReconnect(true)
+        .build();
+boolean autoReconnectEnabled = phoneCallOptions.isAutoReconnect();
 ```

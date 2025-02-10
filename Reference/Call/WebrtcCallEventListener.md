@@ -5,13 +5,14 @@
 - [`void onCameraVideoRemoved()`](#on-camera-video-removed)
 - [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
 - [`void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent)`](#on-screen-share-removed)
-- [`void onRemoteCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
-- [`void onRemoteCameraVideoRemoved()`](#on-camera-video-removed)
-- [`void onRemoteScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
-- [`void onRemoteScreenShareRemoved()`](#on-screen-share-removed)
+- [`void onRemoteCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-remote-camera-video-added)
+- [`void onRemoteCameraVideoRemoved()`](#on-remote-camera-video-removed)
+- [`void onRemoteScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-remote-screen-share-added)
+- [`void onRemoteScreenShareRemoved()`](#on-remote-screen-share-removed)
 - [`void onRemoteMuted()`](#on-remote-muted)
 - [`void onRemoteUnmuted()`](#on-remote-unmuted)
-- [`void onCallRecordingStarted(CallRecordingStartedEvent callRecordingStartedEvent)`](#on-call-recording-started)
+- [`void onRemoteDisconnected(RemoteDisconnectedEvent remoteDisconnectedEvent)`](#on-remote-disconnected)
+- [`void onRemoteReconnected(RemoteReconnectedEvent remoteReconnectedEvent)`](#on-remote-reconnected)
 
 \
 \
@@ -21,11 +22,12 @@
 
 ### Description
 
-Method that is triggered when camera video has been added locally on a call.
+This callback method is triggered when a local camera video is added to the call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local camera RTC video track.
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event object representing the local
+  camera RTC video track.
 
 ### Returns
 
@@ -39,11 +41,12 @@ Method that is triggered when camera video has been added locally on a call.
 
 ### Description
 
-Method that is triggered when camera video has been updated (in any way changed) locally on a call.
+This callback method is triggered when the local camera video is updated during the call.
 
 ### Arguments
 
-- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the updated local camera RTC video track.
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event object representing the
+  updated local camera RTC video track.
 
 ### Returns
 
@@ -57,11 +60,11 @@ Method that is triggered when camera video has been updated (in any way changed)
 
 ### Description
 
-Method that is triggered when camera video has been removed locally on a call.
+This callback method is triggered when the local camera video is removed during the call.
 
 ### Arguments
 
-- `none`
+- `N/A`
 
 ### Returns
 
@@ -75,11 +78,12 @@ Method that is triggered when camera video has been removed locally on a call.
 
 ### Description
 
-Method that is triggered when screen sharing has been started locally on a call.
+This callback method is triggered when screen sharing is initiated locally on the call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains the local screen share RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event object representing the screen
+  share track added to the call.
 
 ### Returns
 
@@ -93,12 +97,12 @@ Method that is triggered when screen sharing has been started locally on a call.
 
 ### Description
 
-Method that is triggered when screen sharing has been stopped locally on a call.
+This callback method is triggered when screen sharing is removed locally from the call.
 
 ### Arguments
 
-- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
-  reason for the screenshare removal.
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event object representing the
+  reason for the removal of the screen share.
 
 ### Returns
 
@@ -112,11 +116,12 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Description
 
-Method that is triggered when the remote user has added their camera video to the call.
+This callback method is triggered when a remote endpoint adds their camera video to the call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the remote camera RTC video track.
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event object representing the remote
+  camera RTC video track.
 
 ### Returns
 
@@ -130,11 +135,11 @@ Method that is triggered when the remote user has added their camera video to th
 
 ### Description
 
-Method that is triggered when the remote user has removed their camera video from the call.
+This callback method is triggered when a remote endpoint removes their camera video from the call.
 
 ### Arguments
 
-- `none`
+- `N/A`
 
 ### Returns
 
@@ -148,11 +153,12 @@ Method that is triggered when the remote user has removed their camera video fro
 
 ### Description
 
-Method that is triggered when the remote user has shared their screen in the call.
+This callback method is triggered when a remote endpoint starts sharing their screen on the call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event instance which contains the remote screen share RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event object representing the remote
+  screen share RTC video track.
 
 ### Returns
 
@@ -166,11 +172,11 @@ Method that is triggered when the remote user has shared their screen in the cal
 
 ### Description
 
-Method that is triggered when the remote participant has removed their shared screen from the call.
+This callback method is triggered when a remote endpoint stops sharing their screen on the call.
 
 ### Arguments
 
-- `none`
+- `N/A`
 
 ### Returns
 
@@ -184,11 +190,11 @@ Method that is triggered when the remote participant has removed their shared sc
 
 ### Description
 
-Method that is triggered when the remote user has been muted in the call.
+This callback method is triggered when a remote endpoint is muted on the call.
 
 ### Arguments
 
-- `none`
+- `N/A`
 
 ### Returns
 
@@ -202,11 +208,11 @@ Method that is triggered when the remote user has been muted in the call.
 
 ### Description
 
-Method that is triggered when the remote user has been unmuted in the call.
+This callback method is triggered when a remote endpoint is unmuted on the call.
 
 ### Arguments
 
-- `none`
+- `N/A`
 
 ### Returns
 
@@ -214,18 +220,37 @@ Method that is triggered when the remote user has been unmuted in the call.
 
 \
 \
-<a name="on-call-recording-started"></a>
+<a name="on-remote-disconnected"></a>
 
-## `onCallRecordingStarted(callRecordingStartedEvent)`
+## `onRemoteDisconnected(remoteDisconnectedEvent)`
 
 ### Description
 
-Method that is triggered when the call recording has been started.
+This callback method is triggered when a remote endpoint disconnects from the call.
 
 ### Arguments
 
-- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event instance which contains data about the current
-  recording type in the call when the call recording is started.
+- `remoteDisconnectedEvent`: [`RemoteDisconnectedEvent`](./RemoteDisconnectedEvent) - Event object representing the
+  remote user disconnecting.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-remote-reconnected"></a>
+
+## `onRemoteReconnected(remoteReconnectedEvent)`
+
+### Description
+
+This callback method is triggered when a remote endpoint reconnects to the call.
+
+### Arguments
+
+- `remoteReconnectedEvent`: [`RemoteReconnectedEvent`](./RemoteReconnectedEvent) - Event object representing the remote
+  user reconnecting.
 
 ### Returns
 

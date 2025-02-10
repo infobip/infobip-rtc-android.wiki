@@ -8,7 +8,7 @@
 
 ### Description
 
-Method that is triggered when participant's network quality has changed.
+This callback method is triggered when a participant's network quality has changed.
 
 ### Arguments
 
@@ -22,12 +22,9 @@ Method that is triggered when participant's network quality has changed.
 ### Example
 
 ```java
-ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = new ParticipantNetworkQualityEventListener() {
-    @Override
-    public void onParticipantNetworkQualityChanged(ParticipantNetworkQualityChangedEvent participantNetworkQualityChangedEvent) {
-        Participant participant = participantNetworkQualityChangedEvent.getParticipant();
-        NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
-        Log.d("WebRTC",String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
-    }
-}
+ParticipantNetworkQualityEventListener participantNetworkQualityEventListener = participantNetworkQualityChangedEvent -> {
+    Participant participant = participantNetworkQualityChangedEvent.getParticipant();
+    NetworkQuality networkQuality = participantNetworkQualityChangedEvent.getNetworkQuality();
+    Log.d("Room", String.format("%s's network quality changed to %s (value %s)", participant.getEndpoint().identifier(), networkQuality, networkQuality.getScore()));
+};
 ```

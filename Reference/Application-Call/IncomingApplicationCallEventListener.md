@@ -8,12 +8,12 @@
 
 ### Description
 
-Method executed once an incoming application call event is received.
+This callback method is triggered when an incoming application call is received.
 
 ### Arguments
 
-- `incomingApplicationCallEvent`: [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) - Instance of
-  the `IncomingApplicationCallEvent`.
+- `incomingApplicationCallEvent`: [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) - Event object
+  containing the received incoming application call, along with any associated custom data.
 
 ### Returns
 
@@ -22,11 +22,8 @@ Method executed once an incoming application call event is received.
 ### Example
 
 ```java
-IncomingApplicationCallEventListener incomingApplicationCallEventListener = new IncomingApplicationCallEventListener() {
-    @Override
-    public void onIncomingApplicationCall(IncomingApplicationCallEvent incomingApplicationCallEvent) {
-        IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
-        Log.d("WebRTC", "Received an incoming application call from: " + incomingApplicationCall.from());
-    }
-}
+IncomingApplicationCallEventListener incomingApplicationCallEventListener = incomingApplicationCallEvent -> {
+    IncomingApplicationCall incomingApplicationCall = incomingApplicationCallEvent.getIncomingApplicationCall();
+    Map<String, String> customData = incomingApplicationCallEvent.getCustomData();
+};
 ```

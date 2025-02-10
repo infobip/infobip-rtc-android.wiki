@@ -31,14 +31,13 @@ Returns the inner video filter performing the filtering logic.
 
 ### Description
 
-If the video filter encounters an unrecoverable error which wasn't thrown synchronously
-during initialization, it should be reported through this method. Once called, the video filter
-will be stopped and removed, falling back to the unfiltered video stream.
+If the video filter encounters an unrecoverable error which wasn't thrown synchronously during initialization, it should
+be reported through this method. Once called, the video filter will be stopped and removed, falling back to the
+unfiltered video stream.
 
 ### Returns
 
 - `N/A`
-
 
 \
 \
@@ -46,21 +45,21 @@ will be stopped and removed, falling back to the unfiltered video stream.
 
 ## `notifyFrameProcessed(frame, rotation, timestampNs)`
 
-- `frame`: [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) - The filtered frame that should be sent.
-- `rotation`: [`int`](https://developer.android.com/reference/java/lang/Integer) - The rotation of the frame. Useful if your
-  filtering logic needs to know whether the video isn't upright (e.g. device is upside down).
-- `timestampNs`: [`Long`](https://developer.android.com/reference/java/lang/Long) - Timestamp of the frame in nano seconds.
+- `frame`: [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) - The filtered frame that should
+  be sent.
+- `rotation`: [`int`](https://developer.android.com/reference/java/lang/Integer) - The rotation of the frame. Useful if
+  your filtering logic needs to know whether the video isn't upright (e.g. device is upside down).
+- `timestampNs`: [`Long`](https://developer.android.com/reference/java/lang/Long) - Timestamp of the frame in
+  nanoseconds.
 
 ### Description
 
-When `applyFilter` is called, once the filtered frame is ready, the video filter should be
-notified using this method. The supplied frame is encoded and sent as video output.
+When `applyFilter` is called, once the filtered frame is ready, the video filter should be notified using this method.
+The supplied frame is encoded and sent as video output.
 
 ### Returns
 
 - `N/A`
-
-
 
 \
 \
@@ -75,9 +74,8 @@ Returns a reference to the video filter thread handler. Only valid while the vid
 
 ### Returns
 
-- [`Handler`](https://developer.android.com/reference/android/os/Handler) - A reference to the handler for the 
+- [`Handler`](https://developer.android.com/reference/android/os/Handler) - A reference to the handler for the
   corresponding video filter thread.
-
 
 \
 \
@@ -85,15 +83,15 @@ Returns a reference to the video filter thread handler. Only valid while the vid
 
 ## `configureFramerate(filterFps)`
 
-- `filterFps`: [`int`](https://developer.android.com/reference/java/lang/Integer) -The requested framerate.
+- `filterFps`: [`int`](https://developer.android.com/reference/java/lang/Integer) - The requested framerate.
 
 ### Description
 
-Configure what framerate the video filter should request filtered frames with. Doesn't affect 
-the source framerate. The effective framerate is `min(sourceFramerate, filterFramerate)`.
-If the filter configured to operate on a lower framerate than the source generates, frameskipping
-will occur. For example, if the source feed is 30 fps, while the video filter is configured to operate
-at 15 fps, every second frame will be skipped to avoid hiccups while still meeting the requirements.
+Configure what framerate the video filter should request filtered frames with. Doesn't affect the source framerate. The
+effective framerate is `min(sourceFramerate, filterFramerate)`. If the filter configured to operate on a lower framerate
+than the source generates, frameskipping will occur. For example, if the source feed is 30 fps, while the video filter
+is configured to operate at 15 fps, every second frame will be skipped to avoid hiccups while still meeting the
+requirements.
 
 ### Returns
 

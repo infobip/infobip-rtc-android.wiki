@@ -1,9 +1,9 @@
-- [`USER_REQUEST`](#user_request)
-- [`ACTIVE_PRESENTER_CHANGED`](#active_participant_changed)
+- [`USER_REQUEST`](#user-request)
+- [`ACTIVE_PRESENTER_CHANGED`](#active-participant-changed)
 
 \
 \
-<a name="user_request"></a>
+<a name="user-request"></a>
 
 ## `USER_REQUEST`
 
@@ -13,7 +13,7 @@ Screen share was removed upon the user's request.
 
 \
 \
-<a name="active_participant_changed"></a>
+<a name="active-participant-changed"></a>
 
 ## `ACTIVE_PRESENTER_CHANGED`
 

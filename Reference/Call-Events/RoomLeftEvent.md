@@ -9,7 +9,7 @@
 
 ### Description
 
-Returns the error code that the room was left with.
+Getter for the `errorCode` field.
 
 ### Arguments
 
@@ -17,8 +17,8 @@ Returns the error code that the room was left with.
 
 ### Returns
 
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field containing the information about the status after leaving 
-  the room.
+- [`ErrorCode`](./ErrorCode) - The value of the `errorCode` field, which contains information about the status after
+  leaving the room.
 
 \
 \
@@ -28,7 +28,7 @@ Returns the error code that the room was left with.
 
 ### Description
 
-Returns the total media stats for the room that was left.
+Getter for the `totalMediaStats` field.
 
 ### Arguments
 
@@ -36,5 +36,5 @@ Returns the total media stats for the room that was left.
 
 ### Returns
 
-- [`TotalMediaStats`](./TotalMediaStats) - Value of the `totalMediaStats` field containing the summary of the
+- [`TotalMediaStats`](./TotalMediaStats) - The value of the `totalMediaStats` field, which contains a summary of the
   media stats collected for the duration of the call.

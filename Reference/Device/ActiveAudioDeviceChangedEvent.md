@@ -16,7 +16,7 @@ Getter for the `activeAudioDevice` field.
 
 ### Returns
 
-- [`AudioDevice`](./AudioDevice) - Value of the `activeAudioDevice` field representing the currently active audio
+- [`AudioDevice`](./AudioDevice) - The value of the `activeAudioDevice` field representing the currently active audio
   device.
 
 ### Example
@@ -27,5 +27,5 @@ AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventL
     public void onActiveAudioDeviceChanged(@NonNull ActiveAudioDeviceChangedEvent activeAudioDeviceChangedEvent) {
         AudioDevice activeAudioDevice = activeAudioDeviceChangedEvent.getActiveAudioDevice();
     }
-});
+};
 ```

@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the error code that the conference was left with.
+Getter for the `errorCode` field.
 
 ### Arguments
 
@@ -16,5 +16,5 @@ Returns the error code that the conference was left with.
 
 ### Returns
 
-- [`ErrorCode`](./ErrorCode) - Value of the `errorCode` field containing the information about the status after leaving
-  the conference.
+- [`ErrorCode`](./ErrorCode) - The value of the `errorCode` field, which contains information about the status after
+  leaving the conference.

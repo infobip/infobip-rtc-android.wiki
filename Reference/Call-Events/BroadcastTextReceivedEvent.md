@@ -17,18 +17,18 @@ Getter for the `text` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `text` field representing the
-  received text.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `text` field, which represents
+  the received text.
 
 ### Example
 
 ```java
 DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventListener() {
     @Override
-    public void onBroadcastTextReceived(BroadcastTextReceivedEvent broadcastTextReceivedEvent) {   
+    public void onBroadcastTextReceived(BroadcastTextReceivedEvent broadcastTextReceivedEvent) {
         String text = broadcastTextReceivedEvent.getText();
     }
-});
+};
 ```
 
 \
@@ -47,8 +47,8 @@ Getter for the `date` field.
 
 ### Returns
 
-- [`Date`](https://developer.android.com/reference/java/util/Date) - Value of the `date` field representing the time
-  which the text has been received at.
+- [`Date`](https://developer.android.com/reference/java/util/Date) - The value of the `date` field, representing the
+  time the text was received.
 
 ### Example
 
@@ -58,5 +58,5 @@ DataChannelEventListener dataChannelEventListener = new DefaultDataChannelEventL
     public void onBroadcastTextReceived(BroadcastTextReceivedEvent broadcastTextReceivedEvent) {
         Date date = broadcastTextReceivedEvent.getDate();
     }
-});
+};
 ```

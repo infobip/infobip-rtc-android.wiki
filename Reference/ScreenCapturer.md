@@ -12,8 +12,10 @@ Creates a new instance of `ScreenCapturer`.
 
 ### Arguments
 
-- `screenCaptureIntentResult`: [`int`](https://developer.android.com/reference/java/lang/Integer) - Starting screen share activity result
-- `screenCaptureIntentData`: [`Intent`](https://developer.android.com/reference/android/content/Intent) - Starting screen share activity Intent
+- `screenCaptureIntentResult`: [`int`](https://developer.android.com/reference/java/lang/Integer) - Starting screen
+  share activity result
+- `screenCaptureIntentData`: [`Intent`](https://developer.android.com/reference/android/content/Intent) - Starting
+  screen share activity Intent
 
 ### Returns
 

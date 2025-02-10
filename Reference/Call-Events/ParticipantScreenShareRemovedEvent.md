@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the participant that removed their screenshare video.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -16,4 +16,5 @@ Returns the participant that removed their screenshare video.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that removed their screenshare video.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that removed
+  their screenshare video.

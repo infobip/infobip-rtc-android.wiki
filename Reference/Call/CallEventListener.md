@@ -3,6 +3,9 @@
 - [`void onEstablished(CallEstablishedEvent callEstablishedEvent)`](#on-established)
 - [`void onHangup(CallHangupEvent callHangupEvent)`](#on-hangup)
 - [`void onError(ErrorEvent errorEvent)`](#on-error)
+- [`void onCallRecordingStarted(CallRecordingStartedEvent callRecordingStartedEvent)`](#on-call-recording-started)
+- [`void onReconnecting(ReconnectingEvent reconnectingEvent)`](#on-reconnecting)
+- [`void onReconnected(ReconnectedEvent reconnectedEvent)`](#on-reconnected)
 
 \
 \
@@ -12,11 +15,12 @@
 
 ### Description
 
-Method that is triggered when a call is ringing
+This callback method is triggered when a call enters the ringing state.
 
 ### Arguments
 
-- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event instance which is used when a call is ringing. Does not contain any additional data.
+- `callRingingEvent`: [`CallRingingEvent`](./CallRingingEvent) - Event object representing the ringing state. This event
+  does not include any additional data.
 
 ### Returns
 
@@ -30,11 +34,12 @@ Method that is triggered when a call is ringing
 
 ### Description
 
-Method that is triggered when there is media to be played before establishing a call.
+This callback method is triggered when early media playback becomes available prior to the call being established.
 
 ### Arguments
 
-- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event instance which is used when there is media to be played before establishing a call. Does not contain any additional data.
+- `callEarlyMediaEvent`: [`CallEarlyMediaEvent`](./CallEarlyMediaEvent) - Event object representing early media
+  playback. This event does not include any additional data.
 
 ### Returns
 
@@ -48,11 +53,12 @@ Method that is triggered when there is media to be played before establishing a 
 
 ### Description
 
-Method that is triggered when a call is established.
+This callback method is triggered when a call is successfully established.
 
 ### Arguments
 
-- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event instance relevant for establishing a call. Does not contain any additional data.
+- `callEstablishedEvent`: [`CallEstablishedEvent`](./CallEstablishedEvent) - Event object representing the established
+  call state. This event does not include any additional data.
 
 ### Returns
 
@@ -66,11 +72,12 @@ Method that is triggered when a call is established.
 
 ### Description
 
-Method that is triggered when a call has been hung up. This covers both normal hang up and when a call has been hung up because of an error.
+This callback method is triggered when the call terminates, either successfully or due to an error.
 
 ### Arguments
 
-- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event instance which contains data relevant for the hangup. Contains data about the hangup error code, which informs if the call ended without an error or with a certain error (depending on the code).
+- `callHangupEvent`: [`CallHangupEvent`](./CallHangupEvent) - Event object containing details about the call
+  termination, including error codes.
 
 ### Returns
 
@@ -84,11 +91,68 @@ Method that is triggered when a call has been hung up. This covers both normal h
 
 ### Description
 
-Method that is triggered when a call has encountered an error which does not hang up the call.
+This callback method is triggered when a non-terminating error occurs during the call.
 
 ### Arguments
 
-- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error.
+- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event object containing details about the error, including error codes.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-call-recording-started"></a>
+
+## `onCallRecordingStarted(callRecordingStartedEvent)`
+
+### Description
+
+This callback method is triggered when the call recording starts.
+
+### Arguments
+
+- `callRecordingStartedEvent`: [`CallRecordingStartedEvent`](./CallRecordingStartedEvent) - Event object containing
+  details about the recording type when call recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnecting"></a>
+
+## `onReconnecting(reconnectingEvent)`
+
+### Description
+
+This callback method is triggered when the call initiates the reconnecting process.
+
+### Arguments
+
+- `reconnectingEvent`: [`ReconnectingEvent`](./ReconnectingEvent) - Event object representing the initiation of the
+  call's reconnecting process. This event does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-reconnected"></a>
+
+## `onReconnected(reconnectedEvent)`
+
+### Description
+
+This callback method is triggered when the call successfully reconnects.
+
+### Arguments
+
+- `reconnectedEvent`: [`ReconnectedEvent`](./ReconnectedEvent) - Event object representing the successful reconnection
+  of the call. This event does not contain any additional data.
 
 ### Returns
 

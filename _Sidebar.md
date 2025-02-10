@@ -12,6 +12,7 @@
 - [Network quality events](Network-Quality-Events)
 - [Audio device manager](Audio-Device-Manager)
 - [Getting FCM details](Getting-FCM-Details)
+- [Handling call reconnects](Handling-Reconnects)
 
 ## Migration guides
 
@@ -63,6 +64,7 @@
 - [VideoMode](VideoMode)
 
 - [AudioOptions](AudioOptions)
+- [AudioQualityMode](AudioQualityMode)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
@@ -82,8 +84,6 @@
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
-- [RoomRejoinedEvent](RoomRejoinedEvent)
-- [RoomRejoiningEvent](RoomRejoiningEvent)
 - [ParticipantJoiningEvent](ParticipantJoiningEvent)
 - [ParticipantJoinedEvent](ParticipantJoinedEvent)
 - [ParticipantLeftEvent](ParticipantLeftEvent)
@@ -148,9 +148,12 @@
 - [ParticipantNetworkQualityEventListener](ParticipantNetworkQualityEventListener)
 - [RemoteNetworkQualityEventListener](RemoteNetworkQualityEventListener)
 
-- [ReconnectHandler](ReconnectHandler)
 - [ReconnectedEvent](ReconnectedEvent)
 - [ReconnectingEvent](ReconnectingEvent)
+- [ParticipantDisconnectedEvent](ParticipantDisconnectedEvent)
+- [ParticipantReconnectedEvent](ParticipantReconnectedEvent)
+- [RemoteDisconnectedEvent](RemoteDisconnectedEvent)
+- [RemoteReconnectedEvent](RemoteReconnectedEvent)
 
 - [AudioDevice](AudioDevice)
 - [AudioDeviceType](AudioDeviceType)

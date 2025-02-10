@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the participant that has been unmuted.
+Getter for the `participant` field.
 
 ### Arguments
 
@@ -16,4 +16,16 @@ Returns the participant that has been unmuted.
 
 ### Returns
 
-- [`Participant`](./Participant) - Represents the participant that has been unmuted.
+- [`Participant`](./Participant) - The value of the `participant` field, which represents the participant that has been
+  unmuted.
+
+### Example
+
+```java
+RoomCallEventListener roomCallEventListener = new DefaultRoomCallEventListener() {
+    @Override
+    public void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent) {
+        Participant participant = participantUnmutedEvent.getParticipant();
+    }
+};
+```

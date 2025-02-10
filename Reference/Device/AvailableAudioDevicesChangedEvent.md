@@ -16,8 +16,8 @@ Getter for the `availableAudioDevices` field.
 
 ### Returns
 
-- [`Set<AudioDevice>`](./AudioDevice) - Value of the `availableAudioDevices` field representing a set of currently
-  available audio device sorted by the priority order.
+- [`Set<AudioDevice>`](./AudioDevice) - The value of the `availableAudioDevices` field, which represents a set of
+  currently available audio devices sorted by the priority order.
 
 ### Example
 
@@ -27,5 +27,5 @@ AudioDeviceEventListener audioDeviceEventListener = new DefaultAudioDeviceEventL
     public void onAvailableAudioDevicesChanged(@NonNull AvailableAudioDevicesChangedEvent availableAudioDevicesChangedEvent) {
         Set<AudioDevice> availableAudioDevices = availableAudioDevicesChangedEvent.getAvailableAudioDevices();
     }
-});
+};
 ```

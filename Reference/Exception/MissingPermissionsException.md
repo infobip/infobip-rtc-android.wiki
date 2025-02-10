@@ -18,5 +18,5 @@ Getter for the `permission` field.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `permission` field representing
-  the required permission.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `permission` field
+  representing the required permission.

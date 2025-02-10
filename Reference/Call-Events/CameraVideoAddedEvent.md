@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the local camera video track.
+Getter for the `track` field.
 
 ### Arguments
 
@@ -16,4 +16,4 @@ Returns the local camera video track.
 
 ### Returns
 
-- [`RTCVideoTrack`](./RTCVideoTrack) - Represents the local camera video track.
+- [`RTCVideoTrack`](./RTCVideoTrack) - The value of the `track` field, which represents the local camera video track.

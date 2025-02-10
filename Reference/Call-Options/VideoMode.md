@@ -9,8 +9,8 @@
 
 ### Description
 
-Video mode that enables subscription to all available streams. The expected quality of the streams in the grid video mode
-is explained in the `Video distribution`(./Video-distribution) section.
+Video mode that enables subscription to all available streams. The expected quality of the streams in the grid video
+mode is explained in the `Video distribution`(./Video-distribution) section.
 
 \
 \

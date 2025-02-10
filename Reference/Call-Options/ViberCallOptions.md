@@ -37,6 +37,7 @@ ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder();
 - [`Builder audioOptions(AudioOptions audioOptions)`](#builder-audio-options)
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
+- [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
 - [`ViberCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -140,6 +141,31 @@ Setter for the `customData` field.
 ```java
 Map<String, String> customData = Map.of("username", "Alice");
 ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().customData(customData);
+```
+
+\
+\
+<a name="builder-auto-reconnect"></a>
+
+## `autoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the automatic call
+  reconnect should be enabled. Disabled by default.
+
+### Returns
+
+- [`ViberCallOptions.Builder`](./ViberCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+ViberCallOptions.Builder viberCallOptionsBuilder = ViberCallOptions.builder().autoReconnect(true);
 ```
 
 \

@@ -11,7 +11,7 @@
 
 ### Description
 
-Returns the id of the joined room.
+Getter for the `id` field.
 
 ### Arguments
 
@@ -19,8 +19,8 @@ Returns the id of the joined room.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `id` field representing a unique
-  room call identifier
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `id` field, which represents a
+  unique room call identifier.
 
 \
 \
@@ -30,7 +30,7 @@ Returns the id of the joined room.
 
 ### Description
 
-Returns the name of the room that was joined.
+Getter for the `name` field.
 
 ### Arguments
 
@@ -38,8 +38,8 @@ Returns the name of the room that was joined.
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `name` field representing a room
-  name chosen by a room creator.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `name` field, which represents
+  the room name chosen by the room creator.
 
 \
 \
@@ -49,7 +49,7 @@ Returns the name of the room that was joined.
 
 ### Description
 
-Returns the list of participants already present in the room call.
+Getter for the `participants` field.
 
 ### Arguments
 
@@ -57,7 +57,7 @@ Returns the list of participants already present in the room call.
 
 ### Returns
 
-- [`List<Participant>`](./Participant) - Value of the `participants` field representing a list of participants
+- [`List<Participant>`](./Participant) - The value of the `participants` field, which represents a list of participants
   already present in the joined room call.
 
 \
@@ -68,7 +68,7 @@ Returns the list of participants already present in the room call.
 
 ### Description
 
-Returns the recording type with which the room was joined.
+Getter for the `recordingType` field.
 
 ### Arguments
 
@@ -76,4 +76,5 @@ Returns the recording type with which the room was joined.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing recording type preference.
+- [`RecordingType`](./RecordingType) - The value of the `recordingType` field, which represents the recording type
+  preference.

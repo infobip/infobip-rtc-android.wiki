@@ -15,7 +15,8 @@
 - [`void setNetworkQualityEventListener(NetworkQualityEventListener networkQualityEventListener)`](#set-network-quality-event-listener)
 - [`NetworkQualityEventListener getNetworkQualityEventListener()`](#get-network-quality-event-istener)
 - [`AudioDeviceManager audioDeviceManager()`](#audio-device-manager)
-- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#audio-quality-mode)
+- [`void audioQualityMode(AudioOptions.AudioQualityMode audioQualityMode)`](#set-audio-quality-mode)
+- [`AudioOptions.AudioQualityMode audioQualityMode()`](#get-audio-quality-mode)
 - [`void hangup()`](#hangup)
 
 \
@@ -41,7 +42,7 @@ Returns a unique call identifier.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-Toast.makeText(getApplicationContext(), "Call ID: " + webrtcCall.id(), Toast.LENGTH_LONG);
+String callId = webrtcCall.id();
 ```
 
 \
@@ -67,7 +68,7 @@ Returns current call status.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-Toast.makeText(getApplicationContext(), "Call status: " + webrtcCall.status(), Toast.LENGTH_LONG);
+CallStatus callStatus = webrtcCall.status();
 ```
 
 \
@@ -78,7 +79,8 @@ Toast.makeText(getApplicationContext(), "Call status: " + webrtcCall.status(), T
 
 ### Description
 
-Returns call duration in seconds calculated from the time call was established. `0` if the call has not been established yet.
+Returns call duration in seconds calculated from the time call was established. `0` if the call has not been established
+yet.
 
 ### Arguments
 
@@ -93,17 +95,7 @@ Returns call duration in seconds calculated from the time call was established. 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.setEventListener(new DefaultWebrtcCallEventListener() {
-    @Override
-    public void onHangup(CallHangupEvent callHangupEvent) {
-        int durationInSeconds = webrtcCall.duration();
-        int seconds = durationInSeconds % 60;
-        long minutes = durationInSeconds / 60 % 60;
-        long hours = durationInSeconds / 3600;
-        String duration = String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds);
-        Toast.makeText(getApplicationContext(), "Duration: " + duration, Toast.LENGTH_LONG);
-    }
-});
+int callDuration = webrtcCall.duration();
 ```
 
 \
@@ -129,7 +121,7 @@ Returns the time when the call started (but was not yet established). Initially,
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-Toast.makeText(getApplicationContext(), "Start time: " + webrtcall.startTime(), Toast.LENGTH_LONG).show();
+Date startTime = webrtcCall.startTime();
 ```
 
 \
@@ -155,12 +147,7 @@ Returns the time when the call was established. Initially, establishTime is `nul
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.setEventListener(new DefaultWebrtcCallEventListener( {
-    @Override
-    public void onEstablished(CallEstablishedEvent callEstablishedEvent) {
-        Toast.makeText(getApplicationContext(), "Establish time: " + webrtcCall.establishTime(), Toast.LENGTH_LONG);
-    }
-});
+Date establishTime = webrtcCall.establishTime();
 ```
 
 \
@@ -186,13 +173,7 @@ Returns the time when the call finished. Initially, endTime is `null`.
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.setEventListener(new DefaultWebrtcCallEventListener( {
-    @Override
-    public void onHangup(CallHangupEvent callHangupEvent) {
-        Toast.makeText(getApplicationContext(), "End time: " + webrtcCall.endTime(), Toast.LENGTH_LONG);
-    }
-});
-webrtcCall.hangup();
+Date endTime = webrtcCall.endTime();
 ```
 
 \
@@ -277,7 +258,7 @@ Endpoint counterpart = webrtcCall.counterpart();
 \
 <a name="mute"></a>
 
-## `mute(houldMute) throws ActionFailedException`
+## `mute(shouldMute)`
 
 ### Description
 
@@ -285,7 +266,8 @@ Controls whether the user's audio in the call should be muted after this action.
 
 ### Arguments
 
-- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be muted, otherwise `false`.
+- `shouldMute`: [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio should be
+  muted, otherwise `false`.
 
 ### Returns
 
@@ -298,9 +280,15 @@ Controls whether the user's audio in the call should be muted after this action.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.mute(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    try {
+        webrtcCall.mute(true);
+    } catch (ActionFailedException e) {
+        Log.w("WebRTC", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
@@ -319,15 +307,15 @@ Returns the information whether the user's audio is muted or not.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio is muted, otherwise `false`.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the audio is muted,
+  otherwise `false`.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-String muted = webrtcCall.muted() ? "muted" : "not muted";
-Toast.makeText(getApplicationContext(), "Audio is " + muted , Toast.LENGTH_LONG);
+boolean muted = webrtcCall.muted();
 ```
 
 \
@@ -353,9 +341,11 @@ played through the next available audio device based on the priority order.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.speakerphone(true);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    webrtcCall.speakerphone(true);
+}
 ```
 
 \
@@ -374,22 +364,22 @@ Returns information whether speakerphone is enabled.
 
 ### Returns
 
-- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the speakerphone is enabled, otherwise `false`.
+- [`boolean`](https://developer.android.com/reference/java/lang/Boolean) - `true` if the speakerphone is enabled,
+  otherwise `false`.
 
 ### Example
 
 ```java
 InfobipRTC infobipRTC = InfobipRTC.getInstance();
 WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-String speakerphoneOn = webrtcCall.speakerphone() ? "on" : "off";
-Toast.makeText(getApplicationContext(), "Speakerphone is " + speakerphoneOn, Toast.LENGTH_LONG);
+boolean speakerphone = webrtcCall.speakerphone();
 ```
 
 \
 \
 <a name="send-dtmf"></a>
 
-## `sendDTMF(dtmf) throws ActionFailedException`
+## `sendDTMF(dtmf)`
 
 ### Description
 
@@ -413,14 +403,21 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.sendDTMF("7");
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    try {
+        webrtcCall.sendDTMF("7");
+    } catch (ActionFailedException e) {
+        Log.w("WebRTC", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+    }
+}
 ```
 
 \
 \
 <a name="set-network-quality-event-listener"></a>
+
 ## `setNetworkQualityEventListener(networkQualityEventListener)`
 
 ### Description
@@ -429,7 +426,8 @@ Configures event handler for network quality events.
 
 ### Arguments
 
-- `networkQualityEventListener`: [`NetworkQualityEventListener`](./NetworkQualityEventListener) - Interface that should be implemented in order to handle network quality events properly.
+- `networkQualityEventListener`: [`NetworkQualityEventListener`](./NetworkQualityEventListener) - Interface that should
+  be implemented in order to handle network quality events properly.
 
 ### Returns
 
@@ -438,15 +436,14 @@ Configures event handler for network quality events.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.setNetworkQualityEventListener(new NetworkQualityEventListener() {
-    @Override
-    public void onNetworkQualityChanged(NetworkQualityChangedEvent networkQualityChangedEvent) {
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    webrtcCall.setNetworkQualityEventListener(networkQualityChangedEvent -> {
         NetworkQuality networkQuality = networkQualityChangedEvent.getNetworkQuality();
         Log.d("WebRTC", String.format("Local network quality is: %s (score: %s)", networkQuality, networkQuality.getScore()));
-    }
-});
+    });
+}
 ```
 
 \
@@ -506,7 +503,7 @@ AudioDeviceManager audioDeviceManager = webrtcCall.audioDeviceManager();
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
 ## `audioQualityMode(audioQualityMode)`
 
@@ -516,7 +513,7 @@ Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio 
+- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio
   quality mode.
 
 ### Returns
@@ -526,9 +523,39 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    webrtcCall.audioQualityMode(AudioOptions.AudioQualityMode.LOW_DATA);
+}
+```
+
+\
+\
+<a name="get-audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```java
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    AudioOptions.AudioQualityMode audioQualityMode = webrtcCall.audioQualityMode();
+}
 ```
 
 \
@@ -553,8 +580,10 @@ the hangup is processed by Infobip WebRTC platform.
 ### Example
 
 ```java
-InfobipRTC infobipRTC = InfobipRTC.getInstance();
-WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-webrtcCall.hangup();
+private void example() {
+    InfobipRTC infobipRTC = InfobipRTC.getInstance();
+    WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
+    webrtcCall.hangup();
+}
 ```
 

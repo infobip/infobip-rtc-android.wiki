@@ -19,8 +19,10 @@
 - [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
 - [`void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`](#on-participant-stopped-talking)
-- [`void onRoomRejoining(RoomRejoiningEvent roomRejoiningEvent)`](#on-room-rejoining)
-- [`void onRoomRejoined(RoomRejoinedEvent roomRejoinedEvent)`](#on-room-rejoined)
+- [`void onReconnecting(ReconnectingEvent reconnectingEvent)`](#on-room-reconnecting)
+- [`void onReconnected(ReconnectedEvent reconnectedEvent)`](#on-room-reconnected)
+- [`void onParticipantDisconnected(ParticipantDisconnectedEvent participantDisconnectedEvent)`](#on-participant-disconnected)
+- [`void onParticipantReconnected(ParticipantReconnectedEvent participantReconnectedEvent)`](#on-participant-reconnected)
 - [`void onRoomRecordingStarted(RoomRecordingStartedEvent roomRecordingStartedEvent)`](#on-room-recording-started)
 
 \
@@ -31,12 +33,12 @@
 
 ### Description
 
-Method that is triggered when the user has joined the room
+This callback method is triggered when the user joins the room.
 
 ### Arguments
 
-- `roomJoinedEvent`: [`RoomJoinedEvent`](./RoomJoinedEvent) - Event instance which contains data about the room that has
-  been joined. Contains data about the room id, name, and the participants already inside the room.
+- `roomJoinedEvent`: [`RoomJoinedEvent`](./RoomJoinedEvent) - Event object representing the room, including the room ID,
+  name, participants, and the recording type.
 
 ### Returns
 
@@ -50,12 +52,12 @@ Method that is triggered when the user has joined the room
 
 ### Description
 
-Method that is triggered when the user has left a room
+This callback method is triggered when the user leaves the room.
 
 ### Arguments
 
-- `roomLeftEvent`: [`RoomLeftEvent`](./RoomLeftEvent) - Event instance which contains data about the manner in which the
-  room has been left. Contains data about the error code that the room has been left with, be it no error or other.
+- `roomLeftEvent`: [`RoomLeftEvent`](./RoomLeftEvent) - Event object containing details about how the room was left,
+  including any error codes.
 
 ### Returns
 
@@ -69,12 +71,11 @@ Method that is triggered when the user has left a room
 
 ### Description
 
-Method that is triggered when a call has encountered an error which does not hang up the call.
+This callback method is triggered when a call encounters an error but does not hang up the call.
 
 ### Arguments
 
-- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event instance which contains data relevant to the error. Contains data
-  about the error code.
+- `errorEvent`: [`ErrorEvent`](./ErrorEvent) - Event object containing details about the error, including error codes.
 
 ### Returns
 
@@ -88,11 +89,11 @@ Method that is triggered when a call has encountered an error which does not han
 
 ### Description
 
-Method that is triggered when camera video has been added locally on a call.
+This callback method is triggered when a local camera video stream is added to the call.
 
 ### Arguments
 
-- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event instance which contains the local
+- `cameraVideoAddedEvent`: [`CameraVideoAddedEvent`](./CameraVideoAddedEvent) - Event object representing the local
   camera RTC video track.
 
 ### Returns
@@ -107,12 +108,12 @@ Method that is triggered when camera video has been added locally on a call.
 
 ### Description
 
-Method that is triggered when camera video has been updated (in any way changed) locally on a call.
+This callback method is triggered when the local camera video stream is updated during the call.
 
 ### Arguments
 
-- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event instance which contains the
-  updated local camera RTC video track.
+- `cameraVideoUpdatedEvent`: [`CameraVideoUpdatedEvent`](./CameraVideoUpdatedEvent) - Event object representing the
+  updated local camera video RTC track.
 
 ### Returns
 
@@ -126,7 +127,7 @@ Method that is triggered when camera video has been updated (in any way changed)
 
 ### Description
 
-Method that is triggered when camera video has been removed locally on a call.
+This callback method is triggered when the local camera video stream is removed during the call.
 
 ### Arguments
 
@@ -144,12 +145,12 @@ Method that is triggered when camera video has been removed locally on a call.
 
 ### Description
 
-Method that is triggered when screen sharing has been started locally on a call.
+This callback method is triggered when screen sharing is started locally on the call.
 
 ### Arguments
 
-- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](.ScreenShareAddedEvent) - Event instance which contains the local
-  screenshare RTC video track.
+- `screenShareAddedEvent`: [`ScreenShareAddedEvent`](./ScreenShareAddedEvent) - Event object representing the screen
+  share track added to the call.
 
 ### Returns
 
@@ -163,12 +164,12 @@ Method that is triggered when screen sharing has been started locally on a call.
 
 ### Description
 
-Method that is triggered when screen sharing has been stopped locally on a call.
+This callback method is triggered when screen sharing is stopped locally on the call.
 
 ### Arguments
 
-- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event instance which contains the
-  reason for the screenshare removal.
+- `screenShareRemovedEvent`: [`ScreenShareRemovedEvent`](./ScreenShareRemovedEvent) - Event object representing the
+  reason for the removal of the screen share.
 
 ### Returns
 
@@ -182,12 +183,12 @@ Method that is triggered when screen sharing has been stopped locally on a call.
 
 ### Description
 
-Method that is triggered when another participant is being added to the room.
+This callback method is triggered when a participant attempts to join the room.
 
 ### Arguments
 
-- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event instance which contains data
-  about the participant that is currently trying to join the room.
+- `participantJoiningEvent`: [`ParticipantJoiningEvent`](./ParticipantJoiningEvent) - Event object representing the
+  participant attempting to join the room, including participant details.
 
 ### Returns
 
@@ -197,16 +198,16 @@ Method that is triggered when another participant is being added to the room.
 \
 <a name="on-participant-joined"></a>
 
-## `void onParticipantJoined(ParticipantJoinedEvent participantJoinedEvent)`
+## `onParticipantJoined(participantJoinedEvent)`
 
 ### Description
 
-Method that is triggered when another participant has been added to the room.
+This callback method is triggered when a participant successfully joins the room.
 
 ### Arguments
 
-- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event instance which contains data
-  about the participant that has joined the room.
+- `participantJoinedEvent`: [`ParticipantJoinedEvent`](./ParticipantJoinedEvent) - Event object representing the
+  participant who joined the room, including participant details.
 
 ### Returns
 
@@ -216,16 +217,16 @@ Method that is triggered when another participant has been added to the room.
 \
 <a name="on-participant-left"></a>
 
-## `void onParticipantLeft(ParticipantLeftEvent participantLeftEvent)`
+## `onParticipantLeft(participantLeftEvent)`
 
 ### Description
 
-Method that is triggered when another participant has left the room.
+This callback method is triggered when a participant leaves the room.
 
 ### Arguments
 
-- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event instance which contains data about
-  the participant that has left the room.
+- `participantLeftEvent`: [`ParticipantLeftEvent`](./ParticipantLeftEvent) - Event object representing the
+  participant who left the room, including participant details.
 
 ### Returns
 
@@ -235,16 +236,16 @@ Method that is triggered when another participant has left the room.
 \
 <a name="on-participant-camera-video-added"></a>
 
-## `void onParticipantCameraVideoAdded(ParticipantCameraVideoAddedEvent participantCameraVideoAddedEvent)`
+## `onParticipantCameraVideoAdded(participantCameraVideoAddedEvent)`
 
 ### Description
 
-Method that is triggered when another participant has added their camera video to the room.
+This callback method is triggered when a participant's camera video is added to the room.
 
 ### Arguments
 
 - `participantCameraVideoAddedEvent`: [`ParticipantCameraVideoAddedEvent`](./ParticipantCameraVideoAddedEvent) - Event
-  instance which contains data about the added remote camera video and which specific participant added it.
+  object representing the participant's camera video track.
 
 ### Returns
 
@@ -254,16 +255,16 @@ Method that is triggered when another participant has added their camera video t
 \
 <a name="on-participant-camera-video-removed"></a>
 
-## `void onParticipantCameraVideoRemoved(ParticipantCameraVideoRemovedEvent participantCameraVideoRemovedEvent)`
+## `onParticipantCameraVideoRemoved(participantCameraVideoRemovedEvent)`
 
 ### Description
 
-Method that is triggered when another participant has removed their camera video from the room.
+This callback method is triggered when a participant's camera video is removed from the room.
 
 ### Arguments
 
 - `participantCameraVideoRemovedEvent`: [`ParticipantCameraVideoRemovedEvent`](./ParticipantCameraVideoRemovedEvent) -
-  Event instance which contains data describing which participant removed their camera video.
+  Event object representing the participant's removed camera video track.
 
 ### Returns
 
@@ -277,30 +278,31 @@ Method that is triggered when another participant has removed their camera video
 
 ### Description
 
-Method that is triggered when another participant has shared their screen to the room.
+This callback method is triggered when a participant starts sharing their screen during the room call.
 
 ### Arguments
 
 - `participantScreenShareAddedEvent`: [`ParticipantScreenShareAddedEvent`](./ParticipantScreenShareAddedEvent) - Event
-  instance which contains data about the added remote screenshare video and which specific participant added it.
+  object representing the participant's added screen share track.
 
 ### Returns
 
 - `N/A`
-  \
-  \
-  <a name="on-participant-screen-share-removed"></a>
+
+\
+\
+<a name="on-participant-screen-share-removed"></a>
 
 ## `onParticipantScreenShareRemoved(participantScreenShareRemovedEvent)`
 
 ### Description
 
-Method that is triggered when another participant has removed their shared screen from the room.
+This callback method is triggered when a participant stops sharing their screen during the room call.
 
 ### Arguments
 
 - `participantScreenShareRemovedEvent`: [`ParticipantScreenShareRemovedEvent`](./ParticipantScreenShareRemovedEvent) -
-  Event instance which contains data describing which participant removed their screenshare video.
+  Event object representing the participant's removed screen share track.
 
 ### Returns
 
@@ -314,12 +316,12 @@ Method that is triggered when another participant has removed their shared scree
 
 ### Description
 
-Method that is triggered when another participant has been muted in the room.
+This callback method is triggered when a participant mutes themselves during the room call.
 
 ### Arguments
 
-- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event instance which contains data
-  describing which participant has been muted.
+- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event object representing the
+  participant who muted themselves.
 
 ### Returns
 
@@ -333,12 +335,12 @@ Method that is triggered when another participant has been muted in the room.
 
 ### Description
 
-Method that is triggered when another participant has been unmuted in the room.
+This callback method is triggered when a participant mutes themselves during the room call.
 
 ### Arguments
 
-- `participantUnmutedEvent`: [`ParticipantUnmutedEvent`](./ParticipantUnmutedEvent) - Event instance which contains data
-  describing which participant has been unmuted.
+- `participantMutedEvent`: [`ParticipantMutedEvent`](./ParticipantMutedEvent) - Event object representing the
+  participant who muted themselves.
 
 ### Returns
 
@@ -352,12 +354,12 @@ Method that is triggered when another participant has been unmuted in the room.
 
 ### Description
 
-Method that is triggered when another participant has been deafened in the room.
+This callback method is triggered when a participant has been deafened in the conference.
 
 ### Arguments
 
-- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event instance which contains data
-  describing which participant has been deafened.
+- `participantDeafEvent`: [`ParticipantDeafEvent`](./ParticipantDeafEvent) - Event object representing the
+  participant who was deafened.
 
 ### Returns
 
@@ -371,12 +373,12 @@ Method that is triggered when another participant has been deafened in the room.
 
 ### Description
 
-Method that is triggered when another participant has been undeafened in the room.
+This callback method is triggered when a participant has been undeafened in the conference.
 
 ### Arguments
 
-- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event instance which contains data
-  describing which participant has been undeafened.
+- `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event object representing the
+  participant who was undeafened.
 
 ### Returns
 
@@ -390,12 +392,12 @@ Method that is triggered when another participant has been undeafened in the roo
 
 ### Description
 
-Method that is triggered when another participant starts talking in the room.
+This callback method is triggered when a participant starts talking during the room call.
 
 ### Arguments
 
-- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event
-  instance which contains data which participant has started talking.
+- `participantStartedTalkingEvent`: [`ParticipantStartedTalkingEvent`](./ParticipantStartedTalkingEvent) - Event object
+  representing the participant who started talking.
 
 ### Returns
 
@@ -409,12 +411,12 @@ Method that is triggered when another participant starts talking in the room.
 
 ### Description
 
-Method that is triggered when another participant stops talking in the room.
+This callback method is triggered when a participant stops talking during the room call.
 
 ### Arguments
 
-- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event
-  instance which contains data which participant has stopped talking.
+- `participantStoppedTalkingEvent`: [`ParticipantStoppedTalkingEvent`](./ParticipantStoppedTalkingEvent) - Event object
+  representing the participant who stopped talking.
 
 ### Returns
 
@@ -422,18 +424,18 @@ Method that is triggered when another participant stops talking in the room.
 
 \
 \
-<a name="on-room-rejoining"></a>
+<a name="on-room-reconnecting"></a>
 
-## `onRoomRejoining(roomRejoiningEvent)`
+## `onReconnecting(reconnectingEvent)`
 
 ### Description
 
-Method that is triggered when the room call initiates rejoining process.
+This callback method is triggered when the room call initiates the reconnecting process.
 
 ### Arguments
 
-- `roomRejoiningEvent`: [`RoomRejoiningEvent`](./RoomRejoiningEvent) - Event instance which is used when the room call
-  initiates the rejoining process. Does not contain any additional data.
+- `reconnectingEvent`: [`ReconnectingEvent`](./ReconnectingEvent) - Event object representing the initiation of the room
+  call reconnecting process, with no additional data.
 
 ### Returns
 
@@ -441,18 +443,56 @@ Method that is triggered when the room call initiates rejoining process.
 
 \
 \
-<a name="on-room-rejoined"></a>
+<a name="on-room-reconnected"></a>
 
-## `onRoomRejoined(roomRejoinedEvent)`
+## `onReconnected(reconnectedEvent)`
 
 ### Description
 
-Method that is triggered when the room call has been successfully rejoined.
+This callback method is triggered when the room call has been successfully reconnected.
 
 ### Arguments
 
-- `roomRejoinedEvent`: [`RoomRejoinedEvent`](./RoomRejoinedEvent) - Event instance which contains data about the room
-  that has been rejoined. Contains data about the room id, name, and the participants already inside the room.
+- `reconnectedEvent`: [`ReconnectedEvent`](./ReconnectedEvent) - Event object representing the successful
+  reconnecting of the room call.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-disconnected"></a>
+
+## `onParticipantDisconnected(participantDisconnectedEvent)`
+
+### Description
+
+This callback method is triggered when a participant disconnects from the room.
+
+### Arguments
+
+- `participantDisconnectedEvent`: [`ParticipantDisconnectedEvent`](./ParticipantDisconnectedEvent) - Event object
+  representing the participant who has disconnected from the room.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-reconnected"></a>
+
+## `onParticipantReconnected(participantReconnectedEvent)`
+
+### Description
+
+This callback method is triggered when a participant reconnects to the room.
+
+### Arguments
+
+- `participantReconnectedEvent`: [`ParticipantReconnectedEvent`](./ParticipantReconnectedEvent) - Event object
+  representing the participant who has reconnected to the room.
 
 ### Returns
 
@@ -466,12 +506,12 @@ Method that is triggered when the room call has been successfully rejoined.
 
 ### Description
 
-Method that is triggered when the room recording has been started.
+This callback method is triggered when the room call recording starts.
 
 ### Arguments
 
-- `roomRecordingStartedEvent`: [`RoomRecordingStartedEvent`](./RoomRecordingStartedEvent) - Event instance which contains data about the current
-  recording type in the room when the room recording is started.
+- `roomRecordingStartedEvent`: [`RoomRecordingStartedEvent`](./RoomRecordingStartedEvent) - Event object containing
+  details about the recording type when room call recording is started.
 
 ### Returns
 

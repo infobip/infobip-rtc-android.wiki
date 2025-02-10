@@ -17,8 +17,7 @@
 
 ### Description
 
-Returns the round trip time of the corresponding call. It refers to the time, measured in milliseconds, it takes for a 
-network packet to travel from the sender to the receiver and back.
+Getter for the `roundTripTime` field.
 
 ### Arguments
 
@@ -26,7 +25,9 @@ network packet to travel from the sender to the receiver and back.
 
 ### Returns
 
-- [`Long`](https://developer.android.com/reference/java/lang/Long) - Value of the `roundTripTime` field.
+- [`Long`](https://developer.android.com/reference/java/lang/Long) - The value of the `roundTripTime` field, which
+  represents the time (in milliseconds) it takes for a network packet to travel from the sender to the receiver and
+  back.
 
 \
 \
@@ -36,7 +37,7 @@ network packet to travel from the sender to the receiver and back.
 
 ### Description
 
-Returns the codec being used for encoding and decoding media streams in the corresponding call.
+Getter for the `codec` field.
 
 ### Arguments
 
@@ -44,7 +45,8 @@ Returns the codec being used for encoding and decoding media streams in the corr
 
 ### Returns
 
-- [`String`](https://developer.android.com/reference/java/lang/String) - Value of the `codec` field.
+- [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `codec` field, which
+  represents the codec used for encoding and decoding media streams in the call.
 
 \
 \
@@ -54,8 +56,7 @@ Returns the codec being used for encoding and decoding media streams in the corr
 
 ### Description
 
-Returns the bytes sent metric of the corresponding call. It refers to the amount of data, measured in bytes, that is 
-transmitted from the sender's end during a specific time interval.
+Getter for the `bytesSent` field.
 
 ### Arguments
 
@@ -63,7 +64,8 @@ transmitted from the sender's end during a specific time interval.
 
 ### Returns
 
-- [`long`](https://developer.android.com/reference/java/lang/Long) - Value of the `bytesSent` field.
+- [`long`](https://developer.android.com/reference/java/lang/Long) - The value of the `bytesSent` field, which
+  represents the total bytes transmitted from the sender during the call.
 
 \
 \
@@ -73,8 +75,7 @@ transmitted from the sender's end during a specific time interval.
 
 ### Description
 
-Returns the packets sent metric of the corresponding call. It refers to the number of network packets transmitted from 
-the sender's end during a specific time interval.
+Getter for the `packetsSent` field.
 
 ### Arguments
 
@@ -82,7 +83,8 @@ the sender's end during a specific time interval.
 
 ### Returns
 
-- [`long`](https://developer.android.com/reference/java/lang/Long) - Value of the `packetsSent` field.
+- [`long`](https://developer.android.com/reference/java/lang/Long) - The value of the `packetsSent` field, which
+  represents the total packets transmitted from the sender during the call.
 
 \
 \
@@ -92,8 +94,7 @@ the sender's end during a specific time interval.
 
 ### Description
 
-Returns the retransmitted bytes sent metric of the corresponding call. It refers to the amount of data, measured in bytes, 
-that is retransmitted from the sender's end during a specific time interval.
+Getter for the `retransmittedBytesSent` field.
 
 ### Arguments
 
@@ -101,7 +102,8 @@ that is retransmitted from the sender's end during a specific time interval.
 
 ### Returns
 
-- [`long`](https://developer.android.com/reference/java/lang/Long) - Value of the `retransmittedBytesSent` field.
+- [`long`](https://developer.android.com/reference/java/lang/Long) - The value of the `retransmittedBytesSent` field,
+  which represents the total bytes retransmitted by the sender during the call.
 
 \
 \
@@ -111,8 +113,7 @@ that is retransmitted from the sender's end during a specific time interval.
 
 ### Description
 
-Returns the retransmitted packets sent metric of the corresponding call. It refers to the number of network packets
-retransmitted from the sender's end during a specific time interval.
+Getter for the `retransmittedPacketsSent` field.
 
 ### Arguments
 
@@ -120,7 +121,8 @@ retransmitted from the sender's end during a specific time interval.
 
 ### Returns
 
-- [`long`](https://developer.android.com/reference/java/lang/Long) - Value of the `retransmittedPacketsSent` field.
+- [`long`](https://developer.android.com/reference/java/lang/Long) - The value of the `retransmittedPacketsSent` field,
+  which represents the total packets retransmitted by the sender during the call.
 
 \
 \
@@ -130,8 +132,7 @@ retransmitted from the sender's end during a specific time interval.
 
 ### Description
 
-Returns the bytes received metric of the corresponding call. It refers to the amount of data, measured in bytes, that is 
-received at the receiver's end during a specific time interval.
+Getter for the `bytesReceived` field.
 
 ### Arguments
 
@@ -139,7 +140,8 @@ received at the receiver's end during a specific time interval.
 
 ### Returns
 
-- [`long`](https://developer.android.com/reference/java/lang/Long) - Value of the `bytesReceived` field.
+- [`long`](https://developer.android.com/reference/java/lang/Long) - The value of the `bytesReceived` field, which
+  represents the total bytes received by the receiver during the call.
 
 \
 \
@@ -149,8 +151,7 @@ received at the receiver's end during a specific time interval.
 
 ### Description
 
-Returns the jitter of the corresponding call. It refers to the deviation in the arrival time of packets during transmission, 
-measured in milliseconds.
+Getter for the `jitter` field.
 
 ### Arguments
 
@@ -158,7 +159,8 @@ measured in milliseconds.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `jitter` field.
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `jitter` field, which represents
+  the deviation (in milliseconds) in the arrival time of packets during transmission.
 
 \
 \
@@ -168,8 +170,7 @@ measured in milliseconds.
 
 ### Description
 
-Returns the packets lost metric of the corresponding call. It refers to the number of network packets that are lost
-during transmission from the sender's end to the receiver's end.
+Getter for the `packetsLost` field.
 
 ### Arguments
 
@@ -177,7 +178,8 @@ during transmission from the sender's end to the receiver's end.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `packetsLost` field.
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `packetsLost` field, which
+  represents the total packets lost during transmission.
 
 \
 \
@@ -187,8 +189,7 @@ during transmission from the sender's end to the receiver's end.
 
 ### Description
 
-Returns the packets received metric of the corresponding call. It refers to the number of network packets received at 
-the receiver's end during a specific time interval.
+Getter for the `packetsReceived` field.
 
 ### Arguments
 
@@ -196,4 +197,5 @@ the receiver's end during a specific time interval.
 
 ### Returns
 
-- [`long`](https://developer.android.com/reference/java/lang/Long) - Value of the `packetsReceived` field.
+- [`long`](https://developer.android.com/reference/java/lang/Long) - The value of the `packetsReceived` field, which
+  represents the total packets received by the receiver during the call.

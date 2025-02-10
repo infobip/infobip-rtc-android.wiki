@@ -46,8 +46,8 @@ Getter for the `cameraOrientation` field.
 
 ### Returns
 
-- [`VideoOptions.CameraOrientation`](./CameraOrientation) - Value of the `cameraOrientation` field which configures the
-  camera's orientation.
+- [`VideoOptions.CameraOrientation`](./CameraOrientation) - The value of the `cameraOrientation` field which configures
+  the camera's orientation.
 
 ### Example
 
@@ -74,8 +74,8 @@ Getter for the `videoMode` field.
 
 ### Returns
 
-- [`VideoOptions.VideoMode`](./VideoMode) - Value of the `videoMode` field which configures the mode of subscription to 
-  available video streams.
+- [`VideoOptions.VideoMode`](./VideoMode) - The value of the `videoMode` field which configures the mode of subscription
+  to available video streams.
 
 ### Example
 
@@ -133,7 +133,7 @@ Getter for the `cameraVideoFrameRate` field.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `cameraVideoFrameRate` field
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `cameraVideoFrameRate` field
   representing frame rate of the camera video. The value ranges from 1 to 30 frames per second (fps).
 
 ### Example
@@ -161,7 +161,7 @@ Getter for the `screenShareFrameRate` field.
 
 ### Returns
 
-- [`int`](https://developer.android.com/reference/java/lang/Integer) - Value of the `screenShareFrameRate` field
+- [`int`](https://developer.android.com/reference/java/lang/Integer) - The value of the `screenShareFrameRate` field
   representing frame rate of the screen share video. The value ranges from 1 to 30 frames per second (fps).
 
 ### Example
@@ -200,7 +200,7 @@ Setter for the `cameraOrientation` field.
 
 ### Arguments
 
-- `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Camera's orientation. 
+- `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Camera's orientation.
   [`CameraOrientation.FRONT`](./CameraOrientation#front) by default.
 
 ### Returns
@@ -225,7 +225,7 @@ Setter for the `videoMode` field.
 
 ### Arguments
 
-- `videoMode`: [`VideoMode`](./VideoMode) - Mode of subscription to available video streams. 
+- `videoMode`: [`VideoMode`](./VideoMode) - Mode of subscription to available video streams.
   [`VideoMode.PRESENTATION`](./VideoMode#presentation) by default.
 
 ### Returns

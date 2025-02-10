@@ -75,7 +75,7 @@ Setter for the `audioQualityMode` field.
 
 ### Arguments
 
-- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Audio quality mode. 
+- `audioQualityMode`: [`AudioOptions.AudioQualityMode`](./AudioQualityMode) - Audio quality mode.
   [`AudioQualityMode.AUTO`](./AudioQualityMode#auto) by default.
 
 ### Returns

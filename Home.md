@@ -17,6 +17,7 @@ We have prepared few tutorials for you to get you started:
 - [Network quality events](Network-Quality-Events)
 - [Audio device manager](Audio-Device-Manager)
 - [Getting FCM details](Getting-FCM-Details)
+- [Handling call reconnects](Handling-Reconnects)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-android) that will give you everything
 you need to start building awesome RTC-enabled apps.
@@ -77,6 +78,7 @@ Reference documentation is also available:
 - [VideoMode](VideoMode)
 
 - [AudioOptions](AudioOptions)
+- [AudioQualityMode](AudioQualityMode)
 - [DeclineOptions](DeclineOptions)
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
@@ -96,8 +98,6 @@ Reference documentation is also available:
 - [ConferenceLeftEvent](ConferenceLeftEvent)
 - [RoomJoinedEvent](RoomJoinedEvent)
 - [RoomLeftEvent](RoomLeftEvent)
-- [RoomRejoinedEvent](RoomRejoinedEvent)
-- [RoomRejoiningEvent](RoomRejoiningEvent)
 - [ParticipantJoiningEvent](ParticipantJoiningEvent)
 - [ParticipantJoinedEvent](ParticipantJoinedEvent)
 - [ParticipantLeftEvent](ParticipantLeftEvent)
@@ -162,9 +162,12 @@ Reference documentation is also available:
 - [ParticipantNetworkQualityEventListener](ParticipantNetworkQualityEventListener)
 - [RemoteNetworkQualityEventListener](RemoteNetworkQualityEventListener)
 
-- [ReconnectHandler](ReconnectHandler)
 - [ReconnectedEvent](ReconnectedEvent)
 - [ReconnectingEvent](ReconnectingEvent)
+- [ParticipantDisconnectedEvent](ParticipantDisconnectedEvent)
+- [ParticipantReconnectedEvent](ParticipantReconnectedEvent)
+- [RemoteDisconnectedEvent](RemoteDisconnectedEvent)
+- [RemoteReconnectedEvent](RemoteReconnectedEvent)
 
 - [AudioDevice](AudioDevice)
 - [AudioDeviceType](AudioDeviceType)

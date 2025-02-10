@@ -8,7 +8,7 @@
 
 ### Description
 
-Returns the recording type with which the call recording was started.
+Getter for the `recordingType` field.
 
 ### Arguments
 
@@ -16,4 +16,5 @@ Returns the recording type with which the call recording was started.
 
 ### Returns
 
-- [`RecordingType`](./RecordingType) - Value of the `recordingType` field representing the current recording type.
+- [`RecordingType`](./RecordingType) - The value of the `recordingType` field, which represents the current recording
+  type.
