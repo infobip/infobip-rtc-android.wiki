@@ -13,6 +13,7 @@
 - [Audio device manager](Audio-Device-Manager)
 - [Getting FCM details](Getting-FCM-Details)
 - [Handling call reconnects](Handling-Reconnects)
+- [Screen share](Screen-Share)
 
 ## Migration guides
 

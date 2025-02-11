@@ -201,6 +201,8 @@ private void example() {
 ### Description
 
 Starts sharing screen with the remote peer. Needs to be called after CallEstablishedEvent is received.
+> Note: Starting from Android 14, screen share must be started from a foreground service. For more information, please
+> refer to the [Screen Share](./Screen-Share.md) tutorial.
 
 ### Arguments
 
@@ -217,27 +219,16 @@ Starts sharing screen with the remote peer. Needs to be called after CallEstabli
 ### Example
 
 ```java
-public class Foo extends AppCompatActivity {
-    public void example() {
-        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != 1) {
-            return;
-        }
-
+private void startScreenShare(int resultCode, Intent data) {
+    try {
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
-        InfobipRTC infobipRTC = InfobipRTC.getInstance();
-        WebrtcCall webrtcCall = (WebrtcCall) infobipRTC.getActiveCall();
-        try {
+        Call call = InfobipRTC.getInstance().getActiveCall();
+        if (call instanceof WebrtcCall) {
+            WebrtcCall webrtcCall = (WebrtcCall) call;
             webrtcCall.startScreenShare(screenCapturer);
-        } catch (ActionFailedException e) {
-            Log.w("WebRTC", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
         }
+    } catch (ActionFailedException e) {
+        Log.e("ScreenShareService", "Failed to start screen share", e);
     }
 }
 ```

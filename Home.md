@@ -18,6 +18,7 @@ We have prepared few tutorials for you to get you started:
 - [Audio device manager](Audio-Device-Manager)
 - [Getting FCM details](Getting-FCM-Details)
 - [Handling call reconnects](Handling-Reconnects)
+- [Screen share](Screen-Share)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-android) that will give you everything
 you need to start building awesome RTC-enabled apps.

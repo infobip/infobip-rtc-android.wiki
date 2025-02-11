@@ -510,6 +510,8 @@ boolean hasCameraVideo = roomCall.hasCameraVideo();
 ### Description
 
 Starts sharing screen with the active room call. Needs to be called after RoomJoinedEvent is received.
+> Note: Starting from Android 14, screen share must be started from a foreground service. For more information, please
+> refer to the [Screen Share](./Screen-Share.md) tutorial.
 
 ### Arguments
 
@@ -526,27 +528,15 @@ Starts sharing screen with the active room call. Needs to be called after RoomJo
 ### Example
 
 ```java
-public class Foo extends AppCompatActivity {
-    private void example() {
-        MediaProjectionManager mediaProjectionManager = (MediaProjectionManager) getApplication().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 1);
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != 1) {
-            return;
-        }
-
+private void startScreenShare(int resultCode, Intent data) {
+    try {
         ScreenCapturer screenCapturer = new ScreenCapturer(resultCode, data);
-        InfobipRTC infobipRTC = InfobipRTC.getInstance();
-        RoomCall roomCall = infobipRTC.getActiveRoomCall();
-        try {
-            roomCall.startScreenShare(screenCapturer);
-        } catch (ActionFailedException e) {
-            Log.w("Room", String.format("Failed to execute action. Error: %s", e.getErrorCode().getDescription()));
+        RoomCall roomCall = InfobipRTC.getInstance().getActiveRoomCall();
+        if (roomCall != null) {
+          roomCall.startScreenShare(screenCapturer);
         }
+    } catch (ActionFailedException e) {
+        Log.e("ScreenShareService", "Failed to start screen share", e);
     }
 }
 ```
