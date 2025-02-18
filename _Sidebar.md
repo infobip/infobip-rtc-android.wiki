@@ -127,6 +127,7 @@
 - [WebrtcEndpoint](WebrtcEndpoint)
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
+- [WebsocketEndpoint](WebsocketEndpoint)
 
 - [Audio](Audio)
 - [RTCVideoTrack](RTCVideoTrack)
