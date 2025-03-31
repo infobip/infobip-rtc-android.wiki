@@ -14,7 +14,7 @@ need to request this permission on Android 11 or lower.
 To request these permissions, you can use the following code:
 
 ```java
-public class MainActivity {
+public class MainActivity extends AppCompatActivity {
     private void requestPermissions() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (permissionNotGranted(BLUETOOTH_CONNECT) || permissionNotGranted(RECORD_AUDIO) || permissionNotGranted(CAMERA)) {

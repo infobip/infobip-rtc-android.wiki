@@ -17,6 +17,7 @@
 - [`void cameraVideo(boolean cameraVideo) throws ActionFailedException`](#camera-video)
 - [`boolean hasCameraVideo()`](#has-camera-video)
 - [`void startScreenShare(ScreenCapturer screenCapturer) throws ActionFailedException`](#start-screen-share)
+- [`void resetScreenShare()`](#reset-screen-share)
 - [`void stopScreenShare() throws ActionFailedException`](#stop-screen-share)
 - [`boolean hasScreenShare()`](#has-screen-share)
 - [`RTCVideoTrack localCameraTrack()`](#local-camera-track)
@@ -562,8 +563,9 @@ boolean hasCameraVideo = applicationCall.hasCameraVideo();
 ### Description
 
 Starts sharing screen with the remote peer. Needs to be called after CallEstablishedEvent is received.
+
 > Note: Starting from Android 14, screen share must be started from a foreground service. For more information, please
-> refer to the [Screen Share](./Screen-Share.md) tutorial.
+> refer to the [Screen Share](./Screen-Share) tutorial.
 
 ### Arguments
 
@@ -589,6 +591,65 @@ private void startScreenShare(int resultCode, Intent data) {
         }
     } catch (ActionFailedException e) {
         Log.e("ScreenShareService", "Failed to start screen share", e);
+    }
+}
+```
+
+\
+\
+<a name="reset-screen-share"></a>
+
+## `resetScreenShare()`
+
+### Description
+
+The size of the media projection can change when the device is rotated or the user selects an app window as the capture
+region in app screen sharing. The media projection might be letterboxed if the captured content differs from the window
+size obtained when screen sharing started.
+
+To prevent this and ensure the projection matches the captured content’s size and aspect ratio, use this method to
+resize the capture whenever the content changes - whether due to rotation or a different windowing mode.
+
+> Note: On Android 14 and later, the system automatically handles resizing, so you only need to call this method on
+> earlier versions. If called on Android 14 or later, it has no effect as it is ignored.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+Specify the configuration changes your app handles by setting the `android:configChanges` attribute of the `<activity>`
+element in your `AndroidManifest.xml` file.
+
+> Note: Android handles any configuration changes you don't specify in `configChanges`; that is, the system destroys and
+> recreates your app's activities.
+
+For example, enable your app to handle screen size and orientation changes:
+
+```xml
+
+<activity
+        android:name=".MainActivity"
+        android:configChanges="orientation|screenSize"/>
+```
+
+```java
+public class MainActivity extends AppCompatActivity {
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+
+        // Check for screen size or orientation changes
+        if ((newConfig.configChanges & (Configuration.CONFIG_SCREEN_SIZE | Configuration.CONFIG_ORIENTATION)) != 0) {
+            InfobipRTC infobipRTC = InfobipRTC.getInstance();
+            ApplicationCall applicationCall = infobipRTC.getActiveApplicationCall();
+            applicationCall.resetScreenShare();
+        }
     }
 }
 ```
