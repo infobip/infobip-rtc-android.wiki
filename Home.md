@@ -110,7 +110,9 @@ Reference documentation is also available:
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
 - [CameraVideoUpdatedEvent](CameraVideoUpdatedEvent)
+- [CameraVideoRemovedEvent](CameraVideoRemovedEvent)
 - [ScreenShareAddedEvent](ScreenShareAddedEvent)
+- [ScreenShareRemovedEvent](ScreenShareRemovedEvent)
 - [ParticipantCameraVideoAddedEvent](ParticipantCameraVideoAddedEvent)
 - [ParticipantCameraVideoRemovedEvent](ParticipantCameraVideoRemovedEvent)
 - [ParticipantScreenShareAddedEvent](ParticipantScreenShareAddedEvent)
@@ -127,6 +129,8 @@ Reference documentation is also available:
 - [DialogRecordingStartedEvent](DialogRecordingStartedEvent)
 - [DialogRecordingStoppedEvent](DialogRecordingStoppedEvent)
 - [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
+- [RoleChangedEvent](RoleChangedEvent)
+- [ParticipantRoleChangedEvent](ParticipantRoleChangedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
@@ -142,6 +146,14 @@ Reference documentation is also available:
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
 - [WebsocketEndpoint](WebsocketEndpoint)
+
+- [Role](Role)
+- [RoleType](RoleType)
+- [DefaultRole](DefaultRole)
+- [ListenerRole](ListenerRole)
+- [MonitorRole](MonitorRole)
+- [AdvisorRole](AdvisorRole)
+- [AuditorRole](AuditorRole)
 
 - [Audio](Audio)
 - [RTCVideoTrack](RTCVideoTrack)

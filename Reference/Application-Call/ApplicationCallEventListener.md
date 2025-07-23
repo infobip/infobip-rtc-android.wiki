@@ -5,7 +5,7 @@
 - [`void onError(ErrorEvent errorEvent)`](#on-error)
 - [`void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
 - [`void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
-- [`void onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`void onCameraVideoRemoved(CameraVideoRemovedEvent cameraVideoRemovedEvent)`](#on-camera-video-removed)
 - [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
 - [`void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent)`](#on-screen-share-removed)
 - [`void onConferenceJoined(ConferenceJoinedEvent conferenceJoinedEvent)`](#on-conference-joined)
@@ -35,6 +35,8 @@
 - [`void onConferenceRecordingStopped(ConferenceRecordingStoppedEvent conferenceRecordingStoppedEvent)`](#on-conference-recording-stopped)
 - [`void onDialogRecordingStarted(DialogRecordingStartedEvent dialogRecordingStartedEvent)`](#on-dialog-recording-started)
 - [`void onDialogRecordingStopped(DialogRecordingStoppedEvent dialogRecordingStoppedEvent)`](#on-dialog-recording-stopped)
+- [`void onRoleChanged(RoleChangedEvent roleChangedEvent)`](#on-role-changed)
+- [`void onParticipantRoleChanged(ParticipantRoleChangedEvent participantRoleChangedEvent)`](#on-participant-role-changed)
 
 \
 \
@@ -172,7 +174,7 @@ This callback method is triggered when the local camera video stream is updated 
 \
 <a name="on-camera-video-removed"></a>
 
-## `onCameraVideoRemoved()`
+## `onCameraVideoRemoved(cameraVideoRemovedEvent)`
 
 ### Description
 
@@ -180,7 +182,8 @@ This callback method is triggered when the local camera video stream is removed 
 
 ### Arguments
 
-- `none`
+- `cameraVideoRemovedEvent`: [`CameraVideoRemovedEvent`](./CameraVideoRemovedEvent) - Event object representing the
+  reason for the removal of the camera video.
 
 ### Returns
 
@@ -732,6 +735,44 @@ This callback method is triggered when the dialog recording stops.
 
 - `dialogRecordingStoppedEvent`: [`DialogRecordingStoppedEvent`](./DialogRecordingStoppedEvent) - Event object
   indicating that the dialog recording has stopped. This event does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-role-changed"></a>
+
+## `onRoleChanged(roleChangedEvent)`
+
+### Description
+
+This callback method is triggered when the role of local participant has been changed.
+
+### Arguments
+
+- `roleChangedEvent`: [`RoleChangedEvent`](./RoleChangedEvent) - Event object
+  representing the new role assigned to the local participant.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-role-changed"></a>
+
+## `onParticipantRoleChanged(participantRoleChangedEvent)`
+
+### Description
+
+This callback method is triggered when another participant's role has been changed.
+
+### Arguments
+
+- `participantRoleChangedEvent`: [`ParticipantRoleChangedEvent`](./ParticipantRoleChangedEvent) - Event object
+  representing the participant whose role has changed.
 
 ### Returns
 

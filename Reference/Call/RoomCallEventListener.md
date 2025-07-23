@@ -3,7 +3,7 @@
 - [`void onError(ErrorEvent errorEvent)`](#on-error)
 - [`void onCameraVideoAdded(CameraVideoAddedEvent cameraVideoAddedEvent)`](#on-camera-video-added)
 - [`void onCameraVideoUpdated(CameraVideoUpdatedEvent cameraVideoUpdatedEvent)`](#on-camera-video-updated)
-- [`void onCameraVideoRemoved()`](#on-camera-video-removed)
+- [`void onCameraVideoRemoved(CameraVideoRemovedEvent cameraVideoRemovedEvent)`](#on-camera-video-removed)
 - [`void onScreenShareAdded(ScreenShareAddedEvent screenShareAddedEvent)`](#on-screen-share-added)
 - [`void onScreenShareRemoved(ScreenShareRemovedEvent screenShareRemovedEvent)`](#on-screen-share-removed)
 - [`void onParticipantJoining(ParticipantJoiningEvent participantJoiningEvent)`](#on-participant-joining)
@@ -123,7 +123,7 @@ This callback method is triggered when the local camera video stream is updated 
 \
 <a name="on-camera-video-removed"></a>
 
-## `onCameraVideoRemoved()`
+## `onCameraVideoRemoved(cameraVideoRemovedEvent)`
 
 ### Description
 
@@ -131,7 +131,8 @@ This callback method is triggered when the local camera video stream is removed 
 
 ### Arguments
 
-- `none`
+- `cameraVideoRemovedEvent`: [`CameraVideoRemovedEvent`](./CameraVideoRemovedEvent) - Event object representing the
+  reason for the removal of the camera video.
 
 ### Returns
 
