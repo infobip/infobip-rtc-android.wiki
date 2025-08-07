@@ -92,6 +92,8 @@
 - [ParticipantUnmutedEvent](ParticipantUnmutedEvent)
 - [ParticipantDeafEvent](ParticipantDeafEvent)
 - [ParticipantUndeafEvent](ParticipantUndeafEvent)
+- [ParticipantBlindedEvent](ParticipantBlindedEvent)
+- [ParticipantUnblindedEvent](ParticipantUnblindedEvent)
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
@@ -142,6 +144,7 @@
 - [AuditorRole](AuditorRole)
 
 - [Audio](Audio)
+- [Video](Video)
 - [RTCVideoTrack](RTCVideoTrack)
 - [VideoRenderer](VideoRenderer)
 - [RemoteVideo](RemoteVideo)

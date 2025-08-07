@@ -21,6 +21,8 @@
 - [`void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`](#on-participant-unmuted)
 - [`void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`](#on-participant-deaf)
 - [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
+- [`void onParticipantBlinded(ParticipantBlindedEvent participantBlindedEvent)`](#on-participant-blinded)
+- [`void onParticipantUnblinded(ParticipantUnblindedEvent participantUnblindedEvent)`](#on-participant-unblinded)
 - [`void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 - [`void onDialogJoined(DialogJoinedEvent dialogJoinedEvent)`](#on-dialog-joined)
@@ -469,6 +471,44 @@ This callback method is triggered when a participant has been undeafened in the 
 
 - `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event object representing the
   participant who was undeafened.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-blinded"></a>
+
+## `onParticipantBlinded(participantBlindedEvent)`
+
+### Description
+
+This callback method is triggered when a participant has been blinded in the conference.
+
+### Arguments
+
+- `participantBlindedEvent`: [`ParticipantBlindedEvent`](./ParticipantBlindedEvent) - Event object representing the
+  participant who was blinded.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-unblinded"></a>
+
+## `onParticipantUnblinded(participantUnblindedEvent)`
+
+### Description
+
+This callback method is triggered when a participant has been unblinded in the conference.
+
+### Arguments
+
+- `participantUnblindedEvent`: [`ParticipantUnblindedEvent`](./ParticipantUnblindedEvent) - Event object representing the
+  participant who was unblinded.
 
 ### Returns
 

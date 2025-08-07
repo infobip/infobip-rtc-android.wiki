@@ -17,6 +17,8 @@
 - [`void onParticipantUnmuted(ParticipantUnmutedEvent participantUnmutedEvent)`](#on-participant-unmuted)
 - [`void onParticipantDeaf(ParticipantDeafEvent participantDeafEvent)`](#on-participant-deaf)
 - [`void onParticipantUndeaf(ParticipantUndeafEvent participantUndeafEvent)`](#on-participant-undeaf)
+- [`void onParticipantBlinded(ParticipantBlindedEvent participantBlindedEvent)`](#on-participant-blinded)
+- [`void onParticipantUnblinded(ParticipantUnblindedEvent participantUnblindedEvent)`](#on-participant-unblinded)
 - [`void onParticipantStartedTalking(ParticipantStartedTalkingEvent participantStartedTalkingEvent)`](#on-participant-started-talking)
 - [`void onParticipantStoppedTalking(ParticipantStoppedTalkingEvent participantStoppedTalkingEvent)`](#on-participant-stopped-talking)
 - [`void onReconnecting(ReconnectingEvent reconnectingEvent)`](#on-room-reconnecting)
@@ -355,7 +357,7 @@ This callback method is triggered when a participant mutes themselves during the
 
 ### Description
 
-This callback method is triggered when a participant has been deafened in the conference.
+This callback method is triggered when a participant has been deafened in the room call.
 
 ### Arguments
 
@@ -374,12 +376,50 @@ This callback method is triggered when a participant has been deafened in the co
 
 ### Description
 
-This callback method is triggered when a participant has been undeafened in the conference.
+This callback method is triggered when a participant has been undeafened in the room call.
 
 ### Arguments
 
 - `participantUndeafEvent`: [`ParticipantUndeafEvent`](./ParticipantUndeafEvent) - Event object representing the
   participant who was undeafened.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-blinded"></a>
+
+## `onParticipantBlinded(participantBlindedEvent)`
+
+### Description
+
+This callback method is triggered when a participant has been blinded in the room call.
+
+### Arguments
+
+- `participantBlindedEvent`: [`ParticipantBlindedEvent`](./ParticipantBlindedEvent) - Event object representing the
+  participant who was blinded.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-participant-unblinded"></a>
+
+## `onParticipantUnblinded(participantUnblindedEvent)`
+
+### Description
+
+This callback method is triggered when a participant has been unblinded in the room call.
+
+### Arguments
+
+- `participantUnblindedEvent`: [`ParticipantUnblindedEvent`](./ParticipantUnblindedEvent) - Event object representing the
+  participant who was unblinded.
 
 ### Returns
 

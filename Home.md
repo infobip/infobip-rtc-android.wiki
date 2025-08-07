@@ -106,6 +106,8 @@ Reference documentation is also available:
 - [ParticipantUnmutedEvent](ParticipantUnmutedEvent)
 - [ParticipantDeafEvent](ParticipantDeafEvent)
 - [ParticipantUndeafEvent](ParticipantUndeafEvent)
+- [ParticipantBlindedEvent](ParticipantBlindedEvent)
+- [ParticipantUnblindedEvent](ParticipantUnblindedEvent)
 - [ParticipantStartedTalkingEvent](ParticipantStartedTalkingEvent)
 - [ParticipantStoppedTalkingEvent](ParticipantStoppedTalkingEvent)
 - [CameraVideoAddedEvent](CameraVideoAddedEvent)
@@ -156,6 +158,7 @@ Reference documentation is also available:
 - [AuditorRole](AuditorRole)
 
 - [Audio](Audio)
+- [Video](Video)
 - [RTCVideoTrack](RTCVideoTrack)
 - [VideoRenderer](VideoRenderer)
 - [RemoteVideo](RemoteVideo)
