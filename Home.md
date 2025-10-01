@@ -133,6 +133,8 @@ Reference documentation is also available:
 - [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
 - [RoleChangedEvent](RoleChangedEvent)
 - [ParticipantRoleChangedEvent](ParticipantRoleChangedEvent)
+- [StartedTalkingEvent](StartedTalkingEvent)
+- [StoppedTalkingEvent](StoppedTalkingEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

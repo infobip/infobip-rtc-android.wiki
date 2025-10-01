@@ -119,6 +119,8 @@
 - [RoomRecordingStartedEvent](RoomRecordingStartedEvent)
 - [RoleChangedEvent](RoleChangedEvent)
 - [ParticipantRoleChangedEvent](ParticipantRoleChangedEvent)
+- [StartedTalkingEvent](StartedTalkingEvent)
+- [StoppedTalkingEvent](StoppedTalkingEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

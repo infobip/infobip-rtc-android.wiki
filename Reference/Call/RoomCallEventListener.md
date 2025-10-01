@@ -26,6 +26,8 @@
 - [`void onParticipantDisconnected(ParticipantDisconnectedEvent participantDisconnectedEvent)`](#on-participant-disconnected)
 - [`void onParticipantReconnected(ParticipantReconnectedEvent participantReconnectedEvent)`](#on-participant-reconnected)
 - [`void onRoomRecordingStarted(RoomRecordingStartedEvent roomRecordingStartedEvent)`](#on-room-recording-started)
+- [`void onStartedTalking(StartedTalkingEvent startedTalkingEvent)`](#on-started-talking)
+- [`void onStoppedTalking(StoppedTalkingEvent stoppedTalkingEvent)`](#on-stopped-talking)
 
 \
 \
@@ -553,6 +555,44 @@ This callback method is triggered when the room call recording starts.
 
 - `roomRecordingStartedEvent`: [`RoomRecordingStartedEvent`](./RoomRecordingStartedEvent) - Event object containing
   details about the recording type when room call recording is started.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-started-talking"></a>
+
+## `onStartedTalking(startedTalkingEvent)`
+
+### Description
+
+This callback method is triggered when the local participant starts talking.
+
+### Arguments
+
+- `startedTalkingEvent`: [`StartedTalkingEvent`](./StartedTalkingEvent) - Event object representing the start of local participant's speech.
+  This event does not include any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-stopped-talking"></a>
+
+## `onStoppedTalking(stoppedTalkingEvent)`
+
+### Description
+
+This callback method is triggered when the local participant stops talking.
+
+### Arguments
+
+- `stoppedTalkingEvent`: [`StoppedTalkingEvent`](./StoppedTalkingEvent) - Event object representing the end of local participant's speech.
+  This event does not include any additional data.
 
 ### Returns
 

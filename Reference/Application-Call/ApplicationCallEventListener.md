@@ -39,6 +39,8 @@
 - [`void onDialogRecordingStopped(DialogRecordingStoppedEvent dialogRecordingStoppedEvent)`](#on-dialog-recording-stopped)
 - [`void onRoleChanged(RoleChangedEvent roleChangedEvent)`](#on-role-changed)
 - [`void onParticipantRoleChanged(ParticipantRoleChangedEvent participantRoleChangedEvent)`](#on-participant-role-changed)
+- [`void onStartedTalking(StartedTalkingEvent startedTalkingEvent)`](#on-started-talking)
+- [`void onStoppedTalking(StoppedTalkingEvent stoppedTalkingEvent)`](#on-stopped-talking)
 
 \
 \
@@ -813,6 +815,44 @@ This callback method is triggered when another participant's role has been chang
 
 - `participantRoleChangedEvent`: [`ParticipantRoleChangedEvent`](./ParticipantRoleChangedEvent) - Event object
   representing the participant whose role has changed.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-started-talking"></a>
+
+## `onStartedTalking(startedTalkingEvent)`
+
+### Description
+
+This callback method is triggered when the local participant starts talking.
+
+### Arguments
+
+- `startedTalkingEvent`: [`StartedTalkingEvent`](./StartedTalkingEvent) - Event object representing the start of local participant's speech.
+  This event does not include any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-stopped-talking"></a>
+
+## `onStoppedTalking(stoppedTalkingEvent)`
+
+### Description
+
+This callback method is triggered when the local participant stops talking.
+
+### Arguments
+
+- `stoppedTalkingEvent`: [`StoppedTalkingEvent`](./StoppedTalkingEvent) - Event object representing the end of local participant's speech.
+  This event does not include any additional data.
 
 ### Returns
 
