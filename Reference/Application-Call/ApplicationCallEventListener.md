@@ -41,6 +41,7 @@
 - [`void onParticipantRoleChanged(ParticipantRoleChangedEvent participantRoleChangedEvent)`](#on-participant-role-changed)
 - [`void onStartedTalking(StartedTalkingEvent startedTalkingEvent)`](#on-started-talking)
 - [`void onStoppedTalking(StoppedTalkingEvent stoppedTalkingEvent)`](#on-stopped-talking)
+- [`void onTalkingWhileMuted(TalkingWhileMutedEvent talkingWhileMutedEvent)`](#on-talking-while-muted)
 
 \
 \
@@ -852,6 +853,25 @@ This callback method is triggered when the local participant stops talking.
 ### Arguments
 
 - `stoppedTalkingEvent`: [`StoppedTalkingEvent`](./StoppedTalkingEvent) - Event object representing the end of local participant's speech.
+  This event does not include any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-talking-while-muted"></a>
+
+## `onTalkingWhileMuted(talkingWhileMutedEvent)`
+
+### Description
+
+This callback method is triggered when the local participant is talking while muted and the `detectTalkingWhileMuted` option is enabled in [`AudioOptions`](./AudioOptions).
+
+### Arguments
+
+- `talkingWhileMutedEvent`: [`TalkingWhileMutedEvent`](./TalkingWhileMutedEvent) - Event object representing the detection of talking while muted.
   This event does not include any additional data.
 
 ### Returns

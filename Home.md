@@ -135,6 +135,7 @@ Reference documentation is also available:
 - [ParticipantRoleChangedEvent](ParticipantRoleChangedEvent)
 - [StartedTalkingEvent](StartedTalkingEvent)
 - [StoppedTalkingEvent](StoppedTalkingEvent)
+- [TalkingWhileMutedEvent](TalkingWhileMutedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

@@ -6,6 +6,7 @@
 - [`void onCallRecordingStarted(CallRecordingStartedEvent callRecordingStartedEvent)`](#on-call-recording-started)
 - [`void onReconnecting(ReconnectingEvent reconnectingEvent)`](#on-reconnecting)
 - [`void onReconnected(ReconnectedEvent reconnectedEvent)`](#on-reconnected)
+- [`void onTalkingWhileMuted(TalkingWhileMutedEvent talkingWhileMutedEvent)`](#on-talking-while-muted)
 
 \
 \
@@ -153,6 +154,25 @@ This callback method is triggered when the call successfully reconnects.
 
 - `reconnectedEvent`: [`ReconnectedEvent`](./ReconnectedEvent) - Event object representing the successful reconnection
   of the call. This event does not contain any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-talking-while-muted"></a>
+
+## `onTalkingWhileMuted(talkingWhileMutedEvent)`
+
+### Description
+
+This callback method is triggered when the local participant is talking while muted and the `detectTalkingWhileMuted` option is enabled in [`AudioOptions`](./AudioOptions).
+
+### Arguments
+
+- `talkingWhileMutedEvent`: [`TalkingWhileMutedEvent`](./TalkingWhileMutedEvent) - Event object representing the detection of talking while muted.
+  This event does not include any additional data.
 
 ### Returns
 
