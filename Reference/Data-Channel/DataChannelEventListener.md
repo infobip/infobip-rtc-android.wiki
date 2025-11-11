@@ -83,6 +83,8 @@ conference or dialog participants with an open [`DataChannel`](./DataChannel) us
 for [conferences](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-broadcast-webrtc-text)
 and [dialogs](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-broadcast-webrtc-text).
 
+> **_Note: This event and its associated Calls API endpoints are deprecated. Please migrate to using the [`MessageReceivedEvent`](./MessageReceivedEvent) instead._**
+
 ### Arguments
 
 - `broadcastTextReceivedEvent`: [`BroadcastTextReceivedEvent`](./BroadcastTextReceivedEvent) - Event object containing

@@ -42,6 +42,7 @@
 - [`void onStartedTalking(StartedTalkingEvent startedTalkingEvent)`](#on-started-talking)
 - [`void onStoppedTalking(StoppedTalkingEvent stoppedTalkingEvent)`](#on-stopped-talking)
 - [`void onTalkingWhileMuted(TalkingWhileMutedEvent talkingWhileMutedEvent)`](#on-talking-while-muted)
+- [`void onMessageReceived(MessageReceivedEvent messageReceivedEvent)`](#on-message-received)
 
 \
 \
@@ -873,6 +874,28 @@ This callback method is triggered when the local participant is talking while mu
 
 - `talkingWhileMutedEvent`: [`TalkingWhileMutedEvent`](./TalkingWhileMutedEvent) - Event object representing the detection of talking while muted.
   This event does not include any additional data.
+
+### Returns
+
+- `N/A`
+
+\
+\
+<a name="on-message-received"></a>
+
+## `onMessageReceived(messageReceivedEvent)`
+
+### Description
+
+Method triggered when a message has been received. A message can be sent to a specific application call by invoking
+the [Calls API endpoint](https://www.infobip.com/docs/api/channels/voice/calls/call-legs/call-send-message). Alternatively, messages can be sent to all WebRTC
+participants in a conference or dialog by using the Calls API methods for sending a message to
+a [conference](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-send-message) or
+a [dialog](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-send-message).
+
+### Arguments
+
+- `messageReceivedEvent`: [`MessageReceivedEvent`](./MessageReceivedEvent) - Event object containing details about the message received.
 
 ### Returns
 

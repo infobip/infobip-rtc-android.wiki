@@ -122,6 +122,7 @@
 - [StartedTalkingEvent](StartedTalkingEvent)
 - [StoppedTalkingEvent](StoppedTalkingEvent)
 - [TalkingWhileMutedEvent](TalkingWhileMutedEvent)
+- [MessageReceivedEvent](MessageReceivedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)
