@@ -84,6 +84,7 @@ Reference documentation is also available:
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
+- [MachineDetectionOptions](MachineDetectionOptions)
 
 - [DataChannel](DataChannel)
 - [DataChannelEventListener](DataChannelEventListener)
@@ -137,6 +138,8 @@ Reference documentation is also available:
 - [StoppedTalkingEvent](StoppedTalkingEvent)
 - [TalkingWhileMutedEvent](TalkingWhileMutedEvent)
 - [MessageReceivedEvent](MessageReceivedEvent)
+- [MachineDetectionFinishedEvent](MachineDetectionFinishedEvent)
+- [MachineDetectionFailedEvent](MachineDetectionFailedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

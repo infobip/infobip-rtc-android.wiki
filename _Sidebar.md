@@ -70,6 +70,7 @@
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
+- [MachineDetectionOptions](MachineDetectionOptions)
 
 - [DataChannel](DataChannel)
 - [DataChannelEventListener](DataChannelEventListener)
@@ -123,6 +124,8 @@
 - [StoppedTalkingEvent](StoppedTalkingEvent)
 - [TalkingWhileMutedEvent](TalkingWhileMutedEvent)
 - [MessageReceivedEvent](MessageReceivedEvent)
+- [MachineDetectionFinishedEvent](MachineDetectionFinishedEvent)
+- [MachineDetectionFailedEvent](MachineDetectionFailedEvent)
 
 - [AudioStats](AudioStats)
 - [TotalMediaStats](TotalMediaStats)

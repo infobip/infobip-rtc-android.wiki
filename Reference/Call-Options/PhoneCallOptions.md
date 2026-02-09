@@ -2,6 +2,7 @@
 
 - [`static PhoneCallOptions.Builder builder()`](#builder)
 - [`String getFrom()`](#from)
+- [`MachineDetectionOptions getMachineDetectionOptions()`](#get-machine-detection-options)
 - [`static class Builder`](#builder-class)
 
 \
@@ -57,6 +58,33 @@ String from = phoneCallOptions.getFrom();
 
 \
 \
+<a name="get-machine-detection-options"></a>
+
+## `getMachineDetectionOptions()`
+
+### Description
+
+Getter for the `machineDetectionOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`MachineDetectionOptions`](./MachineDetectionOptions) - Value of the `machineDetectionOptions` field containing
+  configuration for machine detection during the call.
+
+### Example
+
+```java
+MachineDetectionOptions machineDetectionOptions = MachineDetectionOptions.builder().enabled(true).build();
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder().machineDetectionOptions(machineDetectionOptions).build();
+MachineDetectionOptions options = phoneCallOptions.getMachineDetectionOptions();
+```
+
+\
+\
 <a name="builder-class"></a>
 
 ## `Builder`
@@ -67,6 +95,7 @@ String from = phoneCallOptions.getFrom();
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
+- [`Builder machineDetectionOptions(MachineDetectionOptions machineDetectionOptions)`](#builder-machine-detection-options)
 - [`PhoneCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -219,6 +248,32 @@ Setter for the `autoReconnect` field.
 
 ```java
 PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().autoReconnect(true);
+```
+
+\
+\
+<a name="builder-machine-detection-options"></a>
+
+## `machineDetectionOptions(machineDetectionOptions)`
+
+### Description
+
+Setter for the `machineDetectionOptions` field.
+
+### Arguments
+
+- `machineDetectionOptions`: [`MachineDetectionOptions`](./MachineDetectionOptions) - Optional configuration for machine
+  detection during the call.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+MachineDetectionOptions machineDetectionOptions = MachineDetectionOptions.builder().enabled(true).build();
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().machineDetectionOptions(machineDetectionOptions);
 ```
 
 \
