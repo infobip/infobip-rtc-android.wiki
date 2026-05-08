@@ -158,6 +158,7 @@
 - [ScreenCapturer](ScreenCapturer)
 - [CallStatus](CallStatus)
 - [ErrorCode](ErrorCode)
+- [DisablePushNotificationResult](DisablePushNotificationResult)
 - [EnablePushNotificationResult](EnablePushNotificationResult)
 - [EventListener](EventListener)
 - [Status](Status)

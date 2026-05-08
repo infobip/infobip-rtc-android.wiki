@@ -13,7 +13,7 @@ Getter for the `status` field.
 
 ### Returns
 
-- [`Status`](./Status) - The value of the `status` field, which represents the status received after executing a method.
+- [`Status`](./Status) - The value of the `status` field, which represents the status of enabling push notifications.
 
 \
 \
@@ -28,4 +28,4 @@ Getter for the `description` field.
 ### Returns
 
 - [`String`](https://developer.android.com/reference/java/lang/String) - The value of the `description` field, which
-  represents an error description or success message received after executing a method.
+  represents an error description or success message received after enabling push notifications.
