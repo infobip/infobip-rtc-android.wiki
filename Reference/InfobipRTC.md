@@ -11,6 +11,8 @@
 - [`PhoneCall callPhone(CallPhoneRequest callPhoneRequest, PhoneCallOptions phoneCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-phone-with-options)
 - [`ViberCall callViber(CallViberRequest callViberRequest) throws MissingPermissionsException, IllegalStatusException`](#call-viber)
 - [`ViberCall callViber(CallViberRequest callViberRequest, ViberCallOptions viberCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-viber-with-options)
+- [`WhatsAppCall callWhatsApp(CallWhatsAppRequest callWhatsAppRequest) throws MissingPermissionsException, IllegalStatusException`](#call-whatsapp)
+- [`WhatsAppCall callWhatsApp(CallWhatsAppRequest callWhatsAppRequest, WhatsAppCallOptions whatsAppCallOptions) throws MissingPermissionsException, IllegalStatusException`](#call-whatsapp-with-options)
 - [`RoomCall joinRoom(RoomRequest request) throws MissingPermissionsException, IllegalStatusException`](#join-room)
 - [`RoomCall joinRoom(RoomRequest request, RoomCallOptions options) throws MissingPermissionsException, IllegalStatusException`](#join-room-with-options)
 - [`ApplicationCall callApplication(CallApplicationRequest callApplicationRequest) throws MissingPermissionsException, IllegalStatusException`](#call-application)
@@ -519,6 +521,91 @@ InfobipRTC infobipRTC = InfobipRTC.getInstance();
 CallViberRequest callViberRequest = new CallViberRequest(token, getApplicationContext(), "41727620397", "41793026727", new DefaultViberCallEventListener());
 ViberCallOptions viberCallOptions = ViberCallOptions.builder().audio(true).build();
 ViberCall viberCall = infobipRTC.callViber(callViberRequest, viberCallOptions);
+```
+
+\
+\
+<a name="call-whatsapp"></a>
+
+## `callWhatsApp(callWhatsAppRequest)`
+
+### Description
+
+Makes an outgoing call to a given WhatsApp destination, identified either by a phone number or by a WhatsApp
+Business-Scoped User ID (BSUID).
+
+### Arguments
+
+- `callWhatsAppRequest`: [`CallWhatsAppRequest`](./CallWhatsAppRequest) - Object containing all information needed to
+  make an outgoing call.
+
+### Returns
+
+- [`WhatsAppCall`](./WhatsAppCall) - Instance of the `WhatsAppCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+    - the internet connection is not available
+    - destination phone number / BSUID is invalid
+    - there is already a call / conference in progress
+    - token used for authentication has expired or is invalid
+    - token needed for authentication was not provided
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+CallWhatsAppRequest callWhatsAppRequest = new CallWhatsAppRequest(token, getApplicationContext(), "41793026727", WhatsAppDestination.phoneNumber("41727620397"), new DefaultWhatsAppCallEventListener());
+WhatsAppCall whatsAppCall = infobipRTC.callWhatsApp(callWhatsAppRequest);
+```
+
+\
+\
+<a name="call-whatsapp-with-options"></a>
+
+## `callWhatsApp(callWhatsAppRequest, whatsAppCallOptions)`
+
+### Description
+
+Makes an outgoing call to a given WhatsApp destination, identified either by a phone number or by a WhatsApp
+Business-Scoped User ID (BSUID), using additional options.
+
+### Arguments
+
+- `callWhatsAppRequest`: [`CallWhatsAppRequest`](./CallWhatsAppRequest) - Object containing all information needed to
+  make an outgoing call.
+- `whatsAppCallOptions`: [`WhatsAppCallOptions`](./WhatsAppCallOptions) - Additional options used to configure an
+  outgoing call.
+
+### Returns
+
+- [`WhatsAppCall`](./WhatsAppCall) - Instance of the `WhatsAppCall`.
+
+### Throws
+
+- [`MissingPermissionsException`](./MissingPermissionsException) - Error thrown when the required permission is not
+  accepted. It contains a message describing the issue.
+- [`IllegalStatusException`](./IllegalStatusException) - Error thrown when required conditions are not fulfilled. It
+  contains a message describing the issue. This exception can be thrown in the following scenarios:
+    - the internet connection is not available
+    - destination phone number / BSUID is invalid
+    - there is already a call / conference in progress
+    - token used for authentication has expired or is invalid
+    - token needed for authentication was not provided
+
+### Example
+
+```java
+String token = obtainToken();
+InfobipRTC infobipRTC = InfobipRTC.getInstance();
+CallWhatsAppRequest callWhatsAppRequest = new CallWhatsAppRequest(token, getApplicationContext(), "41793026727", WhatsAppDestination.bsuid("US.13491208655302741918"), new DefaultWhatsAppCallEventListener());
+WhatsAppCallOptions whatsAppCallOptions = WhatsAppCallOptions.builder().audio(true).build();
+WhatsAppCall whatsAppCall = infobipRTC.callWhatsApp(callWhatsAppRequest, whatsAppCallOptions);
 ```
 
 \

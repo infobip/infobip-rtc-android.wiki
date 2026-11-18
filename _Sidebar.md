@@ -47,6 +47,11 @@
 - [ViberCallOptions](ViberCallOptions)
 - [ViberCallEventListener](ViberCallEventListener)
 
+- [WhatsAppCall](WhatsAppCall)
+- [CallWhatsAppRequest](CallWhatsAppRequest)
+- [WhatsAppCallOptions](WhatsAppCallOptions)
+- [WhatsAppCallEventListener](WhatsAppCallEventListener)
+
 - [RoomCall](RoomCall)
 - [RoomRequest](RoomRequest)
 - [RoomOptions](RoomOptions)
@@ -141,6 +146,8 @@
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
 - [WebsocketEndpoint](WebsocketEndpoint)
+- [WhatsAppEndpoint](WhatsAppEndpoint)
+- [WhatsAppDestination](WhatsAppDestination)
 
 - [Role](Role)
 - [RoleType](RoleType)
