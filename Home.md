@@ -89,6 +89,7 @@ Reference documentation is also available:
 - [CameraOrientation](CameraOrientation)
 - [RecordingOptions](RecordingOptions)
 - [RecordingType](RecordingType)
+- [VideoRecordingQuality](VideoRecordingQuality)
 - [MachineDetectionOptions](MachineDetectionOptions)
 
 - [DataChannel](DataChannel)
