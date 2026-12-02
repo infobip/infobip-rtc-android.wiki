@@ -124,6 +124,7 @@ boolean dataChannel = webrtcCallOptions.isDataChannel();
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
 - [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
+- [`Builder platformOptions(PlatformOptions platformOptions)`](#builder-platform-options)
 - [`WebrtcCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -326,6 +327,34 @@ Setter for the `autoReconnect` field.
 
 ```java
 WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().autoReconnect(true);
+```
+
+\
+\
+<a name="builder-platform-options"></a>
+
+## `platformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of the
+  [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management)
+  that the call should be associated with. Default value is `PlatformOptions.builder().build()`.
+  Cannot be null.
+
+### Returns
+
+- [`WebrtcCallOptions.Builder`](./WebrtcCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+PlatformOptions platformOptions = PlatformOptions.builder().applicationId("my-app-id").build();
+WebrtcCallOptions.Builder webrtcCallOptionsBuilder = WebrtcCallOptions.builder().platformOptions(platformOptions);
 ```
 
 \

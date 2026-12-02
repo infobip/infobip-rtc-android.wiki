@@ -5,7 +5,7 @@
 - [`VideoOptions getVideoOptions()`](#get-video-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
 - [`boolean isDataChannel()`](#is-data-channel)
-- [`PlatformOptions getPlatformOptions()`](#get-platform-options)
+- [`PlatformOptions getPlatform()`](#get-platform)
 - [`boolean isAutoReconnect()`](#is-auto-reconnect)
 - [`static class Builder`](#builder-class)
 
@@ -195,9 +195,9 @@ boolean dataChannel = applicationCallOptions.isDataChannel();
 
 \
 \
-<a name="get-platform-options"></a>
+<a name="get-platform"></a>
 
-## `getPlatformOptions()`
+## `getPlatform()`
 
 ### Description
 
@@ -216,9 +216,9 @@ Getter for the `platformOptions` field.
 
 ```java
 ApplicationCallOptions applicationCallOptions = ApplicationCallOptions.builder()
-        .platformOptions(PlatformOptions.builder().applicationId("my-application-id").entityId("my-entity-id").build())
+        .platform(PlatformOptions.builder().applicationId("my-application-id").entityId("my-entity-id").build())
         .build();
-PlatformOptions platformOptions = applicationCallOptions.getPlatformOptions();
+PlatformOptions platformOptions = applicationCallOptions.getPlatform();
 ```
 
 \
@@ -259,7 +259,7 @@ boolean autoReconnectEnabled = applicationCallOptions.isAutoReconnect();
 - [`Builder videoOptions(VideoOptions videoOptions)`](#builder-video-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
-- [`Builder platformOptions(PlatformOptions platformOptions)`](#builder-platform-options)
+- [`Builder platform(PlatformOptions platformOptions)`](#builder-platform)
 - [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
 - [`ApplicationCallOptions build()`](#builder-build)
 
@@ -418,9 +418,9 @@ ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOp
 
 \
 \
-<a name="builder-platform-options"></a>
+<a name="builder-platform"></a>
 
-## `platformOptions(platformOptions)`
+## `platform(platformOptions)`
 
 ### Description
 
@@ -440,7 +440,7 @@ Setter for the `platformOptions` field.
 
 ```java
 ApplicationCallOptions.Builder applicationCallOptionsBuilder = ApplicationCallOptions.builder()
-        .platformOptions(PlatformOptions.builder().applicationId("my-application-id").entityId("my-entity-id").build());
+        .platform(PlatformOptions.builder().applicationId("my-application-id").entityId("my-entity-id").build());
 ```
 
 \

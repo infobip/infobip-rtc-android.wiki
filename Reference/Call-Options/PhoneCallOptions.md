@@ -96,6 +96,7 @@ MachineDetectionOptions options = phoneCallOptions.getMachineDetectionOptions();
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
 - [`Builder machineDetectionOptions(MachineDetectionOptions machineDetectionOptions)`](#builder-machine-detection-options)
+- [`Builder platformOptions(PlatformOptions platformOptions)`](#builder-platform-options)
 - [`PhoneCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -274,6 +275,34 @@ Setter for the `machineDetectionOptions` field.
 ```java
 MachineDetectionOptions machineDetectionOptions = MachineDetectionOptions.builder().enabled(true).build();
 PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().machineDetectionOptions(machineDetectionOptions);
+```
+
+\
+\
+<a name="builder-platform-options"></a>
+
+## `platformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of the
+  [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management)
+  that the call should be associated with. Default value is `PlatformOptions.builder().build()`.
+  Cannot be null.
+
+### Returns
+
+- [`PhoneCallOptions.Builder`](./PhoneCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+PlatformOptions platformOptions = PlatformOptions.builder().applicationId("my-app-id").build();
+PhoneCallOptions.Builder phoneCallOptionsBuilder = PhoneCallOptions.builder().platformOptions(platformOptions);
 ```
 
 \

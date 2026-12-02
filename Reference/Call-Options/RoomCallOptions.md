@@ -7,6 +7,7 @@
 - [`Map<String, String> getCustomData()`](#get-custom-data)
 - [`boolean isDataChannel()`](#is-data-channel)
 - [`boolean isAutoReconnect()`](#is-auto-reconnect)
+- [`PlatformOptions getPlatformOptions()`](#get-platform-options)
 - [`static class Builder`](#builder-class)
 
 \
@@ -251,6 +252,36 @@ boolean autoReconnect = roomCallOptions.isAutoReconnect();
 
 \
 \
+<a name="get-platform-options"></a>
+
+## `getPlatformOptions()`
+
+### Description
+
+Getter for the `platformOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - The value of the `platformOptions` field containing
+  platform metadata such as `applicationId` and `entityId`. For more details, see
+  [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
+  Defaults to `PlatformOptions.builder().build()`.
+
+### Example
+
+```java
+RoomCallOptions roomCallOptions = RoomCallOptions.builder()
+        .platformOptions(PlatformOptions.builder().applicationId("my-app-id").build())
+        .build();
+PlatformOptions platformOptions = roomCallOptions.getPlatformOptions();
+```
+
+\
+\
 <a name="builder-class"></a>
 
 ## `Builder`
@@ -263,6 +294,7 @@ boolean autoReconnect = roomCallOptions.isAutoReconnect();
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder dataChannel(boolean dataChannel)`](#builder-data-channel)
 - [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
+- [`Builder platformOptions(PlatformOptions platformOptions)`](#builder-platform-options)
 - [`RoomCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -466,6 +498,34 @@ Setter for the `autoReconnect` field.
 
 ```java
 RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().autoReconnect(true);
+```
+
+\
+\
+<a name="builder-platform-options"></a>
+
+## `platformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of the
+  [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management)
+  that the call should be associated with. Default value is `PlatformOptions.builder().build()`.
+  Cannot be null.
+
+### Returns
+
+- [`RoomCallOptions.Builder`](./RoomCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+PlatformOptions platformOptions = PlatformOptions.builder().applicationId("my-app-id").build();
+RoomCallOptions.Builder roomCallOptionsBuilder = RoomCallOptions.builder().platformOptions(platformOptions);
 ```
 
 \

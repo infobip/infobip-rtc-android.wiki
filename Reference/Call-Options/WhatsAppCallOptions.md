@@ -38,6 +38,7 @@ WhatsAppCallOptions.Builder whatsAppCallOptionsBuilder = WhatsAppCallOptions.bui
 - [`Builder recordingOptions(RecordingOptions recordingOptions)`](#builder-recording-options)
 - [`Builder customData(Map<String, String> customData)`](#builder-custom-data)
 - [`Builder autoReconnect(boolean autoReconnect)`](#builder-auto-reconnect)
+- [`Builder platformOptions(PlatformOptions platformOptions)`](#builder-platform-options)
 - [`WhatsAppCallOptions build()`](#builder-build)
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -167,6 +168,34 @@ Setter for the `autoReconnect` field.
 
 ```java
 WhatsAppCallOptions.Builder whatsAppCallOptionsBuilder = WhatsAppCallOptions.builder().autoReconnect(true);
+```
+
+\
+\
+<a name="builder-platform-options"></a>
+
+## `platformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of the
+  [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management)
+  that the call should be associated with. Default value is `PlatformOptions.builder().build()`.
+  Cannot be null.
+
+### Returns
+
+- [`WhatsAppCallOptions.Builder`](./WhatsAppCallOptions#builder-class) - Instance of the builder.
+
+### Example
+
+```java
+PlatformOptions platformOptions = PlatformOptions.builder().applicationId("my-app-id").build();
+WhatsAppCallOptions.Builder whatsAppCallOptionsBuilder = WhatsAppCallOptions.builder().platformOptions(platformOptions);
 ```
 
 \

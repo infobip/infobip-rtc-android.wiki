@@ -3,6 +3,7 @@
 - [`RecordingOptions getRecordingOptions()`](#get-recording-options)
 - [`Map<String, String> getCustomData()`](#get-custom-data)
 - [`boolean isAutoReconnect()`](#is-auto-reconnect)
+- [`PlatformOptions getPlatformOptions()`](#get-platform-options)
 
 \
 \
@@ -140,4 +141,34 @@ PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
         .autoReconnect(true)
         .build();
 boolean autoReconnectEnabled = phoneCallOptions.isAutoReconnect();
+```
+
+\
+\
+<a name="get-platform-options"></a>
+
+## `getPlatformOptions()`
+
+### Description
+
+Getter for the `platformOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - The value of the `platformOptions` field containing
+  platform metadata such as `applicationId` and `entityId`. For more details, see
+  [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
+  Defaults to `PlatformOptions.builder().build()`.
+
+### Example
+
+```java
+PhoneCallOptions phoneCallOptions = PhoneCallOptions.builder()
+        .platformOptions(PlatformOptions.builder().applicationId("my-app-id").build())
+        .build();
+PlatformOptions platformOptions = phoneCallOptions.getPlatformOptions();
 ```
